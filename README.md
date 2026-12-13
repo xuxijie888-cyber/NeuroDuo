@@ -476,7 +476,27 @@ Permanently resolves the three classic in-place upgrade hazards—stale resident
 - **Zero-Cache Response Headers & UI Version Badge Across WebView & Standalone Console**: `plugins/desktop-context/sidecars/context/main.mjs` (`app.page('/')`) and both `memory_dashboard.py` entrypoints (`_send_html`) uniformly emit `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`, and `X-TTM-UI-Version`, while rendering the live version badge (`id="ttm-ui-version"`) in the console header—locked into the `11`-file `ssot_version_files` automated SSoT gate.
 - **Physical Three-Source Mirror & Post-Write Atomic Verification (`installer/payload/plugins/desktop-context/`)**: `sync_and_pack.py --pack` enforces 100% pure-LF normalization and three-way SHA-256 bit-identity across `plugins/desktop-context/`, `installer/payload/plugins/desktop-context/`, and the 10 runtime files inside the universal distribution ZIP. The installer fails closed if any payload file is missing, performs per-file atomic copy with SHA-256 verification (`_atomic_copy_file_with_verify`), and runs post-write readback assertions on critical `index.html` UI anchors (`value="ollama"`, `data-emb-preset="ollama"`).
 
-## Quick Commands
+## 💬 Daily Zero-CLI Usage & Natural-Language Shortcuts
+
+Once installed, **daily development requires zero manual CLI commands**. NeuroDuo operates autonomously in the background via Lifecycle Hooks and its 7-tool Stdio MCP server—you simply chat in plain natural language:
+
+### 1. How Daily Development Works Automatically (Zero Manual Commands — 99% of Your Day)
+- **New Window Auto-Briefing (`SessionStart`)**: Opening any new chat automatically injects a `< 1,500`-char Sandwich Briefing (pinned `hub_broadcast` redlines + Project North Star + uncommitted Git upstream sensitization alerts + last 3 turns of conversational warmth).
+- **Pre-Edit Surgical Wakeup (`L0 Always-On Routing`)**: Just ask for features or bug fixes in plain English. Before touching files, the agent automatically calls `neural_wakeup` / `locate_symbols` via MCP to load exact `StartLine..EndLine` coordinates and a `< 6 KB` (`< 4.5k`-token) rule/synapse capsule, delegating multi-file edits to subagents under strict arithmetic line budgets.
+- **Lossless Auto-Relay Before Compaction (`Stop` + `desktop-context` Sidecar)**: When context crosses the watermark (default `72%`, adjustable `45%–85%`), NeuroDuo flushes incremental episodic insights, writes a `<= 4 KB` thin relay ticket (`.memory_cache/SESSION_RELAY.md`), and automatically spawns a fresh `256k` window (`🔗 [Auto-Relay #N]`) locked to your workspace's target model.
+- **Zero Churn During Mid-Task Debugging**: No manual memory sealing is needed between intermediate debugging turns—only seal when a feature or milestone is complete.
+
+### 2. 5 Ultra-Short Natural-Language Chat Prompts (Type Directly in Chat)
+
+| When to Use | Type This Ultra-Short Prompt in Chat | What NeuroDuo Executes Automatically |
+| :--- | :--- | :--- |
+| **Seal a Completed Feature / Milestone (Most Used Daily Shortcut)** | **`"Sync memory system"`** (or **`"Seal & archive milestone"`** / **`"Sync memory system and commit to git"`**) | Executes the 5-step atomic closure (`memory_seal` MCP): updates hot/cold memory docs (auto-sharding at `42 KB`), evaluates & updates `PROJECT_NEURONS.json` anchors/guards/synaptic edges, runs dual-gate audits (`neuron_audit` + `memory_audit`, 100% transactional rollback on failure), refreshes `hippocampus.db` & Right-Brain consensus while folding transient relay checkpoints (`--collapse-relays`), and reports sync details. |
+| **Resume in a New Window (CLI Runtimes or When Auto-Relay Is Off)** | Open a new chat (`+`) and type **`"Continue"`** | Consumes `.memory_cache/SESSION_RELAY.md` (marks `.consumed.md`), fires `neural_wakeup` on the active target, and resumes the exact unfinished step losslessly. |
+| **Onboard an Existing / Legacy Codebase (Zero CLI)** | **`"Initialize the 3-tier memory system for this project, bind local MCP, and scan core modules to build the initial neuron and guard graph."`** | Triggers the `three-tier-memory` skill to scaffold memory files, register the 7-tool Stdio MCP server, shard-scan the codebase, and build both hemisphere indexes. |
+| **Full Architectural Panorama Briefing** | **`"Read PROJECT_HANDOVER.md to restore full project context and report current baseline and plan."`** | Loads the complete Tier-1 North Star (`<= 340` lines) for global cross-module refactoring reviews. |
+| **Recall Historical Design Decisions & Past Bug Lessons** | **`"Recall historical decisions and anti-regression rules related to [module/feature]."`** | Queries `right_brain_recall` (`20,000`-vector semantic + lexical scan, filtering out `superseded_by` obsolete drafts) and `slice_rules` in milliseconds. |
+
+## 🛠️ Advanced CLI Reference (Optional — Agents Invoke MCP Automatically)
 
 ```bash
 # Rebuild dist/three-tier-memory-v3.0-universal-bundle.zip + sync dist/README.md & run full isolated verification

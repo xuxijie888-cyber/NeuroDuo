@@ -14,7 +14,11 @@
    - [Step 3 · Lock Departmental Domain Boundaries & Scoped Code/Artifact Guards](#step-3--lock-departmental-domain-boundaries--scoped-codeartifact-guards)
    - [Step 4 · 60-Second Setup Tour of the 4-Tab Governance Console](#step-4--60-second-setup-tour-of-the-4-tab-governance-console)
    - [Step 5 · Appoint a Non-Coding Technical CEO in `ceo-hub` & Cross-Workspace Dispatch](#step-5--appoint-a-non-coding-technical-ceo-in-ceo-hub--cross-workspace-dispatch)
-2. [Part 2 · Universal Multi-Workspace CEO Agent Charter (Copy-Paste Template)](#part-2--universal-multi-workspace-ceo-agent-charter-copy-paste-template)
+2. [Part 2 · Daily Zero-CLI Workflow & Ultra-Short Natural-Language Commands](#part-2--daily-zero-cli-workflow--ultra-short-natural-language-commands)
+   - [2.1 Four Automatic Background Lifecycle Behaviors](#21-four-automatic-background-lifecycle-behaviors)
+   - [2.2 Five Ultra-Short Natural-Language Chat Prompts (Departmental Workspaces)](#22-five-ultra-short-natural-language-chat-prompts-departmental-workspaces)
+   - [2.3 Natural-Language Executive Governance in `ceo-hub` (Zero-CLI `hub_broadcast` & `filter_dept`)](#23-natural-language-executive-governance-in-ceo-hub-zero-cli-hub_broadcast--filter_dept)
+3. [Part 3 · Universal Multi-Workspace CEO Agent Charter (Copy-Paste Template)](#part-3--universal-multi-workspace-ceo-agent-charter-copy-paste-template)
 
 ---
 
@@ -122,7 +126,7 @@ In each `spoke` workspace:
 
 ### Step 5 · Appoint a Non-Coding Technical CEO in `ceo-hub` & Cross-Workspace Dispatch
 
-1. **Inject the Technical CEO Charter**: Open **`ceo-hub`** in Google Antigravity 2.0, lock your frontier reasoning model, and paste the **Universal Multi-Workspace CEO Agent Charter** (Part 2 below), replacing only `[PROJECT_NAME]`, `[TARGET_PROJECT_PATH]`, and your initial department names.
+1. **Inject the Technical CEO Charter**: Open **`ceo-hub`** in Google Antigravity 2.0, lock your frontier reasoning model, and paste the **Universal Multi-Workspace CEO Agent Charter** (Part 3 below), replacing only `[PROJECT_NAME]`, `[TARGET_PROJECT_PATH]`, and your initial department names.
 2. **Architecture Note on Cross-Workspace Dispatch (Dual-Mode Transparency)**:
    - **100% Included in Open-Source `NeuroDuo`**: Dual-Brain 3-Tier Memory, `1–100` hop Auto-Relay, the 4-Tab Visual Governance Console, and Star-Topology Federation (`spoke` SQL hard walls + `hub` read-only `filter_dept` inspection + `hub_broadcast` `≤ 600 B` sticky directives) work out of the box with zero external dependencies.
    - **Work-Order & Contract Transport**:
@@ -131,7 +135,45 @@ In each `spoke` workspace:
 
 ---
 
-## Part 2 · Universal Multi-Workspace CEO Agent Charter (Copy-Paste Template)
+## Part 2 · Daily Zero-CLI Workflow & Ultra-Short Natural-Language Commands
+
+> **One-Time 5-Minute Setup, Zero-CLI Daily Operation**: Day-1 setup (Steps 1–5 above) is a **one-time 5-minute configuration**. Once installed and bound, **neither engineers in `spoke` departmental workspaces nor the Chairman in `ceo-hub` ever need to run manual Python CLI scripts during daily development**. Hooks, the 7-tool Stdio MCP server, and the resident 4-Tab Sidecar handle context hygiene automatically in the background, while every intentional milestone action is driven by ultra-short natural-language chat prompts.
+
+### 2.1 Four Automatic Background Lifecycle Behaviors
+
+1. **Automatic `SessionStart` Sandwich Briefing (with `hub_broadcast` Delivery)**: Every time a fresh session opens in any workspace, the `SessionStart` hook automatically injects a compact Sandwich Briefing — surfacing the hot `PROJECT_HANDOVER.md` baseline, departmental domain redlines, and every active `≤ 600 B` pinned `hub_broadcast` strategic directive from `ceo-hub` — before the first user turn begins.
+2. **Automatic Pre-Edit `neural_wakeup` & Zero-Drift Coordinate Guidance**: Before modifying business source files, the agent automatically invokes `neural_wakeup` and `locate_symbols` via MCP to retrieve exact `StartLine..EndLine` symbol ranges, directed `synaptic_edges` impact chains, and active `code_guards` / `artifact_guards`, eliminating blind full-file reads.
+3. **Automatic `Auto-Relay` Across `1–100` Fresh `256k` Windows with Locked Workspace Models**: Whenever an active session approaches the configured context watermark, the `Stop` hook and resident `desktop-context` Sidecar preempt destructive context compaction by writing a lossless `≤ 4 KB` `.memory_cache/SESSION_RELAY.md` handover baton and spawning a fresh `256k` window (`🔗 [Auto-Relay #N]`) strictly locked to that workspace's pinned or inherited frontier model — sustaining `1–100` consecutive hops without amnesia or silent model downgrade.
+4. **Zero Version Churn During Intermediate Debugging**: Throughout iterative coding, bug hunting, and test-fix loops, the system stays quiet and never bumps version anchors or writes noisy intermediate archive fragments on its own. Version sealing and archive rotation occur strictly when you issue an explicit milestone closure prompt.
+
+---
+
+### 2.2 Five Ultra-Short Natural-Language Chat Prompts (Departmental Workspaces)
+
+| Daily Scenario | Ultra-Short Natural-Language Chat Prompt | What NeuroDuo Executes Automatically Under the Hood |
+| :--- | :--- | :--- |
+| **1. Milestone Closure & Atomic Sealing**<br>*(Highest-frequency daily command)* | `"Sync memory system"`<br>*or* `"Seal & archive milestone"`<br>*or* `"Sync memory system and commit to git"` | Runs the atomic `memory_seal` closure loop: updates `PROJECT_HANDOVER.md` & single-source version anchors, expands `docs/PROJECT_NEURONS.json` guards & `synaptic_edges` as needed, enforces dual-gate audits (`neuron_audit.py --preflight` + `memory_audit.py` with automatic transactional `rolled_back` recovery on any violation), rotates `42 KB` half-epoch cold archives into `docs/archive/`, and refreshes `hippocampus.db` (plus a clean Git commit when requested). |
+| **2. Manual Fresh-Window Handover** | `"Continue"` | Used after clicking `+` to open a new window manually, in pure CLI environments, or when `Auto-Relay` is paused. Automatically detects and consumes `.memory_cache/SESSION_RELAY.md` (renaming it to `SESSION_RELAY.consumed.md`) or resumes directly from the active todo queue in `PROJECT_HANDOVER.md`. |
+| **3. Zero-CLI Legacy Repo Onboarding** | `"Initialize the three-tier memory system for this existing project"` | Onboards an existing mid-flight repository directly from chat without terminal commands: activates the `three-tier-memory` skill, maps architecture anchors into `PROJECT_HANDOVER.md` and `docs/PROJECT_NEURONS.json`, builds `hippocampus.db`, and passes initial dual-gate verification. |
+| **4. Panorama Orientation Briefing** | `"Read PROJECT_HANDOVER.md and summarize current progress, redlines, and next steps"` | Delivers an instant executive orientation when returning to a workspace after days away or handing off review duties, summarizing the active milestone state, locked domain boundaries, and top next actions. |
+| **5. Historical Bug & Decision Recall** | `"Recall how we previously solved [specific bug / architectural trade-off]"` | Queries `right_brain_recall` (hybrid vector + keyword search) and cold epoch archives (`docs/archive/`) to retrieve exact root causes and historical architectural rulings without dumping thousands of lines of old logs into the `256k` context window. |
+
+---
+
+### 2.3 Natural-Language Executive Governance in `ceo-hub` (Zero-CLI `hub_broadcast` & `filter_dept`)
+
+Inside the **`ceo-hub`** coordinator workspace, the human Chairman never needs to run `right_brain.py` CLI flags either — plain natural-language executive instructions drive the entire Star-Topology Federation via MCP:
+
+- **Top-Down Global Redline Broadcast (`hub_broadcast`)**:
+  - **Chairman Prompt**: `"Broadcast new global architecture baseline to all departments: freeze Auth REST contract v1, enforce Ed25519 JWT across client and cloud, and hold public marketing release until Security audit passes."`
+  - **Automatic CEO Execution**: The Technical CEO invokes `right_brain_memorize(..., broadcast=true, slot="arch_baseline")` to publish or update the `≤ 600 B` pinned directive. Every `spoke` engineering workspace automatically receives this directive at its next `SessionStart` and `neural_wakeup`.
+- **Read-Only Cross-Department Progress & Risk Inspection (`filter_dept`)**:
+  - **Chairman Prompt**: `"Inspect backend department's recent memory progress and security integration status, and summarize any decisions that need my sign-off."`
+  - **Automatic CEO Execution**: The Technical CEO invokes `right_brain_recall(query="...", filter_dept="core-engine")` (and inspects sibling `filter_dept` nodes or `shared_contracts/` as needed) to synthesize a concise, jargon-free executive status and decision brief without opening or polluting any `spoke` codebase window.
+
+---
+
+## Part 3 · Universal Multi-Workspace CEO Agent Charter (Copy-Paste Template)
 
 > Copy and paste the charter below into your **`ceo-hub`** coordinator workspace as the foundational kickoff prompt (customize bracketed `[...]` placeholders for your project):
 
