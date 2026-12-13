@@ -1,70 +1,62 @@
 # Lossless 3-Tier Memory & Context Governance Hub (`v3.1.5`)
 
-> **NeuroDuo · 双脑 (`v3.1.5` Open-Source Release)** — *Biomimetic Left/Right-Brain Pre-Retrieval Memory, Thalamus Spreading-Activation Router & Infinite Cross-Session Relay Architecture for Long-Horizon Autonomous AI Agents.*  
-> **[🔍 Launch Live Interactive 3-Page Pan & Zoom Architecture Explorer (`50%–500%` Vector Zoom · EN/中文)](https://xuxijie888-cyber.github.io/NeuroDuo/)**  
-> 📄 **Full 6-Diagram Bilingual Architecture Whitepaper (EN + 中文原版全景六图 · 十大护城河 · 四代演进总表)**: [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)  
-> 🌐 **Historical Visual Concept Portal (`v3.0.12` Archive / 官网历史版本参照声明)**: [https://ssso.top](https://ssso.top) & [https://ssso.top/blueprint.html](https://ssso.top/blueprint.html)  
->   - **English**: Intentionally preserved un-updated at the earlier `v3.0.12` milestone as a historical visual archive for evolutionary comparison; for the latest canonical `v3.1.5` architecture and source code, always refer to this GitHub repository and [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md).  
->   - **中文**：官网 `https://ssso.top` **刻意保留在早期的 `v3.0.12` 历史版本未作更新**，仅作为架构演进对照归档；最新 `v3.1.5` 完整双脑架构、本地显卡 `2560d` 引擎与热升级实现，请一律以本仓库源码及 [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md) 白皮书为准。  
+> 🌐 **Language**: **English** | [简体中文 (README_zh-CN.md)](README_zh-CN.md) · 📖 [Architecture Whitepaper](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md) · 🚀 [5-Step Multi-Workspace & CEO Playbook](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md) · 🖼️ [Interactive 3-Page Diagram Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/)
+
+> **NeuroDuo (`v3.1.5` Open-Source Release)** — *Biomimetic Left/Right-Brain Pre-Retrieval Memory, Thalamus Spreading-Activation Router & Infinite Cross-Session Relay Architecture for Long-Horizon Autonomous AI Agents.*  
+> **[🔍 Launch Live Interactive 3-Page Pan & Zoom Architecture Explorer (`50%–500%` Vector Zoom)](https://xuxijie888-cyber.github.io/NeuroDuo/)**  
+> 📄 **Full 3-Page Architecture Whitepaper (Full-Granularity Vector Diagrams · 10 Industrial Moats · 16-Axis 4-Generation Evolution Matrix)**: [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)  
+> 🌐 **Historical Visual Concept Portal (`v3.0.12` Archive)**: [https://ssso.top](https://ssso.top) & [https://ssso.top/blueprint.html](https://ssso.top/blueprint.html) — Intentionally preserved un-updated at the earlier `v3.0.12` milestone as a historical visual archive for evolutionary comparison; for the latest canonical `v3.1.5` architecture, local `2560d` GPU vector engine, and live hot-reload implementation, always refer to this GitHub repository and [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md).  
 > ⚖️ **License**: [Apache License 2.0](LICENSE) · **Runtime**: Python 3.8+ Standard Library (`0` Mandatory 3rd-Party Dependencies) · **Self-Hosting Gates**: `31/31` Rules (`100%`) · `185` Guards · `197/197` Unit Tests Passing
 >
-> ⚠️ **Google Antigravity 2.0 Exclusive Native Visual Adaptation Notice / 客户端适配范围重要声明**：  
-> - **中文**：由于个人精力原因，目前整套生态中的所有可视化图形面板与深度运行时协同组件——包括**双脑四合一控制面板与自动换窗接力驻留插件（`desktop-context` Sidecar）**以及配套的**跨工作区作战室 IM 协同工具（War-Room IM）**——均**仅针对 Google Antigravity 2.0（谷歌反重力 2.0）完成了深度原生适配**。其他客户端（Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek）目前仅提供底层通用无头命令行（CLI）脚本、规则模板与 7 工具 Stdio MCP 核心接口，尚未移植适配可视化控制面板与驻留组件，需开发者与开源社区自行移植适配。  
-> - **English**: Due to solo-maintainer bandwidth constraints, all interactive visual governance panels and deep runtime IDE integrations—specifically the **4-Tab Dual-Brain Governance Control Panel & Auto-Relay Sidecar (`desktop-context`)** and the companion **Cross-Workspace War-Room IM Collaboration Bus**—are currently **deeply and natively adapted exclusively for Google Antigravity 2.0**. Other clients (Claude Code, Codex, Gemini CLI, Cursor, OpenCode, DeepSeek) are currently supported at the headless Python CLI / 7-tool Stdio MCP engine & prompt-rule layer only; porting the visual control panels and UI sidecars to other clients has not yet been done and awaits self/community adaptation.
+> ⚠️ **Google Antigravity 2.0 Exclusive Native Visual Adaptation Notice**:  
+> Due to solo-maintainer bandwidth constraints, all interactive visual governance panels and deep runtime IDE integrations—specifically the **4-Tab Dual-Brain Governance Control Panel & Auto-Relay Sidecar (`desktop-context`)** and the companion **Cross-Workspace War-Room IM Collaboration Bus**—are currently **deeply and natively adapted exclusively for Google Antigravity 2.0**. Other clients (Claude Code, Codex, Gemini CLI, Cursor, OpenCode, DeepSeek) are currently supported at the headless Python CLI / 7-tool Stdio MCP engine & prompt-rule layer only; porting the visual control panels and resident UI sidecars to other clients has not yet been done and awaits developer/community adaptation.
 
-Unified engineering mother repository for **Lossless 3-Tier Memory & Biomimetic Left/Right-Brain Neural Router v3.1.5** (covering `Rule 1 ~ Rule 31`: **5 Cross-Industry Universal Pillars** — multi-format left-brain `Markdown / JSON / YAML / TOML / SQL / Shell` section-level indexing & `code_guards.scope`, right-brain `--collapse-relays` checkpoint folding & offline bilingual/graph synonym bridging, declarative `artifact_guards` file/JSON-metric/zero-dep image-ROI baseline gates, single-card atomic `memory_seal.py` / `seal_memory.py` ledger engine + 7th MCP tool `memory_seal`, and star-federation `hub_broadcast` pinned status slots; **20,000-Scale Full-Corpus Vector Scan** with NumPy contiguous batch dot-product `_batch_dot_blobs_with_query` & `4.5s` cloud cold-handshake hardening; **Local GPU Zero-Cost Offline Vector Engine** via `Ollama` + `qwen3-embedding:4b` 2560-dim, `--keep-alive 3m` VRAM auto-release, `<0.35s` local TCP pre-probe fast degrade, `15s/120s` cold-load timeout grace, and zero-`NO_PROXY` localhost `ProxyHandler({})` bypass; **v3.1.4 Panel Live-Form Ping & Cross-Provider Sanitization** — Tab 4 one-click `🚀 本地显卡 Ollama 2560d` preset, unsaved live-form Ping verification with secret-redacted diagnostics & disk API key reuse, plus frontend/backend cross-provider residual sanitization compatible with `AQ.*` official Google keys; and **v3.1.5 Live-Upgrade Sidecar Hot-Reload, WebView No-Cache & 3-Way Payload Mirror** — scoped resident Sidecar graceful hot-restart via authenticated `POST /shutdown-for-upgrade` + single-PID `main.mjs` fingerprint verification, strict `no-store` WebView/standalone dashboard headers + `X-TTM-UI-Version` UI version badge, and 3-way SHA-256 mirrored `installer/payload/plugins/desktop-context/` with Fail-Closed payload guard & post-copy atomic SHA-256 + UI anchor verification), **4-Tab Pluggable Visual Governance Console (`memory_dashboard.py`)**, **7-Agent All-in-One Universal Installer (bundling `desktop-context` 10 zero-dep runtime files by default)**, **Global 256k/128k/64k Anti-Compaction Context-Routing Rules + Hardware Guard + `PreToolUse(run_command)` Physical Anti-Hang Base (`NotificationTimeoutSeconds=180` watchdog)**, and the **Antigravity `desktop-context` 256k Budget-Cap, `45%~85%` Elastic Watermark Slider, Subagent Live Monitor & Cross-Session Auto-Relay Sidecar Plugin**.
+Unified engineering mother repository for **Lossless 3-Tier Memory & Biomimetic Left/Right-Brain Neural Router v3.1.5** (covering `Rule 1 ~ Rule 31`: **5 Cross-Industry Universal Pillars** — multi-format left-brain `Markdown / JSON / YAML / TOML / SQL / Shell` section-level indexing & `code_guards.scope`, right-brain `--collapse-relays` checkpoint folding & offline bilingual/graph synonym bridging, declarative `artifact_guards` file/JSON-metric/zero-dep image-ROI baseline gates, single-card atomic `memory_seal.py` / `seal_memory.py` ledger engine + 7th MCP tool `memory_seal`, and star-federation `hub_broadcast` pinned status slots; **20,000-Scale Full-Corpus Vector Scan** with NumPy contiguous batch dot-product `_batch_dot_blobs_with_query` & `4.5s` cloud cold-handshake hardening; **Local GPU Zero-Cost Offline Vector Engine** via `Ollama` + `qwen3-embedding:4b` 2560-dim, `--keep-alive 3m` VRAM auto-release, `<0.35s` local TCP pre-probe fast degrade, `15s/120s` cold-load timeout grace, and zero-`NO_PROXY` localhost `ProxyHandler({})` bypass; **v3.1.4 Panel Live-Form Ping & Cross-Provider Sanitization** — Tab 4 one-click `🚀 Local GPU Ollama 2560d` preset, unsaved live-form Ping verification with secret-redacted diagnostics & disk API key reuse, plus frontend/backend cross-provider residual sanitization compatible with `AQ.*` official Google keys; and **v3.1.5 Live-Upgrade Sidecar Hot-Reload, WebView No-Cache & 3-Way Payload Mirror** — scoped resident Sidecar graceful hot-restart via authenticated `POST /shutdown-for-upgrade` + single-PID `main.mjs` fingerprint verification, strict `no-store` WebView/standalone dashboard headers + `X-TTM-UI-Version` UI version badge, and 3-way SHA-256 mirrored `installer/payload/plugins/desktop-context/` with Fail-Closed payload guard & post-copy atomic SHA-256 + UI anchor verification), **4-Tab Pluggable Visual Governance Console (`memory_dashboard.py`)**, **7-Agent All-in-One Universal Installer (bundling `desktop-context` 10 zero-dep runtime files by default)**, **Global 256k/128k/64k Anti-Compaction Context-Routing Rules + Hardware Guard + `PreToolUse(run_command)` Physical Anti-Hang Base (`NotificationTimeoutSeconds=180` watchdog)**, and the **Antigravity `desktop-context` 256k Budget-Cap, `45%~85%` Elastic Watermark Slider, Subagent Live Monitor & Cross-Session Auto-Relay Sidecar Plugin**.
 
 - **100% Python 3.8+ Standard Library** — zero mandatory third-party runtime dependencies (optional NumPy accelerates 20k vector batch dot-product when present).
 - **Privacy Clean & Cross-Industry Generic** — zero hardcoded personal user paths (`~` / `%USERPROFILE%` everywhere) and zero domain-specific business terminology.
 
 ---
 
-## 🏆 Production Battle-Tested Proof · 工业级极限实战背书 (`300,000+ LoC` Pure Gemini)
+## 🏆 Production Battle-Tested Proof (`300,000+ LoC` Pure Gemini)
 
-- **English**: NeuroDuo is not a toy benchmark demo. Prior to open-sourcing, it served for **5 consecutive months** as the production memory and multi-agent governance substrate for a **300,000+ LoC commercial Computational Geometry / CAD Engine & Cloud Commercialization system written 100% by Google Gemini inside Google Antigravity 2.0**. Across **400+ consecutive fresh conversation windows** and **205 formal engineering work orders**, NeuroDuo crystallized **397 domain invariants** enforced by **1,700+ physical anti-regression guards with zero architectural drift**, while autonomously coordinating **7 independent department workspaces (`1 CEO Hub + 6 Specialized Spokes`)** in parallel with **zero cross-department context contamination**.
-- **中文**：NeuroDuo 绝非实验室概念玩具。在正式开源前，它已在真实高复杂度商业生产环境中连续服役 **5 个月**，独立支撑了一套 **300,000+ 行代码 100% 纯由 Google Gemini 在 Google Antigravity 2.0 中编写的商业级计算几何/CAD 引擎与云端商业化平台**。在连续跨越 **400+ 个全新对话窗口**、闭环交付 **205 张正式派工单**的超长周期实战中，累计结晶 **397 条领域铁律**与 **1,700+ 道机检物理防退化守卫（全程零架构偏差、零历史故障回退）**，并通过「星型联邦 SQL 物理硬墙 + `hub_broadcast` 置顶状态槽 + 作战室 IM 协同总线」驱动 **7 大独立部门工作区（1 个 CEO 总控中枢 + 6 大专业分舱）** 高并发零串味自主协同。
+NeuroDuo is not a toy benchmark demo. Prior to open-sourcing, it served for **5 consecutive months** as the production memory and multi-agent governance substrate for a **300,000+ LoC commercial Computational Geometry / CAD Engine & Cloud Commercialization system written 100% by Google Gemini inside Google Antigravity 2.0**. Across **400+ consecutive fresh conversation windows** and **205 formal engineering work orders**, NeuroDuo crystallized **397 domain invariants** enforced by **1,700+ physical anti-regression guards with zero architectural drift**, while autonomously coordinating **7 independent department workspaces (`1 CEO Hub + 6 Specialized Spokes`)** in parallel with **zero cross-department context contamination**.
 
-| Production Proof & Self-Hosting Metric / 实证指标 | Verified Scale / 实测规模 | Mechanism / 核心架构保障机制 |
+| Production Proof & Self-Hosting Metric | Verified Scale | Architectural Guarantee Mechanism |
 | :--- | :--- | :--- |
-| **Pure AI Production Codebase / 纯 AI 商业工程体量** | **`300,000+ LoC`** (`100%` Google Gemini in Antigravity 2.0) | Left-Brain polyglot AST/doc Hippocampus (`21.5×` `FileAnalysisCache`) + `< 6 KB` surgical capsules |
-| **Continuous Cross-Window Horizon / 跨窗口连续演进** | **`5 Months` · `400+` Fresh Windows · `205` Work Orders** | `O(1)` Four-State Co-Source Auto-Relay (`Hop 1..100`) + `≤ 3,800 B` thin relay tickets + `--collapse-relays` |
-| **Domain Invariants & Regression Defense / 防退化体系** | **`397` Domain Rules · `1,700+` Physical Guards (`0` Drift)** | Scoped `code_guards` + anti-bypass `forbidden_patterns` + declarative `artifact_guards` + `memory_seal` |
-| **Multi-Agent Organizational Topology / 跨仓协同规模** | **`7` Independent Workspaces (`1 CEO Hub + 6 Spokes`)** | Star-Federation SQL Physical Hard-Wall (`spoke \| hub \| mesh`) + `≤ 600 B` `hub_broadcast` + War-Room IM Bus |
-| **NeuroDuo `v3.1.5` Self-Hosting Baseline / 母仓自举基线** | **`Rule 1~31` (`100%`) · `182+3` Guards · `197/197` Tests** | `407.3 KB` (`41`-file) 7-runtime pure-LF bundle + 3-source SHA-256 mirror + local GPU `2560d` Ollama engine |
+| **Pure AI Production Codebase** | **`300,000+ LoC`** (`100%` Google Gemini in Antigravity 2.0) | Left-Brain polyglot AST/doc Hippocampus (`21.5×` `FileAnalysisCache`) + `< 6 KB` surgical capsules |
+| **Continuous Cross-Window Horizon** | **`5 Months` · `400+` Fresh Windows · `205` Work Orders** | `O(1)` Four-State Co-Source Auto-Relay (`Hop 1..100`) + `≤ 3,800 B` thin relay tickets + `--collapse-relays` |
+| **Domain Invariants & Regression Defense** | **`397` Domain Rules · `1,700+` Physical Guards (`0` Drift)** | Scoped `code_guards` + anti-bypass `forbidden_patterns` + declarative `artifact_guards` + `memory_seal` |
+| **Multi-Agent Organizational Topology** | **`7` Independent Workspaces (`1 CEO Hub + 6 Spokes`)** | Star-Federation SQL Physical Hard-Wall (`spoke \| hub \| mesh`) + `≤ 600 B` `hub_broadcast` + War-Room IM Bus |
+| **NeuroDuo `v3.1.5` Self-Hosting Baseline** | **`Rule 1~31` (`100%`) · `182+3` Guards · `197/197` Tests** | `407.3 KB` (`41`-file) 7-runtime pure-LF bundle + 3-source SHA-256 mirror + local GPU `2560d` Ollama engine |
 
 ### 🏛️ 7-Workspace Autonomous Multi-Agent Federation (`1 CEO Hub + 6 Specialized Spokes`)
-1. **`👑 Dept #0 · Coordinator / CEO Hub`（总控决策中枢）** — `role: hub` global read-only visibility across all 6 spokes (`filter_dept` drill-down), exclusive `hub_broadcast` (`≤ 600 B`) strategic redline slot authority, and formal work-order orchestration.
-2. **`📡 Spoke #1 · Core Computational Geometry & CAD Engine R&D [300k+ LoC]`（核心计算几何与 CAD 引擎主研分舱）** — `role: spoke` isolated core algorithms, `397` domain rules & `1,700+` scoped physical guards, local `2560d` GPU vector recall.
-3. **`📡 Spoke #2 · Security & Cryptography`（安全与密码学合规分舱）** — `role: spoke` isolated cryptographic licensing, anti-tamper hardening, secret scrubbing & anti-bypass verification gates.
-4. **`📡 Spoke #3 · Cloud Web & SEO/GEO Engineering`（云端 Web 与全球 SEO/GEO 增长工程分舱）** — `role: spoke` isolated multilingual cloud portals, declarative `artifact_guards` & visual ROI baseline gates.
-5. **`📡 Spoke #4 · Commercialization & Growth Ops`（商业化计费与增长运营分舱）** — `role: spoke` isolated payment/subscription gateways & conversion ops, zero lateral context leakage with core R&D drafts.
-6. **`📡 Spoke #5 · Neuro-Memory Core [Self-Hosting v3.1.5]`（双脑记忆中枢自举研发分舱）** — `role: spoke` self-hosted `NeuroDuo v3.1.5` mother hub (`31/31` rules, `182` code + `3` artifact guards, `197/197` tests, `407.3 KB` 7-runtime 3-source SHA-256 bundle).
-7. **`📡 Spoke #6 · War-Room IM & Collaboration Bus`（跨工作区作战室 IM 与协同总线分舱）** — `role: spoke` sub-second cross-workspace `@wakeup` bus, `>80`-line Shared Contract Vault (preventing cross-repo direct-write collisions), and Gantt work-order lifecycle engine.
+1. **`👑 Dept #0 · Coordinator / CEO Hub`** — `role: hub` global read-only visibility across all 6 spokes (`filter_dept` drill-down), exclusive `hub_broadcast` (`≤ 600 B`) strategic redline slot authority, and formal work-order orchestration.
+2. **`📡 Spoke #1 · Core Computational Geometry & CAD Engine R&D [300k+ LoC]`** — `role: spoke` isolated core algorithms, `397` domain rules & `1,700+` scoped physical guards, local `2560d` GPU vector recall.
+3. **`📡 Spoke #2 · Security & Cryptography`** — `role: spoke` isolated cryptographic licensing, anti-tamper hardening, secret scrubbing & anti-bypass verification gates.
+4. **`📡 Spoke #3 · Cloud Web & SEO/GEO Engineering`** — `role: spoke` isolated multilingual cloud portals, declarative `artifact_guards` & visual ROI baseline gates.
+5. **`📡 Spoke #4 · Commercialization & Growth Ops`** — `role: spoke` isolated payment/subscription gateways & conversion ops, zero lateral context leakage with core R&D drafts.
+6. **`📡 Spoke #5 · Neuro-Memory Core [Self-Hosting v3.1.5]`** — `role: spoke` self-hosted `NeuroDuo v3.1.5` mother hub (`31/31` rules, `182` code + `3` artifact guards, `197/197` tests, `407.3 KB` 7-runtime 3-source SHA-256 bundle).
+7. **`📡 Spoke #6 · War-Room IM & Collaboration Bus`** — `role: spoke` sub-second cross-workspace `@wakeup` bus, `>80`-line Shared Contract Vault (preventing cross-repo direct-write collisions), and Gantt work-order lifecycle engine.
 
 ---
 
-## 🧬 Why "Biomimetic" Memory? — Associative Synaptic Networks, Reciprocal Feedback & Retrograde Sensitization / 为什么叫“仿生记忆”？（联想突触网络、双向反馈与逆行致敏唤醒）
+## 🧬 Why "Biomimetic" Memory? — Associative Synaptic Networks, Reciprocal Feedback & Retrograde Sensitization
 
-The name **NeuroDuo ("Biomimetic Dual-Hemisphere Memory" / 仿生双脑记忆)** is not a rhetorical metaphor—it reflects a direct architectural isomorphism with how the biological human brain encodes, associates, and consolidates memory:
+The name **NeuroDuo ("Biomimetic Dual-Hemisphere Memory")** is not a rhetorical metaphor—it reflects a direct architectural isomorphism with how the biological human brain encodes, associates, and consolidates memory:
 
-- **⚡ Associative Synaptic Networks, Reciprocal Feedback & Retrograde Sensitization / 联想突触网络、双向反馈回路与“逆行致敏”唤醒**：
-  - **English**: Human memory neither retrieves knowledge like a literal keyword index (BM25) nor matches isolated, topology-blind semantic chunks like flat vector RAG; instead, biological knowledge is encoded across an associative network of **neurons (nodes) and synapses (directed connections)**—where activating a local neural cue triggers forward spreading activation alongside **reciprocal feedback loops and retrograde chemical sensitization** to complete the relevant memory engram (pattern completion). NeuroDuo implements an engineering analogue of this circuit: code modules, configuration sections, historical bug lessons, and domain invariants are modeled as **neurons wired by directed synaptic edges (`synaptic_edges` & cross-cortex synapses)**. Whenever an agent targets a local module or symbol, activation does not stop at lexical or vector similarity—it **propagates 1-hop forward to downstream dependents and traces incoming edges via retrograde upstream sensitization (`Dirty_Upstream ➔ Active`)**, automatically waking up coupled upstream uncommitted risks, downstream side-effect zones, and hard-won historical invariants that the user's prompt never even mentioned by name.
-  - **中文**：人类大脑回忆经验从来不像传统全文检索那样“按字面关键词查字典”，也不像传统向量 RAG 那样仅在“孤立扁平、缺乏因果拓扑的语义碎片”中寻找相似段落，而是由无数**神经元（节点）与神经突触（有向连接）**交织成一张活的联想神经网络——一旦某个局部神经元被线索唤醒，信号不仅会沿顺向通路扩散，还会通过大脑皮层与海马体的**双向反馈回路及逆行致敏机制（Reciprocal Feedback & Retrograde Sensitization）**协同完成关联记忆印迹的模式补全（Pattern Completion）。NeuroDuo 正是借鉴这一生理机制，将系统中的代码模块、配置章节、历史踩坑情景与领域铁律建模为一个个**神经元**，并用有向**神经突触（`synaptic_edges` 与跨皮层突触链）**显式刻画它们的因果与架构耦合关系：当智能体准备修改某一处局部功能、激活目标神经元时，路由不仅顺向做受控 1 跳传导以预警下游受影响区域，更会逆向追溯入边触发**在途上游逆行致敏预警（`Dirty_Upstream ➔ Active`）**——自动唤醒直接相连的上游未封版改动隐患、隐式跨模块耦合点以及数月前沉淀的防退化铁律，哪怕当前提问里只字未提那些关联模块的名称，关键耦合记忆也会被精准连带唤醒，从根源上杜绝“改东坏西”。
-- **🛡️ Thalamic Lateral Inhibition (Preventing Context Seizures) / 丘脑侧抑制门控（防止全脑信息过载）**：
-  - **English**: In the human brain, if every connected synapse fired unchecked, a single stimulus would trigger a brain-wide epileptic storm; biological **thalamic gating and lateral inhibition** suppress peripheral noise so only the essential neural circuit enters conscious working memory. Analogously, NeuroDuo's thalamic router inhibits low-salience branches after bidirectional synaptic spreading, distilling the entire activated circuit into a crisp, high-signal surgical working-memory capsule (`< 4.5k` tokens / `≤ 6 KB`) rather than flooding the context window.
-  - **中文**：在人类大脑中，如果一个突触激活后任由信号无限扩散，就会引发全脑“癫痫式”的信息风暴；人脑依靠**丘脑（Thalamus）的侧抑制机制**屏蔽边缘噪声，只让最关键的神经回路进入当前意识。同样，NeuroDuo 在突触反向与顺向激活相连神经元后，会通过丘脑侧抑制算法剪除低相关度分支，仅将最核心的激活神经回路浓缩为一颗高信噪比的“记忆微胶囊”（恒定 `< 4.5k Tokens` / `≤ 6 KB`）注入大模型工作记忆，既不漏掉关键隐患，又绝不撑爆窗口。
-- **🧠 Left/Right Hemisphere Specialization & Sleep Consolidation / 左右脑半球分工与“睡眠记忆整理”**：
-  - **English**: Mirroring human cerebral lateralization, a rational **Left Hemisphere (`hippocampus.db` structural index)** handles deterministic coordinates and logical guardrails, while an associative **Right Hemisphere (`right_brain.db` Episodic & Semantic Cortex)** retains conversational warmth and belief-updating chains (suppressing outdated hypotheses via `superseded_by` links just as human memory reconsolidation updates obsolete beliefs), bridged by a **Corpus Callosum** router and periodic **Sleep Consolidation** (`--collapse-relays` & background batch vector crystallization) that folds 400+ transient short-term dialogue hops into enduring long-term memory.
-  - **中文**：模仿人脑左右半球协同——**左脑（理性结构海马体）**负责精确坐标定位与硬性逻辑防线，**右脑（感性情景与语义联想皮层）**负责记住跨会话的对话余温与“新认知修正旧错觉”的认知演化链（`superseded_by`），由**胼胝体**统一路由，并模仿人类**睡眠记忆巩固（Sleep Consolidation）**在后台自动将数百轮短期碎片接力折叠归档为长期结晶记忆，使经历 400+ 个窗口的系统越用越敏锐。
+- **⚡ Associative Synaptic Networks, Reciprocal Feedback & Retrograde Sensitization**: Human memory neither retrieves knowledge like a literal keyword index (BM25) nor matches isolated, topology-blind semantic chunks like flat vector RAG; instead, biological knowledge is encoded across an associative network of **neurons (nodes) and synapses (directed connections)**—where activating a local neural cue triggers forward spreading activation alongside **reciprocal cortical-hippocampal feedback loops and retrograde chemical sensitization** to complete the relevant memory engram (pattern completion). NeuroDuo implements an engineering analogue of this circuit: code modules, configuration sections, historical bug lessons, and domain invariants are modeled as **neurons wired by directed synaptic edges (`synaptic_edges` & cross-cortex synapses)**. Whenever an agent targets a local module or symbol, activation does not stop at lexical or vector similarity—it **propagates 1-hop forward to downstream dependents and traces incoming edges via retrograde upstream sensitization (`Dirty_Upstream ➔ Active`)**, automatically waking up coupled upstream uncommitted risks, downstream side-effect zones, and hard-won historical invariants that the user's prompt never even mentioned by name.
+- **🛡️ Thalamic Lateral Inhibition (Preventing Context Seizures)**: In the human brain, if every connected synapse fired unchecked, a single stimulus would trigger a brain-wide epileptic storm; biological **thalamic gating and lateral inhibition** suppress peripheral noise so only the essential neural circuit enters conscious working memory. Analogously, NeuroDuo's thalamic router inhibits low-salience branches after bidirectional synaptic spreading, distilling the entire activated circuit into a crisp, high-signal surgical working-memory capsule (`< 4.5k` tokens / `≤ 6 KB`) rather than flooding the context window.
+- **🧠 Left/Right Hemisphere Specialization & Sleep Consolidation**: Mirroring human cerebral lateralization, a rational **Left Hemisphere (`hippocampus.db` structural index)** handles deterministic coordinates and logical guardrails, while an associative **Right Hemisphere (`right_brain.db` Episodic & Semantic Cortex)** retains conversational warmth and belief-updating chains (suppressing outdated hypotheses via `superseded_by` links just as human memory reconsolidation updates obsolete beliefs), bridged by a **Corpus Callosum** router and periodic **Sleep Consolidation** (`--collapse-relays` & background batch vector crystallization) that folds 400+ transient short-term dialogue hops into enduring long-term memory.
 
 ---
 
-## 🧠 NeuroDuo `v3.1.5` Three-Page Dual-Brain Panoramic Architecture · 三页全景双脑架构图
+## 🧠 NeuroDuo `v3.1.5` Three-Page Dual-Brain Panoramic Architecture
 
-> **[🔍 Launch Live Interactive 3-Page Pan & Zoom Architecture Explorer (`50%–500%` Vector Zoom · EN/中文)](https://xuxijie888-cyber.github.io/NeuroDuo/)** — *Portrait-optimized crisp pure-vector SVG canvas with mouse-wheel cursor-centered zoom (`50%–500%`), drag-to-pan, instant `EN / 中文` switch, raw vector SVGs & `3×` Retina 4K PNGs.*  
-> 📖 **Complete 6-Diagram Bilingual Whitepaper (`3` English + `3` 中文原版 1:1 全颗粒度架构图 + 十大工业级护城河 + 16 维度 `v3.0.6 ➔ v3.0.12 ➔ v3.1.0 ➔ v3.1.5` 四代演进总表)**: Read [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md).
+> **[🔍 Launch Live Interactive 3-Page Pan & Zoom Architecture Explorer (`50%–500%` Vector Zoom)](https://xuxijie888-cyber.github.io/NeuroDuo/)** — *Portrait-optimized crisp pure-vector SVG canvas with mouse-wheel cursor-centered zoom (`50%–500%`), drag-to-pan, instant bilingual toggle, raw vector SVGs & `3×` Retina 4K PNGs.*  
+> 📖 **Complete 3-Page Architecture Whitepaper (Full-Granularity Diagrams + 10 Core Industrial Moats + 16-Dimension `v3.0.6 ➔ v3.0.12 ➔ v3.1.0 ➔ v3.1.5` Evolution Matrix)**: Read [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md).
 
-### Page 1 / 图一：Five-Layer Biomimetic Dual-Brain Pre-Retrieval, Five Cross-Domain Pillars, Sovereign 2560d Local GPU & Trinity + Artifact + Atomic Seal Closed-Loop Topology (`v3.1.5` 五层双脑与五大支柱全景拓扑)
+### Page 1: Five-Layer Biomimetic Dual-Brain Pre-Retrieval, Five Cross-Domain Pillars, Sovereign 2560d Local GPU & Trinity + Artifact + Atomic Seal Closed-Loop Topology
 
 <p align="center">
   <a href="https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram1_en.svg">
@@ -72,7 +64,7 @@ The name **NeuroDuo ("Biomimetic Dual-Hemisphere Memory" / 仿生双脑记忆)**
   </a>
 </p>
 
-> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG (EN)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram1_en.svg) · [高清纯矢量原图 (中文)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram1_zh.svg)
+> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram1_en.svg) · [3× Retina 4K PNG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram1_en.png)
 
 <details>
 <summary>📐 Click to expand editable Mermaid source (Portrait-Optimized)</summary>
@@ -197,7 +189,7 @@ flowchart TD
 
 </details>
 
-### Page 2 / 图二：`O(1)` 39-Step Cross-Window Auto-Relay (`Hop 1..100`), Anti-Hang Watchdog, Atomic Single-Card Seal (`memory_seal`) & Scoped Single-PID Hot-Reload Sequence (`39` 步跨窗接力、单卡结单与热升级时序图)
+### Page 2: `O(1)` 39-Step Cross-Window Auto-Relay (`Hop 1..100`), Anti-Hang Watchdog, Atomic Single-Card Seal (`memory_seal`) & Scoped Single-PID Hot-Reload Sequence
 
 <p align="center">
   <a href="https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram2_en.svg">
@@ -205,7 +197,7 @@ flowchart TD
   </a>
 </p>
 
-> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG (EN)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram2_en.svg) · [高清纯矢量原图 (中文)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram2_zh.svg)
+> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram2_en.svg) · [3× Retina 4K PNG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram2_en.png)
 
 <details>
 <summary>📐 Click to expand editable Mermaid source (Portrait-Optimized)</summary>
@@ -300,7 +292,7 @@ sequenceDiagram
 
 </details>
 
-### Page 3 / 图三：7-Department Star-Topology Federation (`1 CEO Hub + 6 Specialized Spokes` · `spoke | hub | mesh`) SQL Physical Hard-Wall, `hub_broadcast` & War-Room IM Collaboration Topology (`7` 大部门星型联邦与作战室协同拓扑)
+### Page 3: 7-Department Star-Topology Federation (`1 CEO Hub + 6 Specialized Spokes` · `spoke | hub | mesh`) SQL Physical Hard-Wall, `hub_broadcast` & War-Room IM Collaboration Topology
 
 <p align="center">
   <a href="https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram3_en.svg">
@@ -308,7 +300,7 @@ sequenceDiagram
   </a>
 </p>
 
-> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG (EN)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram3_en.svg) · [高清纯矢量原图 (中文)](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram3_zh.svg)
+> 🔍 **Zoom & Explore:** [Interactive 50%–500% Pan & Zoom Viewer](https://xuxijie888-cyber.github.io/NeuroDuo/) · [Full-Screen Vector SVG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram3_en.svg) · [3× Retina 4K PNG](https://xuxijie888-cyber.github.io/NeuroDuo/diagrams/diagram3_en.png)
 
 <details>
 <summary>📐 Click to expand editable Mermaid source (Portrait-Optimized)</summary>
@@ -384,9 +376,9 @@ flowchart TB
 
 </details>
 
-> 📘 **Full Bilingual Architecture Whitepaper & Multi-Agent CEO Playbook · 深度中英双语架构白皮书与多智能体实战指南**:
-> - **Full Bilingual 6-Diagram Architecture Whitepaper (EN + 🇨🇳 1:1 Diagrams, 10 Industrial Moats & 16-Axis Evolution Matrix) / 完整中英双语三页六图架构白皮书**：**[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)**
-> - **5-Step Multi-Workspace & Universal Technical CEO Playbook / 五步跨工作区联邦与通用技术 CEO 实战手册**：**[`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)**
+> 📘 **Architecture Whitepaper & Multi-Agent CEO Playbook**:
+> - **Full 3-Page Architecture Whitepaper (Full-Granularity Diagrams, 10 Industrial Moats & 16-Axis Evolution Matrix)**: **[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)**
+> - **5-Step Multi-Workspace & Universal Technical CEO Playbook**: **[`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)**
 
 ---
 
@@ -397,7 +389,8 @@ NeuroDuo/
 ├── PROJECT_HANDOVER.md                  # Tier-1 Hot Sliding-Window Hub (start here in new sessions)
 ├── .agents/rules/neural-memory-router.md# L0 Always-On Brainstem Rule (immune to 256k auto-compaction)
 ├── docs/
-│   ├── ARCHITECTURE_BLUEPRINT_v3.1.5.md # Full Bilingual 6-Diagram Architecture Whitepaper & Evolution Matrix
+│   ├── ARCHITECTURE_BLUEPRINT_v3.1.5.md # Full 3-Page Architecture Whitepaper, 10 Moats & Evolution Matrix
+│   ├── QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md # 5-Step Multi-Workspace Federation & Universal CEO Playbook
 │   ├── RULES_RADAR_INDEX.md             # Tier-1.5 Full Single-Line Rule Radar (Rule 1 ~ Rule 31)
 │   ├── CRITICAL_RULES_ARCHIVE.md        # Tier-2 Active Cold Rule Archive (<= 45.0 KB byte wall)
 │   ├── CHANGELOG_ARCHIVE.md             # Tier-2 Active Version Changelog Archive
@@ -419,87 +412,69 @@ NeuroDuo/
     └── githooks/pre-commit              # Pure-LF Git pre-commit dual gate
 ```
 
-## ✨ What's New in `v3.1.0 ~ v3.1.5` & Operational Quick Reference · 核心新特性全景与操作速查
+## ✨ What's New in `v3.1.0 ~ v3.1.5` & Operational Quick Reference
 
-### ① Five Cross-Industry Generic Pillars (`v3.1.0`) · 五大跨行业通用支柱
-1. **Left-Brain Full-Spectrum Doc/Config Symbol Parsing & Section Scope Guards**: Beyond mainstream programming languages, natively indexes section and key-path line spans across `Markdown / JSON / YAML / TOML / SQL / Shell`, enabling physical `code_guards.scope` enforcement on documentation and configuration blocks in `PROJECT_NEURONS.json`.  
-   **左脑全品类文档/配置符号解析与章节作用域守卫**：除主流编程语言外，原生支持 `Markdown / JSON / YAML / TOML / SQL / Shell` 章节与键值级精确行号索引，并支持在 `PROJECT_NEURONS.json` 中使用 `code_guards.scope` 对文档/配置区块实施物理守卫。
-2. **Right-Brain Automatic Relay Checkpoint Folding & Offline Bilingual/Graph Synonym Bridge**: Automatically folds intermediate cross-window relay checkpoints upon task completion (`--collapse-relays`), and bridges zero-overlap terms offline via built-in bilingual lexicons and the neuron graph.  
-   **右脑过程检查点自动折叠与离线双语/图谱同义词桥接**：支持结单时将跨窗接力检查点一键折叠归并（`--collapse-relays`），并在纯离线检索时通过内置双语词典与神经元图谱自动桥接同义词。
+### ① Five Cross-Industry Generic Pillars (`v3.1.0`)
+1. **Left-Brain Full-Spectrum Doc/Config Symbol Parsing & Section Scope Guards**: Beyond mainstream programming languages, natively indexes section and key-path line spans across `Markdown / JSON / YAML / TOML / SQL / Shell`, enabling physical `code_guards.scope` enforcement on documentation and configuration blocks in `PROJECT_NEURONS.json`.
+2. **Right-Brain Automatic Relay Checkpoint Folding & Offline Bilingual/Graph Synonym Bridge**: Automatically folds intermediate cross-window relay checkpoints upon task completion (`--collapse-relays`), and bridges zero-overlap terms offline via built-in bilingual lexicons and the neuron graph:
    ```bash
-   # Memorize milestone conclusion and fold intermediate relay checkpoints / 沉淀阶段定版结论并折叠过程接力检查点
-   python tools/right_brain.py memorize --title "Milestone Finalized / 阶段方案定版" --summary "Core architectural summary / 核心结论摘要" --collapse-relays
+   # Memorize milestone conclusion and fold intermediate relay checkpoints
+   python tools/right_brain.py memorize --title "Milestone Finalized" --summary "Core architectural summary" --collapse-relays
    ```
-3. **Declarative Deliverable & Visual Baseline Gate (`artifact_guards`)**: Enforces deliverable existence/size, JSON metric assertions, and zero-dependency PNG/JPEG/BMP dimension & ROI visual baselines directly in `PROJECT_NEURONS.json`:  
-   **声明式产出物与视觉基线门禁 (`artifact_guards`)**：在 `PROJECT_NEURONS.json` 中声明产出物存在/体积、JSON 指标断言及零依赖 PNG/JPEG/BMP 宽高与 ROI 视觉基线检查：
+3. **Declarative Deliverable & Visual Baseline Gate (`artifact_guards`)**: Enforces deliverable existence/size, JSON metric assertions, and zero-dependency PNG/JPEG/BMP dimension & ROI visual baselines directly in `PROJECT_NEURONS.json`:
    ```bash
    python tools/neuron_audit.py --preflight --verify-artifacts --strict-artifacts
    ```
-4. **Single-Card Atomic Sealing & Ledger Engine (`memory_seal.py` / `seal_memory.py` + 7th MCP Tool `memory_seal`)**: Submit one structured JSON seal card to atomically synchronize Hot/Cold/Radar/Changelog tiers, auto-split archives exceeding `42 KB`, run dual physical gates (with automatic transactional rollback on failure), and refresh both brain hemispheres:  
-   **单卡一键原子结单分账引擎 (`memory_seal.py` / `seal_memory.py` + 第 7 MCP 工具 `memory_seal`)**：提交一张结构化 JSON 结单卡即可原子完成热/冷/雷达/变更四档同步、超 `42 KB` 自动半纪元分卷、双门禁联检（失败自动事务回滚）与左右脑全量刷新：
+4. **Single-Card Atomic Sealing & Ledger Engine (`memory_seal.py` / `seal_memory.py` + 7th MCP Tool `memory_seal`)**: Submit one structured JSON seal card to atomically synchronize Hot/Cold/Radar/Changelog tiers, auto-split archives exceeding `42 KB`, run dual physical gates (with automatic transactional rollback on failure), and refresh both brain hemispheres:
    ```bash
    python tools/memory_seal.py --card .memory_cache/seal_card.json --auto-split --pretty
    ```
-5. **Star-Topology Global Pinned Slot Broadcast (`hub_broadcast`)**: Enables a `hub` node to broadcast slot-overwritable pinned directives downward to all `spoke` compartments, protected by an SQL physical hard wall against upward contamination:  
-   **星型联邦全局置顶状态槽单向广播 (`hub_broadcast`)**：`hub` 节点可向所有 `spoke` 子部门单向发布带槽位覆写的置顶公告，受 SQL 物理硬墙保护严防反向串味：
+5. **Star-Topology Global Pinned Slot Broadcast (`hub_broadcast`)**: Enables a `hub` node to broadcast slot-overwritable pinned directives downward to all `spoke` compartments, protected by an SQL physical hard wall against upward contamination:
    ```bash
-   python tools/right_brain.py memorize --title "Global Release Notice / 全局发布公告" --summary "Unified stage freeze contract / 当前阶段统一约定" --broadcast --slot "global_notice"
+   python tools/right_brain.py memorize --title "Global Release Notice" --summary "Unified stage freeze contract" --broadcast --slot "global_notice"
    python tools/right_brain.py broadcasts --root .
    ```
 
-### ② Sub-Millisecond 20k Full-DB Vector Direct Scan (`v3.1.1`) · 万级全库向量毫秒级直扫
-- Raises the Right-Brain full-database direct vector scan baseline to **`20,000`** records (`12,000` lexical + `8,000` anchor slots).  
-  将右脑全库向量直扫基线提升至 **`20,000`** 条；
-- Introduces **contiguous NumPy BLAS batch matrix dot-product acceleration (`_batch_dot_blobs_with_query`)**, compressing 10k+ cosine similarity scoring to sub-millisecond/millisecond latency (with transparent fallback to pure Python stdlib when NumPy is absent).  
-  引入 **NumPy 连续矩阵批量点积加速（`_batch_dot_blobs_with_query`）**，在存在 NumPy 的环境中将万级相似度打分压至毫秒级（无 NumPy 环境自动无感回退纯 Python 标准库实现）；
-- Hardens cross-ocean cloud embedding API cold handshake timeout to **`4.5s`**, preventing network jitter from stalling main or subagent wakeup pipelines.  
-  将云端向量 API 跨洋冷握手超时加固至 **`4.5s`**，避免网络抖动拖慢主/子代理唤醒链路。
+### ② Sub-Millisecond 20k Full-DB Vector Direct Scan (`v3.1.1`)
+- Raises the Right-Brain full-database direct vector scan baseline to **`20,000`** records (`12,000` lexical + `8,000` anchor slots).
+- Introduces **contiguous NumPy BLAS batch matrix dot-product acceleration (`_batch_dot_blobs_with_query`)**, compressing 10k+ cosine similarity scoring to sub-millisecond/millisecond latency (with transparent fallback to pure Python stdlib when NumPy is absent).
+- Hardens cross-ocean cloud embedding API cold handshake timeout to **`4.5s`**, preventing network jitter from stalling main or subagent wakeup pipelines.
 
-### ③ Option B (Recommended Primary): Sovereign Local GPU Zero-Cost Offline Vector Engine & Live Ping (`v3.1.2 ~ v3.1.4`) · 本地 GPU 零成本离线向量引擎与面板实时验活
-Compared to cloud APIs constrained by network jitter and rate quotas, **workstations equipped with a discrete GPU or unified memory are strongly encouraged to run local `Ollama` + `qwen3-embedding:4b` (2560d)**: zero cloud cost, 100% offline-capable, high semantic precision, and zero data leaving localhost.  
-相比受网络波动与免费额度限制的云端 API，**推荐配备独立显卡或统一内存的工作站采用本机 `Ollama` + `qwen3-embedding:4b`（2560 维）方案**：零费用、断网可用、高语义精度、隐私完全不出本机。
-- **Automatic Idle VRAM Reclamation (`--keep-alive 3m`)**: Explicitly passes `keep_alive="3m"` on every request so the model automatically unloads after 3 minutes of inactivity—never competing with heavy CAD, 3D modeling, or rendering workloads for VRAM.  
-  **闲置显存自动释放 (`--keep-alive 3m`)**：每次请求显式透传 `keep_alive="3m"`，闲置 3 分钟自动从显存卸载模型，绝不与重型图形、三维建模或渲染软件争抢显存。
-- **Sub-`0.35s` Fast-Fail Fallback When Offline**: Runs a lightweight dual-stack loopback TCP pre-probe (`_probe_local_tcp_reachable`) prior to HTTP dispatch; if Ollama is not running, silently falls back to `local_idf` in `<0.35s` with zero lag.  
-  **未启动 `<0.35s` 极速短路降级**：请求前执行轻量本机回环 TCP 预探针（`_probe_local_tcp_reachable`），Ollama 未启动时 `<0.35s` 静默无感退回 `local_idf`（零卡顿）。
-- **Tiered VRAM Cold-Load Timeouts (`15s / 120s`)**: Grants a `15s` cold-load grace window for single online queries and `120s` for batch `backfill-embeddings`, eliminating false timeout fallbacks on initial model load.  
-  **显存冷加载超时宽限 (`15s / 120s`)**：单条在线检索给足 `15s` 冷拉起宽限，批量补算（`backfill-embeddings`）给足 `120s` 宽限，防止首次加载模型误判超时。
-- **Zero-Config `NO_PROXY` Loopback Bypass (`ProxyHandler({})`)**: Starting in `v3.1.3`, automatically constructs a proxy-free transport for `127.0.0.1 / localhost / ::1` even when system-wide global proxies or TUN clients are active—eliminating `502/503` or timeout errors without manual `NO_PROXY` setup.  
-  **开箱免配 `NO_PROXY` 本机回环直通 (`ProxyHandler({})`)**：`v3.1.3` 起针对 `127.0.0.1 / localhost / ::1` 自动构造无代理直连通道，即使本机开启全局代理/TUN 工具也无需手动配置 `NO_PROXY`，彻底根治回环请求误走代理报 `502/503` 或超时问题。
-- **Tab 4 Save-Free Live-Form Ping, 1-Click Preset & Cross-Provider Sanitization (`v3.1.4`)**: Adds a 1-click **"🚀 Local GPU Ollama 2560d"** preset in `⚙️ Vector & Settings`; clicking **Ping** tests live unsaved form parameters immediately (reusing the on-disk key via a `0600` temporary request file when the API Key input is blank), reporting exact provider/model/endpoint/dimension/latency or redacted HTTP status/offline/timeout diagnostics, while sanitizing stale cross-provider fields and supporting official `AQ.*` Google keys.  
-  **图形面板 Tab 4 实时表单免保存 Ping 验活、一键预设与跨驱动源防串味 (`v3.1.4`)**：`⚙️ 向量与设置` 新增「**🚀 本地显卡 Ollama 2560d**」一键预设按钮；点击 Ping 按钮可直接按当前表单实时参数执行**免保存即点即测验活**（留空 API Key 自动复用磁盘已存密钥，通过 `0600` 临时文件安全传递表单密钥），精准展示驱动源 / 模型 / 接口地址 / 维度 / 耗时，或在异常时返回经脱敏的具体 HTTP 状态码 / 服务未启动 / 超时原因；前后端同步执行跨驱动源切换防串味纠偏（自动清理异源残留模型名与接口地址，并全面兼容 `AQ.*` 官方 Google Key）。
+### ③ Option B (Recommended Primary): Sovereign Local GPU Zero-Cost Offline Vector Engine & Live Ping (`v3.1.2 ~ v3.1.4`)
+Compared to cloud APIs constrained by network jitter and rate quotas, **workstations equipped with a discrete GPU or unified memory are strongly encouraged to run local `Ollama` + `qwen3-embedding:4b` (2560d)**: zero cloud cost, 100% offline-capable, high semantic precision, and zero data leaving localhost.
+- **Automatic Idle VRAM Reclamation (`--keep-alive 3m`)**: Explicitly passes `keep_alive="3m"` on every request so the model automatically unloads after 3 minutes of inactivity—never competing with heavy CAD, 3D modeling, or rendering workloads for VRAM.
+- **Sub-`0.35s` Fast-Fail Fallback When Offline**: Runs a lightweight dual-stack loopback TCP pre-probe (`_probe_local_tcp_reachable`) prior to HTTP dispatch; if Ollama is not running, silently falls back to `local_idf` in `<0.35s` with zero lag.
+- **Tiered VRAM Cold-Load Timeouts (`15s / 120s`)**: Grants a `15s` cold-load grace window for single online queries and `120s` for batch `backfill-embeddings`, eliminating false timeout fallbacks on initial model load.
+- **Zero-Config `NO_PROXY` Loopback Bypass (`ProxyHandler({})`)**: Starting in `v3.1.3`, automatically constructs a proxy-free transport for `127.0.0.1 / localhost / ::1` even when system-wide global proxies or TUN clients are active—eliminating `502/503` or timeout errors without manual `NO_PROXY` setup.
+- **Tab 4 Save-Free Live-Form Ping, 1-Click Preset & Cross-Provider Sanitization (`v3.1.4`)**: Adds a 1-click **"🚀 Local GPU Ollama 2560d"** preset in `⚙️ Vector & Settings`; clicking **Ping** tests live unsaved form parameters immediately (reusing the on-disk key via a `0600` temporary request file when the API Key input is blank), reporting exact provider/model/endpoint/dimension/latency or redacted HTTP status/offline/timeout diagnostics, while sanitizing stale cross-provider fields and supporting official `AQ.*` Google keys.
 
 ```bash
-# 1) Pull the local 2560-dim high-precision embedding model / 拉取本地 2560 维高精向量模型
+# 1) Pull the local 2560-dim high-precision embedding model
 ollama pull qwen3-embedding:4b
 
-# 2) Save global config (~/.gemini/config/right_brain_config.json, chmod 0600, shared across all repos) / 一键写入全局配置
+# 2) Save global config (~/.gemini/config/right_brain_config.json, chmod 0600, shared across all repos)
 python tools/right_brain.py config --provider ollama --base-url "http://127.0.0.1:11434" --model "qwen3-embedding:4b" --keep-alive 3m
 
-# 3) Run live connectivity check (expect: live_ping: OK ... dim=2560) / 发起真实连通性验活
+# 3) Run live connectivity check (expect: live_ping: OK ... dim=2560)
 python tools/right_brain.py status --root . --ping
 
-# 4) Re-embed historical records after switching from local_idf or legacy dimensions / 跨模型全库向量换芯重算
+# 4) Re-embed historical records after switching from local_idf or legacy dimensions
 python tools/right_brain.py backfill-embeddings --root . --limit 2000
 ```
 
-| Symptom / 常见现象 | Root Cause / 根因说明 | Recommended Action / 推荐处置 |
+| Symptom | Root Cause | Recommended Action |
 | :--- | :--- | :--- |
-| `status --ping` reports fallback to `local_idf`<br>`status --ping` 提示回退 `local_idf` | Local Ollama service is not running yet<br>本机 Ollama 服务尚未启动 | Start Ollama and re-run `status --root . --ping` (`<0.35s` auto-fallback keeps workflows unblocked while offline)<br>启动 Ollama 后重跑 `status --root . --ping`（未启动期间 `<0.35s` 自动降级，不影响正常使用） |
-| First `--ping` takes several to ~10+ seconds<br>首次 `--ping` 耗时数秒至十余秒 | Initial cold load of model weights from disk into VRAM<br>模型首次从磁盘冷加载进显存 | Normal cold start (`15s` online / `120s` batch grace window); subsequent warm calls return in milliseconds<br>属正常冷启动（已放宽 `15s` / 批量 `120s` 宽限），后续热调用毫秒级返回 |
-| Localhost requests fail under system global proxy<br>开启系统全局代理后本机请求异常 | Legacy HTTP clients routed `127.0.0.1` through the proxy<br>传统客户端将 `127.0.0.1` 误送代理 | Upgrade to `v3.1.3` (or newer), which enforces `ProxyHandler({})` direct loopback with zero `NO_PROXY` setup<br>升级至 `v3.1.3` 已自动启用 `ProxyHandler({})` 回环直通，开箱免配 `NO_PROXY` |
-| Legacy records miss new vectors after switching to `qwen3-embedding:4b`<br>切到 `qwen3-embedding:4b` 后旧记录未命中新向量 | Historical rows still hold 768/1024-dim or empty vectors<br>历史条目仍为旧 768/1024 维或无向量 | Run `python tools/right_brain.py backfill-embeddings --root . --limit 2000` to re-index the full store<br>运行 `python tools/right_brain.py backfill-embeddings --root . --limit 2000` 全库换芯重算 |
-| Need to free VRAM immediately for heavy graphics apps<br>需要立刻腾出显存给大型图形软件 | Model is still within its 3-minute keep-alive window<br>模型正处于 3 分钟保活窗口内 | Releases automatically after 3 minutes by default; set `--keep-alive 0` for immediate unload after each call<br>默认 3 分钟自动释放；如需即用即卸，可改设 `--keep-alive 0` |
+| `status --ping` reports fallback to `local_idf` | Local Ollama service is not running yet | Start Ollama and re-run `status --root . --ping` (`<0.35s` auto-fallback keeps workflows unblocked while offline) |
+| First `--ping` takes several to ~10+ seconds | Initial cold load of model weights from disk into VRAM | Normal cold start (`15s` online / `120s` batch grace window); subsequent warm calls return in milliseconds |
+| Localhost requests fail under system global proxy | Legacy HTTP clients routed `127.0.0.1` through the proxy | Upgrade to `v3.1.3` (or newer), which enforces `ProxyHandler({})` direct loopback with zero `NO_PROXY` setup |
+| Legacy records miss new vectors after switching to `qwen3-embedding:4b` | Historical rows still hold 768/1024-dim or empty vectors | Run `python tools/right_brain.py backfill-embeddings --root . --limit 2000` to re-index the full store |
+| Need to free VRAM immediately for heavy graphics apps | Model is still within its 3-minute keep-alive window | Releases automatically after 3 minutes by default; set `--keep-alive 0` for immediate unload after each call |
 
-### ④ Surgical Sidecar Hot-Restart, Zero-Cache WebView & Physical Three-Source Mirror (`v3.1.5` / `Rule 31`) · 覆盖升级精准热重启、WebView 零缓存与物理三源镜像
-Permanently resolves the three classic in-place upgrade hazards—stale resident Sidecar processes lingering in memory, cached WebView HTML refusing to refresh, and missing installer payload files:  
-彻底根治存量用户覆盖升级后旧版驻留 Sidecar 内存滞留、WebView 旧缓存不刷新及安装源物理缺失等三大升级隐患：
-- **Automatic Surgical Hot-Restart of Resident Sidecar on In-Place Upgrade**: After writing updated files, `installer/install.py` (`restart_resident_desktop_context_sidecar`) and `tools/sync_and_pack.py --push-live` first invoke `POST /shutdown-for-upgrade` over `127.0.0.1` direct loopback (authenticated with `X-Relay-Token` to trigger `handleSuperseded('installer_upgrade_restart')` graceful exit). If an older resident Sidecar lacks that endpoint, it resolves the listening PID strictly scoped to the current `home_dir` via `sidecar_endpoint.json` and `sidecar.log`, verifies the single-process `main.mjs` command-line fingerprint, and terminates only that exact PID (never `/T` tree-kill or global `node` kill) so the host respawns the new binary within seconds.  
-  **覆盖升级自动精准热重启旧版驻留 Sidecar**：`installer/install.py`（`restart_resident_desktop_context_sidecar`）与 `tools/sync_and_pack.py --push-live` 写入新文件后，优先经 `127.0.0.1` 回环直连调用 `POST /shutdown-for-upgrade`（携带 `X-Relay-Token` 鉴权触发 `handleSuperseded('installer_upgrade_restart')` 优雅退场）；若旧版尚未提供该接口，则按 `sidecar_endpoint.json` 与 `sidecar.log` 双源严格限定当前 `home_dir` 反查监听 PID，并经单进程命令行 `main.mjs` 指纹校验后精准终止（严禁 `/T` 进程树连坐或全局盲杀），由宿主秒级自动拉起新版进程。
-- **Zero-Cache Response Headers & UI Version Badge Across WebView & Standalone Console**: `plugins/desktop-context/sidecars/context/main.mjs` (`app.page('/')`) and both `memory_dashboard.py` entrypoints (`_send_html`) uniformly emit `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`, and `X-TTM-UI-Version`, while rendering the live version badge (`id="ttm-ui-version"`) in the console header—locked into the `11`-file `ssot_version_files` automated SSoT gate.  
-  **WebView / 独立总控台零缓存响应头与版本号徽标**：`plugins/desktop-context/sidecars/context/main.mjs`（`app.page('/')`）与双端 `memory_dashboard.py`（`_send_html`）统一输出 `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`、`Pragma: no-cache`、`Expires: 0` 与 `X-TTM-UI-Version` 四项响应头，面板顶部同步显示版本号徽标（`id="ttm-ui-version"`），并纳入 `11` 项 `ssot_version_files` 单源版本自动对齐门禁。
-- **Physical Three-Source Mirror & Post-Write Atomic Verification (`installer/payload/plugins/desktop-context/`)**: `sync_and_pack.py --pack` enforces 100% pure-LF normalization and three-way SHA-256 bit-identity across `plugins/desktop-context/`, `installer/payload/plugins/desktop-context/`, and the 10 runtime files inside the universal distribution ZIP. The installer fails closed if any payload file is missing, performs per-file atomic copy with SHA-256 verification (`_atomic_copy_file_with_verify`), and runs post-write readback assertions on critical `index.html` UI anchors (`value="ollama"`, `data-emb-preset="ollama"`).  
-  **`installer/payload/plugins/desktop-context/` 物理三源镜像与原子校验**：`sync_and_pack.py --pack` 强制将 `plugins/desktop-context/`、物理镜像 `installer/payload/plugins/desktop-context/` 与通用发行包 ZIP 内的 10 个纯净运行文件对齐为 100% 纯 LF 且 SHA-256 三源全等；安装器缺失载荷时立即 Fail-Closed 阻断，并执行逐文件原子写后 SHA-256 校验（`_atomic_copy_file_with_verify`）及 `index.html` 关键 UI 锚点（`value="ollama"`、`data-emb-preset="ollama"`）回读自检。
+### ④ Surgical Sidecar Hot-Restart, Zero-Cache WebView & Physical Three-Source Mirror (`v3.1.5` / `Rule 31`)
+Permanently resolves the three classic in-place upgrade hazards—stale resident Sidecar processes lingering in memory, cached WebView HTML refusing to refresh, and missing installer payload files:
+- **Automatic Surgical Hot-Restart of Resident Sidecar on In-Place Upgrade**: After writing updated files, `installer/install.py` (`restart_resident_desktop_context_sidecar`) and `tools/sync_and_pack.py --push-live` first invoke `POST /shutdown-for-upgrade` over `127.0.0.1` direct loopback (authenticated with `X-Relay-Token` to trigger `handleSuperseded('installer_upgrade_restart')` graceful exit). If an older resident Sidecar lacks that endpoint, it resolves the listening PID strictly scoped to the current `home_dir` via `sidecar_endpoint.json` and `sidecar.log`, verifies the single-process `main.mjs` command-line fingerprint, and terminates only that exact PID (never `/T` tree-kill or global `node` kill) so the host respawns the new binary within seconds.
+- **Zero-Cache Response Headers & UI Version Badge Across WebView & Standalone Console**: `plugins/desktop-context/sidecars/context/main.mjs` (`app.page('/')`) and both `memory_dashboard.py` entrypoints (`_send_html`) uniformly emit `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`, and `X-TTM-UI-Version`, while rendering the live version badge (`id="ttm-ui-version"`) in the console header—locked into the `11`-file `ssot_version_files` automated SSoT gate.
+- **Physical Three-Source Mirror & Post-Write Atomic Verification (`installer/payload/plugins/desktop-context/`)**: `sync_and_pack.py --pack` enforces 100% pure-LF normalization and three-way SHA-256 bit-identity across `plugins/desktop-context/`, `installer/payload/plugins/desktop-context/`, and the 10 runtime files inside the universal distribution ZIP. The installer fails closed if any payload file is missing, performs per-file atomic copy with SHA-256 verification (`_atomic_copy_file_with_verify`), and runs post-write readback assertions on critical `index.html` UI anchors (`value="ollama"`, `data-emb-preset="ollama"`).
 
 ## Quick Commands
 
@@ -524,52 +499,44 @@ python -m unittest discover -s plugins/desktop-context/tests -p "test_*.py"
 python tools/neural_router.py wakeup -i "upgrade global routing rules and verify regression gates" -t "installer/install.py"
 ```
 
-## 🎛️ 4-Tab Visual Governance Console (Zero-CLI Configuration) · 可视化治理总控台
+## 🎛️ 4-Tab Visual Governance Console (Zero-CLI Configuration)
 
-Manage star-topology federation, Dual-Brain memory entries, live embedding Ping verification, and cross-session auto-relay graphically without memorizing any CLI flags:  
-无需记忆任何终端参数，支持全图形化管理联邦共享、左右脑记忆、向量模型 Key 验活与跨会话自动接力：
+Manage star-topology federation, Dual-Brain memory entries, live embedding Ping verification, and cross-session auto-relay graphically without memorizing any CLI flags:
 
-- **Native Bilingual UI (`🌐 EN | 中文`)**: Auto-detects English (`en`) on overseas hosts and Chinese (`zh`) on Chinese hosts via `navigator.language`, with instant 1-click zero-reload switching across all 4 Tabs, Web Console, 7 MCP tool schemas, and `--lang {auto,en,zh}` CLI installer.  
-  **原生中英双语界面 (`🌐 EN | 中文`)**：基于 `navigator.language` 自动识别海外英文（`en`）与中文环境（`zh`），支持四标签面板、独立 Web 控制台、7 大 MCP 工具 Schema 与 `--lang {auto,en,zh}` 安装器一键零刷新切换。
+- **Native Dual-Language UI (`🌐 EN | ZH`)**: Auto-detects system locale via `navigator.language`, with instant 1-click zero-reload language switching across all 4 Tabs, Web Console, 7 MCP tool schemas, and `--lang {auto,en,zh}` CLI installer.
 
-1. **Google Antigravity 2.0 Desktop (Native Deep Integration)**: The 1-click installer deploys the full 10-file `desktop-context` runtime out of the box (starting in `v3.1.5`, in-place upgrades automatically trigger a surgical hot-restart of any older resident Sidecar and enforce zero-cache WebView headers plus the `X-TTM-UI-Version` header badge). Open the right-hand `Context Usage` sidebar and switch across the 4 tabs (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) to configure star-topology federation roles (`spoke | hub | mesh` dropdown with smart pre-selection and `👑/📡/🔗` badges), apply 1-click presets such as **"🚀 Local GPU Ollama 2560d"** with **save-free live-form Ping verification** (reusing on-disk keys when blank, displaying provider/model/endpoint/dimension/latency or redacted HTTP/offline/timeout diagnostics, with automatic cross-provider field sanitization and `AQ.*` official Google key support), trigger 50× batch vector backfill or 15s debounced background sleep consolidation (`auto_backfill`), curate Dual-Brain memories, and tune the relay waterline slider (`45%~85%`, adaptive `<=62%` early relay for `>=450k` large-window models) and max auto-relay hops (`1~100`).  
-   **Google Antigravity 2.0 桌面端（原生深度适配）**：一键安装器默认已将 `desktop-context` 10 文件运行时打包自动装齐（`v3.1.5` 起覆盖升级自动精准热重启旧版驻留 Sidecar，并强制输出 WebView 零缓存响应头与 `X-TTM-UI-Version` 面板版本号徽标），直接展开右侧 `Context Usage` 侧边栏，点击顶部四标签（`📊 水位监控` · `🌐 跨部门联邦` · `🧠 左右脑中枢` · `⚙️ 向量与设置`），即可全可视化配置星型单向汇报联邦角色（`spoke | hub | mesh` 三档下拉、智能预选与 `👑/📡/🔗` 徽章）、使用「**🚀 本地显卡 Ollama 2560d**」等一键预设并执行**实时表单免保存即点即测 Ping 验活**（留空 API Key 自动复用磁盘已存密钥，精准展示驱动源/模型/接口地址/维度/耗时或脱敏后的具体 HTTP 状态码/未启动/超时原因，且前后端自动执行跨驱动源防串味纠偏并兼容 `AQ.*` 官方 Google Key）、一键 50× 批量向量补算与开启后台 15s 防抖静默睡眠整理 (`auto_backfill`)、管理左右脑记忆，以及调节换窗水位滑块（`45%~85%`，`>=450k` 大窗口模型自适应 `<=62%` 提前换窗）与自动换窗跳数上限（`1~100`）。
-2. **Other Terminal & IDE Agents (Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — Standalone Local Browser Console)**: Native embedded IDE Sidecar and automatic cross-window spawning are currently Antigravity-specific, while all other supported agents share the exact same 4-Tab Governance Console (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) in your local browser via a single command:  
-   **其他终端客户端（Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — 本地浏览器独立 Web 面板）**：目前尚未针对上述客户端原生移植 IDE 内嵌 Sidecar 与跨窗自动拉起面板，但可运行一行命令在本地浏览器打开同源四标签配置台管理记忆与向量配置：
+1. **Google Antigravity 2.0 Desktop (Native Deep Integration)**: The 1-click installer deploys the full 10-file `desktop-context` runtime out of the box (starting in `v3.1.5`, in-place upgrades automatically trigger a surgical hot-restart of any older resident Sidecar and enforce zero-cache WebView headers plus the `X-TTM-UI-Version` header badge). Open the right-hand `Context Usage` sidebar and switch across the 4 tabs (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) to configure star-topology federation roles (`spoke | hub | mesh` dropdown with smart pre-selection and `👑/📡/🔗` badges), apply 1-click presets such as **"🚀 Local GPU Ollama 2560d"** with **save-free live-form Ping verification** (reusing on-disk keys when blank, displaying provider/model/endpoint/dimension/latency or redacted HTTP/offline/timeout diagnostics, with automatic cross-provider field sanitization and `AQ.*` official Google key support), trigger 50× batch vector backfill or 15s debounced background sleep consolidation (`auto_backfill`), curate Dual-Brain memories, and tune the relay waterline slider (`45%~85%`, adaptive `<=62%` early relay for `>=450k` large-window models) and max auto-relay hops (`1~100`).
+2. **Other Terminal & IDE Agents (Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — Standalone Local Browser Console)**: Native embedded IDE Sidecar and automatic cross-window spawning are currently Antigravity-specific, while all other supported agents share the exact same 4-Tab Governance Console (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) in your local browser via a single command:
    ```bash
    python tools/memory_dashboard.py serve --open
-   # Or run directly from the global installation before initializing a repo / 尚未初始化项目时也可直接运行全局副本：
+   # Or run directly from the global installation before initializing a repository:
    # python ~/.gemini/config/skills/three-tier-memory/scripts/memory_dashboard.py serve --open
    ```
 
-## 🟣 Cloud Embedding Alternatives & Star-Topology Federation Binding · 右脑云端向量备选方案与跨部门联邦绑定
+## 🟣 Cloud Embedding Alternatives & Star-Topology Federation Binding
 
-With zero external vector configuration, NeuroDuo runs out of the box on local `local_idf` (hybrid character/token TF-IDF + SQLite FTS5 compartment-isolated retrieval). On machines without a local GPU, you can optionally configure free cloud embedding providers; credentials are stored outside Git with `0600` permissions at `~/.gemini/config/right_brain_config.json` (taking precedence over legacy environment variables, **configured once and shared across all local projects**):  
-不配任何向量引擎时默认开箱运行本地 `local_idf`（字符/词元混合 TF-IDF + SQLite FTS5 防串味模式）。如设备无本地 GPU，可选配以下免费云端向量源；凭证以 `0600` 权限独立保存在仓库外 `~/.gemini/config/right_brain_config.json`（绝不入 Git，优先级高于系统同名旧环境变量，**一次配置本机所有项目永久通用**）：
+With zero external vector configuration, NeuroDuo runs out of the box on local `local_idf` (hybrid character/token TF-IDF + SQLite FTS5 compartment-isolated retrieval). On machines without a local GPU, you can optionally configure free cloud embedding providers; credentials are stored outside Git with `0600` permissions at `~/.gemini/config/right_brain_config.json` (taking precedence over legacy environment variables, **configured once and shared across all local projects**):
 
-- **Cloud Option A: Official Free Google Gemini Embedding Key (768-dim `gemini-embedding-001`, requires Google API network access)**  
-  **云端方案 A：谷歌官方免费原生 Key（768 维 `gemini-embedding-001`，需本机网络/代理可访问谷歌）**
-  1. Visit `https://aistudio.google.com/app/api-keys` ➔ click **`Create API key`** to copy a native key (do not use third-party chat-only relay tokens lacking embedding endpoints).  
-     访问 `https://aistudio.google.com/app/api-keys` ➔ 点击 **`Create API key`** 复制原生密钥（请勿使用无向量权限的第三方中转站聊天令牌）。
-  2. Save configuration in one command / 一键写入：
+- **Cloud Option A: Official Free Google Gemini Embedding Key (768-dim `gemini-embedding-001`, requires Google API network access)**
+  1. Visit `https://aistudio.google.com/app/api-keys` ➔ click **`Create API key`** to copy a native key (do not use third-party chat-only relay tokens lacking embedding endpoints).
+  2. Save configuration in one command:
      ```bash
      python tools/right_brain.py config --provider gemini --model gemini-embedding-001 --api-key "YOUR_OFFICIAL_GEMINI_KEY"
      ```
-- **Cloud Option B: OpenAI-Compatible Cloud Provider (e.g., SiliconFlow `BAAI/bge-m3` 1024-dim, direct connection in CN)**  
-  **云端方案 B：国内免代理直连免费源（硅基流动 `BAAI/bge-m3` 1024 维 / 兼容 OpenAI 接口）**
+- **Cloud Option B: OpenAI-Compatible Cloud Provider (e.g., SiliconFlow `BAAI/bge-m3` 1024-dim)**
   ```bash
   python tools/right_brain.py config --provider openai --base-url "https://api.siliconflow.cn/v1" --model "BAAI/bge-m3" --api-key "YOUR_API_KEY"
   ```
-- **Live Connectivity Verification & Star-Topology Federation Binding · 真实联网/本机验活与星型单向汇报联邦绑定**:
+- **Live Connectivity Verification & Star-Topology Federation Binding**:
   ```bash
-  # Run live embedding self-check (expect: live_ping: OK ... dim=2560/1024/768) / 发起真实向量自检
+  # Run live embedding self-check (expect: live_ping: OK ... dim=2560/1024/768)
   python tools/right_brain.py status --root . --ping
 
-  # Bind multi-workspace compartments to a Star-Topology Federation DB (right_brain.py bind --project ... --dept ... --role hub|spoke)
-  # 同项目多部门工作区绑定星型单向汇报联邦库（spoke 职能子部门 SQL 物理硬墙防串味与倒灌 / hub 指挥中心全域只读+filter_dept / mesh 平级兼容）
+  # Bind multi-workspace compartments to a Star-Topology Federation DB
+  # (spoke: SQL physical hard-wall isolation / hub: global read-only + filter_dept / mesh: peer opt-in)
   python tools/right_brain.py bind --project "your-project" --dept "core-team" --role spoke
   ```
 
-> 🧠 **Full Bilingual Architecture Whitepaper · 完整中英双语三页六图架构白皮书**：[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)  
-> 🏛️ **5-Step Multi-Workspace & Universal Technical CEO Playbook · 五步跨工作区联邦与通用技术 CEO 实战手册**：[`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)  
-> 📦 **Offline Bundle Manual & 7-Agent Installer Guide · 离线发行包与 7 端安装指南**：[`dist/README.md`](dist/README.md) · [`installer/README.md`](installer/README.md)
+> 🧠 **Full 3-Page Architecture Whitepaper**: [`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)  
+> 🏛️ **5-Step Multi-Workspace & Universal Technical CEO Playbook**: [`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)  
+> 📦 **Offline Bundle Manual & 7-Agent Installer Guide**: [`dist/README.md`](dist/README.md) · [`installer/README.md`](installer/README.md)
