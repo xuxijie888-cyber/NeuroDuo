@@ -384,7 +384,9 @@ flowchart TB
 
 </details>
 
-> 🇨🇳 **中文原版 1:1 全颗粒度三页架构图（图一 · 图二 · 图三）、十大工业级护城河中英对照全集与 16 维度四代演进矩阵**：请点击查阅完整技术白皮书 **[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)**。
+> 📘 **Full Bilingual Architecture Whitepaper & Multi-Agent CEO Playbook · 深度中英双语架构白皮书与多智能体实战指南**:
+> - **Full Bilingual 6-Diagram Architecture Whitepaper (EN + 🇨🇳 1:1 Diagrams, 10 Industrial Moats & 16-Axis Evolution Matrix) / 完整中英双语三页六图架构白皮书**：**[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)**
+> - **5-Step Multi-Workspace & Universal Technical CEO Playbook / 五步跨工作区联邦与通用技术 CEO 实战手册**：**[`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)**
 
 ---
 
@@ -417,68 +419,87 @@ NeuroDuo/
     └── githooks/pre-commit              # Pure-LF Git pre-commit dual gate
 ```
 
-## ✨ `v3.1.0 ~ v3.1.5` 核心新特性全景与操作速查
+## ✨ What's New in `v3.1.0 ~ v3.1.5` & Operational Quick Reference · 核心新特性全景与操作速查
 
-### ① 五大跨行业通用支柱 (`v3.1.0`)
-1. **左脑全品类文档/配置符号解析与章节作用域守卫**：除主流编程语言外，原生支持 `Markdown / JSON / YAML / TOML / SQL / Shell` 章节与键值级精确行号索引，并支持在 `PROJECT_NEURONS.json` 中使用 `code_guards.scope` 对文档/配置区块实施物理守卫。
-2. **右脑过程检查点自动折叠与离线双语/图谱同义词桥接**：支持结单时将跨窗接力检查点一键折叠归并（`--collapse-relays`），并在纯离线检索时通过内置双语词典与神经元图谱自动桥接同义词。
+### ① Five Cross-Industry Generic Pillars (`v3.1.0`) · 五大跨行业通用支柱
+1. **Left-Brain Full-Spectrum Doc/Config Symbol Parsing & Section Scope Guards**: Beyond mainstream programming languages, natively indexes section and key-path line spans across `Markdown / JSON / YAML / TOML / SQL / Shell`, enabling physical `code_guards.scope` enforcement on documentation and configuration blocks in `PROJECT_NEURONS.json`.  
+   **左脑全品类文档/配置符号解析与章节作用域守卫**：除主流编程语言外，原生支持 `Markdown / JSON / YAML / TOML / SQL / Shell` 章节与键值级精确行号索引，并支持在 `PROJECT_NEURONS.json` 中使用 `code_guards.scope` 对文档/配置区块实施物理守卫。
+2. **Right-Brain Automatic Relay Checkpoint Folding & Offline Bilingual/Graph Synonym Bridge**: Automatically folds intermediate cross-window relay checkpoints upon task completion (`--collapse-relays`), and bridges zero-overlap terms offline via built-in bilingual lexicons and the neuron graph.  
+   **右脑过程检查点自动折叠与离线双语/图谱同义词桥接**：支持结单时将跨窗接力检查点一键折叠归并（`--collapse-relays`），并在纯离线检索时通过内置双语词典与神经元图谱自动桥接同义词。
    ```bash
-   python tools/right_brain.py memorize --title "阶段方案定版" --summary "核心结论摘要" --collapse-relays
+   # Memorize milestone conclusion and fold intermediate relay checkpoints / 沉淀阶段定版结论并折叠过程接力检查点
+   python tools/right_brain.py memorize --title "Milestone Finalized / 阶段方案定版" --summary "Core architectural summary / 核心结论摘要" --collapse-relays
    ```
-3. **声明式产出物与视觉基线门禁 (`artifact_guards`)**：在 `PROJECT_NEURONS.json` 中声明产出物存在/体积、JSON 指标断言及零依赖 PNG/JPEG/BMP 宽高与 ROI 视觉基线检查：
+3. **Declarative Deliverable & Visual Baseline Gate (`artifact_guards`)**: Enforces deliverable existence/size, JSON metric assertions, and zero-dependency PNG/JPEG/BMP dimension & ROI visual baselines directly in `PROJECT_NEURONS.json`:  
+   **声明式产出物与视觉基线门禁 (`artifact_guards`)**：在 `PROJECT_NEURONS.json` 中声明产出物存在/体积、JSON 指标断言及零依赖 PNG/JPEG/BMP 宽高与 ROI 视觉基线检查：
    ```bash
    python tools/neuron_audit.py --preflight --verify-artifacts --strict-artifacts
    ```
-4. **单卡一键原子结单分账引擎 (`memory_seal.py` / `seal_memory.py` + 第 7 MCP 工具 `memory_seal`)**：提交一张结构化 JSON 结单卡即可原子完成热/冷/雷达/变更四档同步、超 `42 KB` 自动半纪元分卷、双门禁联检（失败自动事务回滚）与左右脑全量刷新：
+4. **Single-Card Atomic Sealing & Ledger Engine (`memory_seal.py` / `seal_memory.py` + 7th MCP Tool `memory_seal`)**: Submit one structured JSON seal card to atomically synchronize Hot/Cold/Radar/Changelog tiers, auto-split archives exceeding `42 KB`, run dual physical gates (with automatic transactional rollback on failure), and refresh both brain hemispheres:  
+   **单卡一键原子结单分账引擎 (`memory_seal.py` / `seal_memory.py` + 第 7 MCP 工具 `memory_seal`)**：提交一张结构化 JSON 结单卡即可原子完成热/冷/雷达/变更四档同步、超 `42 KB` 自动半纪元分卷、双门禁联检（失败自动事务回滚）与左右脑全量刷新：
    ```bash
    python tools/memory_seal.py --card .memory_cache/seal_card.json --auto-split --pretty
    ```
-5. **星型联邦全局置顶状态槽单向广播 (`hub_broadcast`)**：`hub` 节点可向所有 `spoke` 子部门单向发布带槽位覆写的置顶公告，受 SQL 物理硬墙保护严防反向串味：
+5. **Star-Topology Global Pinned Slot Broadcast (`hub_broadcast`)**: Enables a `hub` node to broadcast slot-overwritable pinned directives downward to all `spoke` compartments, protected by an SQL physical hard wall against upward contamination:  
+   **星型联邦全局置顶状态槽单向广播 (`hub_broadcast`)**：`hub` 节点可向所有 `spoke` 子部门单向发布带槽位覆写的置顶公告，受 SQL 物理硬墙保护严防反向串味：
    ```bash
-   python tools/right_brain.py memorize --title "全局发布公告" --summary "当前阶段统一约定" --broadcast --slot "global_notice"
+   python tools/right_brain.py memorize --title "Global Release Notice / 全局发布公告" --summary "Unified stage freeze contract / 当前阶段统一约定" --broadcast --slot "global_notice"
    python tools/right_brain.py broadcasts --root .
    ```
 
-### ② 万级全库向量毫秒级直扫 (`v3.1.1`)
-- 将右脑全库向量直扫基线提升至 **`20,000`** 条；
-- 引入 **NumPy 连续矩阵批量点积加速（`_batch_dot_blobs_with_query`）**，在存在 NumPy 的环境中将万级相似度打分压至毫秒级（无 NumPy 环境自动无感回退纯 Python 标准库实现）；
-- 将云端向量 API 跨洋冷握手超时加固至 **`4.5s`**，避免网络抖动拖慢主/子代理唤醒链路。
+### ② Sub-Millisecond 20k Full-DB Vector Direct Scan (`v3.1.1`) · 万级全库向量毫秒级直扫
+- Raises the Right-Brain full-database direct vector scan baseline to **`20,000`** records (`12,000` lexical + `8,000` anchor slots).  
+  将右脑全库向量直扫基线提升至 **`20,000`** 条；
+- Introduces **contiguous NumPy BLAS batch matrix dot-product acceleration (`_batch_dot_blobs_with_query`)**, compressing 10k+ cosine similarity scoring to sub-millisecond/millisecond latency (with transparent fallback to pure Python stdlib when NumPy is absent).  
+  引入 **NumPy 连续矩阵批量点积加速（`_batch_dot_blobs_with_query`）**，在存在 NumPy 的环境中将万级相似度打分压至毫秒级（无 NumPy 环境自动无感回退纯 Python 标准库实现）；
+- Hardens cross-ocean cloud embedding API cold handshake timeout to **`4.5s`**, preventing network jitter from stalling main or subagent wakeup pipelines.  
+  将云端向量 API 跨洋冷握手超时加固至 **`4.5s`**，避免网络抖动拖慢主/子代理唤醒链路。
 
-### ③ 组合 B（推荐主力）：本地 GPU 零成本离线向量引擎与面板实时验活 (`v3.1.2 ~ v3.1.4`)
+### ③ Option B (Recommended Primary): Sovereign Local GPU Zero-Cost Offline Vector Engine & Live Ping (`v3.1.2 ~ v3.1.4`) · 本地 GPU 零成本离线向量引擎与面板实时验活
+Compared to cloud APIs constrained by network jitter and rate quotas, **workstations equipped with a discrete GPU or unified memory are strongly encouraged to run local `Ollama` + `qwen3-embedding:4b` (2560d)**: zero cloud cost, 100% offline-capable, high semantic precision, and zero data leaving localhost.  
 相比受网络波动与免费额度限制的云端 API，**推荐配备独立显卡或统一内存的工作站采用本机 `Ollama` + `qwen3-embedding:4b`（2560 维）方案**：零费用、断网可用、高语义精度、隐私完全不出本机。
-- **闲置显存自动释放 (`--keep-alive 3m`)**：每次请求显式透传 `keep_alive="3m"`，闲置 3 分钟自动从显存卸载模型，绝不与重型图形、三维建模或渲染软件争抢显存。
-- **未启动 `<0.35s` 极速短路降级**：请求前执行轻量本机回环 TCP 预探针（`_probe_local_tcp_reachable`），Ollama 未启动时 `<0.35s` 静默无感退回 `local_idf`（零卡顿）。
-- **显存冷加载超时宽限 (`15s / 120s`)**：单条在线检索给足 `15s` 冷拉起宽限，批量补算（`backfill-embeddings`）给足 `120s` 宽限，防止首次加载模型误判超时。
-- **开箱免配 `NO_PROXY` 本机回环直通 (`ProxyHandler({})`)**：`v3.1.3` 起针对 `127.0.0.1 / localhost / ::1` 自动构造无代理直连通道，即使本机开启全局代理/TUN 工具也无需手动配置 `NO_PROXY`，彻底根治回环请求误走代理报 `502/503` 或超时问题。
-- **图形面板 Tab 4 实时表单免保存 Ping 验活、一键预设与跨驱动源防串味 (`v3.1.4`)**：`⚙️ 向量与设置` 新增「**🚀 本地显卡 Ollama 2560d**」一键预设按钮；点击 Ping 按钮可直接按当前表单实时参数执行**免保存即点即测验活**（留空 API Key 自动复用磁盘已存密钥，通过 `0600` 临时文件安全传递表单密钥），精准展示驱动源 / 模型 / 接口地址 / 维度 / 耗时，或在异常时返回经脱敏的具体 HTTP 状态码 / 服务未启动 / 超时原因；前后端同步执行跨驱动源切换防串味纠偏（自动清理异源残留模型名与接口地址，并全面兼容 `AQ.*` 官方 Google Key）。
+- **Automatic Idle VRAM Reclamation (`--keep-alive 3m`)**: Explicitly passes `keep_alive="3m"` on every request so the model automatically unloads after 3 minutes of inactivity—never competing with heavy CAD, 3D modeling, or rendering workloads for VRAM.  
+  **闲置显存自动释放 (`--keep-alive 3m`)**：每次请求显式透传 `keep_alive="3m"`，闲置 3 分钟自动从显存卸载模型，绝不与重型图形、三维建模或渲染软件争抢显存。
+- **Sub-`0.35s` Fast-Fail Fallback When Offline**: Runs a lightweight dual-stack loopback TCP pre-probe (`_probe_local_tcp_reachable`) prior to HTTP dispatch; if Ollama is not running, silently falls back to `local_idf` in `<0.35s` with zero lag.  
+  **未启动 `<0.35s` 极速短路降级**：请求前执行轻量本机回环 TCP 预探针（`_probe_local_tcp_reachable`），Ollama 未启动时 `<0.35s` 静默无感退回 `local_idf`（零卡顿）。
+- **Tiered VRAM Cold-Load Timeouts (`15s / 120s`)**: Grants a `15s` cold-load grace window for single online queries and `120s` for batch `backfill-embeddings`, eliminating false timeout fallbacks on initial model load.  
+  **显存冷加载超时宽限 (`15s / 120s`)**：单条在线检索给足 `15s` 冷拉起宽限，批量补算（`backfill-embeddings`）给足 `120s` 宽限，防止首次加载模型误判超时。
+- **Zero-Config `NO_PROXY` Loopback Bypass (`ProxyHandler({})`)**: Starting in `v3.1.3`, automatically constructs a proxy-free transport for `127.0.0.1 / localhost / ::1` even when system-wide global proxies or TUN clients are active—eliminating `502/503` or timeout errors without manual `NO_PROXY` setup.  
+  **开箱免配 `NO_PROXY` 本机回环直通 (`ProxyHandler({})`)**：`v3.1.3` 起针对 `127.0.0.1 / localhost / ::1` 自动构造无代理直连通道，即使本机开启全局代理/TUN 工具也无需手动配置 `NO_PROXY`，彻底根治回环请求误走代理报 `502/503` 或超时问题。
+- **Tab 4 Save-Free Live-Form Ping, 1-Click Preset & Cross-Provider Sanitization (`v3.1.4`)**: Adds a 1-click **"🚀 Local GPU Ollama 2560d"** preset in `⚙️ Vector & Settings`; clicking **Ping** tests live unsaved form parameters immediately (reusing the on-disk key via a `0600` temporary request file when the API Key input is blank), reporting exact provider/model/endpoint/dimension/latency or redacted HTTP status/offline/timeout diagnostics, while sanitizing stale cross-provider fields and supporting official `AQ.*` Google keys.  
+  **图形面板 Tab 4 实时表单免保存 Ping 验活、一键预设与跨驱动源防串味 (`v3.1.4`)**：`⚙️ 向量与设置` 新增「**🚀 本地显卡 Ollama 2560d**」一键预设按钮；点击 Ping 按钮可直接按当前表单实时参数执行**免保存即点即测验活**（留空 API Key 自动复用磁盘已存密钥，通过 `0600` 临时文件安全传递表单密钥），精准展示驱动源 / 模型 / 接口地址 / 维度 / 耗时，或在异常时返回经脱敏的具体 HTTP 状态码 / 服务未启动 / 超时原因；前后端同步执行跨驱动源切换防串味纠偏（自动清理异源残留模型名与接口地址，并全面兼容 `AQ.*` 官方 Google Key）。
 
 ```bash
-# 1) 拉取本地 2560 维高精向量模型
+# 1) Pull the local 2560-dim high-precision embedding model / 拉取本地 2560 维高精向量模型
 ollama pull qwen3-embedding:4b
 
-# 2) 一键写入全局配置（~/.gemini/config/right_brain_config.json，chmod 0600，全项目通用）
+# 2) Save global config (~/.gemini/config/right_brain_config.json, chmod 0600, shared across all repos) / 一键写入全局配置
 python tools/right_brain.py config --provider ollama --base-url "http://127.0.0.1:11434" --model "qwen3-embedding:4b" --keep-alive 3m
 
-# 3) 发起真实连通性验活（看到 live_ping: OK ... dim=2560 即 100% 跑通）
+# 3) Run live connectivity check (expect: live_ping: OK ... dim=2560) / 发起真实连通性验活
 python tools/right_brain.py status --root . --ping
 
-# 4) 从 local_idf 或旧云端维度切换后，一键执行跨模型全库向量换芯重算
+# 4) Re-embed historical records after switching from local_idf or legacy dimensions / 跨模型全库向量换芯重算
 python tools/right_brain.py backfill-embeddings --root . --limit 2000
 ```
 
-| 常见现象 | 根因说明 | 推荐处置 |
+| Symptom / 常见现象 | Root Cause / 根因说明 | Recommended Action / 推荐处置 |
 | :--- | :--- | :--- |
-| `status --ping` 提示回退 `local_idf` | 本机 Ollama 服务尚未启动 | 启动 Ollama 后重跑 `status --root . --ping`（未启动期间 `<0.35s` 自动降级，不影响正常使用） |
-| 首次 `--ping` 耗时数秒至十余秒 | 模型首次从磁盘冷加载进显存 | 属正常冷启动（已放宽 `15s` / 批量 `120s` 宽限），后续热调用毫秒级返回 |
-| 开启系统全局代理后本机请求异常 | 传统客户端将 `127.0.0.1` 误送代理 | 升级至 `v3.1.3` 已自动启用 `ProxyHandler({})` 回环直通，开箱免配 `NO_PROXY` |
-| 切到 `qwen3-embedding:4b` 后旧记录未命中新向量 | 历史条目仍为旧 768/1024 维或无向量 | 运行 `python tools/right_brain.py backfill-embeddings --root . --limit 2000` 全库换芯重算 |
-| 需要立刻腾出显存给大型图形软件 | 模型正处于 3 分钟保活窗口内 | 默认 3 分钟自动释放；如需即用即卸，可改设 `--keep-alive 0` |
+| `status --ping` reports fallback to `local_idf`<br>`status --ping` 提示回退 `local_idf` | Local Ollama service is not running yet<br>本机 Ollama 服务尚未启动 | Start Ollama and re-run `status --root . --ping` (`<0.35s` auto-fallback keeps workflows unblocked while offline)<br>启动 Ollama 后重跑 `status --root . --ping`（未启动期间 `<0.35s` 自动降级，不影响正常使用） |
+| First `--ping` takes several to ~10+ seconds<br>首次 `--ping` 耗时数秒至十余秒 | Initial cold load of model weights from disk into VRAM<br>模型首次从磁盘冷加载进显存 | Normal cold start (`15s` online / `120s` batch grace window); subsequent warm calls return in milliseconds<br>属正常冷启动（已放宽 `15s` / 批量 `120s` 宽限），后续热调用毫秒级返回 |
+| Localhost requests fail under system global proxy<br>开启系统全局代理后本机请求异常 | Legacy HTTP clients routed `127.0.0.1` through the proxy<br>传统客户端将 `127.0.0.1` 误送代理 | Upgrade to `v3.1.3` (or newer), which enforces `ProxyHandler({})` direct loopback with zero `NO_PROXY` setup<br>升级至 `v3.1.3` 已自动启用 `ProxyHandler({})` 回环直通，开箱免配 `NO_PROXY` |
+| Legacy records miss new vectors after switching to `qwen3-embedding:4b`<br>切到 `qwen3-embedding:4b` 后旧记录未命中新向量 | Historical rows still hold 768/1024-dim or empty vectors<br>历史条目仍为旧 768/1024 维或无向量 | Run `python tools/right_brain.py backfill-embeddings --root . --limit 2000` to re-index the full store<br>运行 `python tools/right_brain.py backfill-embeddings --root . --limit 2000` 全库换芯重算 |
+| Need to free VRAM immediately for heavy graphics apps<br>需要立刻腾出显存给大型图形软件 | Model is still within its 3-minute keep-alive window<br>模型正处于 3 分钟保活窗口内 | Releases automatically after 3 minutes by default; set `--keep-alive 0` for immediate unload after each call<br>默认 3 分钟自动释放；如需即用即卸，可改设 `--keep-alive 0` |
 
-### ④ 覆盖升级精准热重启、WebView 零缓存与物理三源镜像 (`v3.1.5` / `Rule 31`)
+### ④ Surgical Sidecar Hot-Restart, Zero-Cache WebView & Physical Three-Source Mirror (`v3.1.5` / `Rule 31`) · 覆盖升级精准热重启、WebView 零缓存与物理三源镜像
+Permanently resolves the three classic in-place upgrade hazards—stale resident Sidecar processes lingering in memory, cached WebView HTML refusing to refresh, and missing installer payload files:  
 彻底根治存量用户覆盖升级后旧版驻留 Sidecar 内存滞留、WebView 旧缓存不刷新及安装源物理缺失等三大升级隐患：
-- **覆盖升级自动精准热重启旧版驻留 Sidecar**：`installer/install.py`（`restart_resident_desktop_context_sidecar`）与 `tools/sync_and_pack.py --push-live` 写入新文件后，优先经 `127.0.0.1` 回环直连调用 `POST /shutdown-for-upgrade`（携带 `X-Relay-Token` 鉴权触发 `handleSuperseded('installer_upgrade_restart')` 优雅退场）；若旧版尚未提供该接口，则按 `sidecar_endpoint.json` 与 `sidecar.log` 双源严格限定当前 `home_dir` 反查监听 PID，并经单进程命令行 `main.mjs` 指纹校验后精准终止（严禁 `/T` 进程树连坐或全局盲杀），由宿主秒级自动拉起新版进程。
-- **WebView / 独立总控台零缓存响应头与版本号徽标**：`plugins/desktop-context/sidecars/context/main.mjs`（`app.page('/')`）与双端 `memory_dashboard.py`（`_send_html`）统一输出 `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`、`Pragma: no-cache`、`Expires: 0` 与 `X-TTM-UI-Version` 四项响应头，面板顶部同步显示版本号徽标（`id="ttm-ui-version"`），并纳入 `11` 项 `ssot_version_files` 单源版本自动对齐门禁。
-- **`installer/payload/plugins/desktop-context/` 物理三源镜像与原子校验**：`sync_and_pack.py --pack` 强制将 `plugins/desktop-context/`、物理镜像 `installer/payload/plugins/desktop-context/` 与通用发行包 ZIP 内的 10 个纯净运行文件对齐为 100% 纯 LF 且 SHA-256 三源全等；安装器缺失载荷时立即 Fail-Closed 阻断，并执行逐文件原子写后 SHA-256 校验（`_atomic_copy_file_with_verify`）及 `index.html` 关键 UI 锚点（`value="ollama"`、`data-emb-preset="ollama"`）回读自检。
+- **Automatic Surgical Hot-Restart of Resident Sidecar on In-Place Upgrade**: After writing updated files, `installer/install.py` (`restart_resident_desktop_context_sidecar`) and `tools/sync_and_pack.py --push-live` first invoke `POST /shutdown-for-upgrade` over `127.0.0.1` direct loopback (authenticated with `X-Relay-Token` to trigger `handleSuperseded('installer_upgrade_restart')` graceful exit). If an older resident Sidecar lacks that endpoint, it resolves the listening PID strictly scoped to the current `home_dir` via `sidecar_endpoint.json` and `sidecar.log`, verifies the single-process `main.mjs` command-line fingerprint, and terminates only that exact PID (never `/T` tree-kill or global `node` kill) so the host respawns the new binary within seconds.  
+  **覆盖升级自动精准热重启旧版驻留 Sidecar**：`installer/install.py`（`restart_resident_desktop_context_sidecar`）与 `tools/sync_and_pack.py --push-live` 写入新文件后，优先经 `127.0.0.1` 回环直连调用 `POST /shutdown-for-upgrade`（携带 `X-Relay-Token` 鉴权触发 `handleSuperseded('installer_upgrade_restart')` 优雅退场）；若旧版尚未提供该接口，则按 `sidecar_endpoint.json` 与 `sidecar.log` 双源严格限定当前 `home_dir` 反查监听 PID，并经单进程命令行 `main.mjs` 指纹校验后精准终止（严禁 `/T` 进程树连坐或全局盲杀），由宿主秒级自动拉起新版进程。
+- **Zero-Cache Response Headers & UI Version Badge Across WebView & Standalone Console**: `plugins/desktop-context/sidecars/context/main.mjs` (`app.page('/')`) and both `memory_dashboard.py` entrypoints (`_send_html`) uniformly emit `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`, `Pragma: no-cache`, `Expires: 0`, and `X-TTM-UI-Version`, while rendering the live version badge (`id="ttm-ui-version"`) in the console header—locked into the `11`-file `ssot_version_files` automated SSoT gate.  
+  **WebView / 独立总控台零缓存响应头与版本号徽标**：`plugins/desktop-context/sidecars/context/main.mjs`（`app.page('/')`）与双端 `memory_dashboard.py`（`_send_html`）统一输出 `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`、`Pragma: no-cache`、`Expires: 0` 与 `X-TTM-UI-Version` 四项响应头，面板顶部同步显示版本号徽标（`id="ttm-ui-version"`），并纳入 `11` 项 `ssot_version_files` 单源版本自动对齐门禁。
+- **Physical Three-Source Mirror & Post-Write Atomic Verification (`installer/payload/plugins/desktop-context/`)**: `sync_and_pack.py --pack` enforces 100% pure-LF normalization and three-way SHA-256 bit-identity across `plugins/desktop-context/`, `installer/payload/plugins/desktop-context/`, and the 10 runtime files inside the universal distribution ZIP. The installer fails closed if any payload file is missing, performs per-file atomic copy with SHA-256 verification (`_atomic_copy_file_with_verify`), and runs post-write readback assertions on critical `index.html` UI anchors (`value="ollama"`, `data-emb-preset="ollama"`).  
+  **`installer/payload/plugins/desktop-context/` 物理三源镜像与原子校验**：`sync_and_pack.py --pack` 强制将 `plugins/desktop-context/`、物理镜像 `installer/payload/plugins/desktop-context/` 与通用发行包 ZIP 内的 10 个纯净运行文件对齐为 100% 纯 LF 且 SHA-256 三源全等；安装器缺失载荷时立即 Fail-Closed 阻断，并执行逐文件原子写后 SHA-256 校验（`_atomic_copy_file_with_verify`）及 `index.html` 关键 UI 锚点（`value="ollama"`、`data-emb-preset="ollama"`）回读自检。
 
 ## Quick Commands
 
@@ -500,45 +521,55 @@ python -m unittest discover -s tools/tests -p "test_*.py"
 python -m unittest discover -s plugins/desktop-context/tests -p "test_*.py"
 
 # Query Thalamus Neural Router (< 6 KB surgical context capsule)
-python tools/neural_router.py wakeup -i "升级全局分包规则并重新打包7端通用安装包" -t "installer/install.py"
+python tools/neural_router.py wakeup -i "upgrade global routing rules and verify regression gates" -t "installer/install.py"
 ```
 
-## 🎛️ 可视化治理总控台（免命令行配置）
+## 🎛️ 4-Tab Visual Governance Console (Zero-CLI Configuration) · 可视化治理总控台
 
+Manage star-topology federation, Dual-Brain memory entries, live embedding Ping verification, and cross-session auto-relay graphically without memorizing any CLI flags:  
 无需记忆任何终端参数，支持全图形化管理联邦共享、左右脑记忆、向量模型 Key 验活与跨会话自动接力：
 
-- **Native Bilingual UI (`🌐 EN | 中文`)**: Auto-detects English (`en`) on overseas hosts and Chinese (`zh`) on Chinese hosts via `navigator.language`, with instant 1-click zero-reload switching across all 4 Tabs, Web Console, 7 MCP tool schemas, and `--lang {auto,en,zh}` CLI installer.
+- **Native Bilingual UI (`🌐 EN | 中文`)**: Auto-detects English (`en`) on overseas hosts and Chinese (`zh`) on Chinese hosts via `navigator.language`, with instant 1-click zero-reload switching across all 4 Tabs, Web Console, 7 MCP tool schemas, and `--lang {auto,en,zh}` CLI installer.  
+  **原生中英双语界面 (`🌐 EN | 中文`)**：基于 `navigator.language` 自动识别海外英文（`en`）与中文环境（`zh`），支持四标签面板、独立 Web 控制台、7 大 MCP 工具 Schema 与 `--lang {auto,en,zh}` 安装器一键零刷新切换。
 
-1. **Google Antigravity 2.0 桌面端（原生深度适配）**：一键安装器默认已将 `desktop-context` 10 文件运行时打包自动装齐（`v3.1.5` 起覆盖升级自动精准热重启旧版驻留 Sidecar，并强制输出 WebView 零缓存响应头与 `X-TTM-UI-Version` 面板版本号徽标），直接展开右侧 `Context Usage` 侧边栏，点击顶部四标签（`📊 水位监控` · `🌐 跨部门联邦` · `🧠 左右脑中枢` · `⚙️ 向量与设置`），即可全可视化配置星型单向汇报联邦角色（`spoke | hub | mesh` 三档下拉、智能预选与 `👑/📡/🔗` 徽章）、使用「**🚀 本地显卡 Ollama 2560d**」等一键预设并执行**实时表单免保存即点即测 Ping 验活**（留空 API Key 自动复用磁盘已存密钥，精准展示驱动源/模型/接口地址/维度/耗时或脱敏后的具体 HTTP 状态码/未启动/超时原因，且前后端自动执行跨驱动源防串味纠偏并兼容 `AQ.*` 官方 Google Key）、一键 50× 批量向量补算与开启后台 15s 防抖静默睡眠整理 (`auto_backfill`)、管理左右脑记忆，以及调节换窗水位滑块（`45%~85%`，`>=450k` 大窗口模型自适应 `<=62%` 提前换窗）与自动换窗跳数上限（`1~100`）。
-2. **其他终端客户端（Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — 本地浏览器独立 Web 面板）**：目前尚未针对上述客户端原生移植 IDE 内嵌 Sidecar 与跨窗自动拉起面板，但可运行一行命令在本地浏览器打开同源四标签配置台管理记忆与向量配置：
+1. **Google Antigravity 2.0 Desktop (Native Deep Integration)**: The 1-click installer deploys the full 10-file `desktop-context` runtime out of the box (starting in `v3.1.5`, in-place upgrades automatically trigger a surgical hot-restart of any older resident Sidecar and enforce zero-cache WebView headers plus the `X-TTM-UI-Version` header badge). Open the right-hand `Context Usage` sidebar and switch across the 4 tabs (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) to configure star-topology federation roles (`spoke | hub | mesh` dropdown with smart pre-selection and `👑/📡/🔗` badges), apply 1-click presets such as **"🚀 Local GPU Ollama 2560d"** with **save-free live-form Ping verification** (reusing on-disk keys when blank, displaying provider/model/endpoint/dimension/latency or redacted HTTP/offline/timeout diagnostics, with automatic cross-provider field sanitization and `AQ.*` official Google key support), trigger 50× batch vector backfill or 15s debounced background sleep consolidation (`auto_backfill`), curate Dual-Brain memories, and tune the relay waterline slider (`45%~85%`, adaptive `<=62%` early relay for `>=450k` large-window models) and max auto-relay hops (`1~100`).  
+   **Google Antigravity 2.0 桌面端（原生深度适配）**：一键安装器默认已将 `desktop-context` 10 文件运行时打包自动装齐（`v3.1.5` 起覆盖升级自动精准热重启旧版驻留 Sidecar，并强制输出 WebView 零缓存响应头与 `X-TTM-UI-Version` 面板版本号徽标），直接展开右侧 `Context Usage` 侧边栏，点击顶部四标签（`📊 水位监控` · `🌐 跨部门联邦` · `🧠 左右脑中枢` · `⚙️ 向量与设置`），即可全可视化配置星型单向汇报联邦角色（`spoke | hub | mesh` 三档下拉、智能预选与 `👑/📡/🔗` 徽章）、使用「**🚀 本地显卡 Ollama 2560d**」等一键预设并执行**实时表单免保存即点即测 Ping 验活**（留空 API Key 自动复用磁盘已存密钥，精准展示驱动源/模型/接口地址/维度/耗时或脱敏后的具体 HTTP 状态码/未启动/超时原因，且前后端自动执行跨驱动源防串味纠偏并兼容 `AQ.*` 官方 Google Key）、一键 50× 批量向量补算与开启后台 15s 防抖静默睡眠整理 (`auto_backfill`)、管理左右脑记忆，以及调节换窗水位滑块（`45%~85%`，`>=450k` 大窗口模型自适应 `<=62%` 提前换窗）与自动换窗跳数上限（`1~100`）。
+2. **Other Terminal & IDE Agents (Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — Standalone Local Browser Console)**: Native embedded IDE Sidecar and automatic cross-window spawning are currently Antigravity-specific, while all other supported agents share the exact same 4-Tab Governance Console (`📊 Waterline` · `🌐 Federation` · `🧠 Dual-Brain` · `⚙️ Vector & Settings`) in your local browser via a single command:  
+   **其他终端客户端（Claude Code / Codex / Gemini CLI / Cursor / OpenCode / DeepSeek — 本地浏览器独立 Web 面板）**：目前尚未针对上述客户端原生移植 IDE 内嵌 Sidecar 与跨窗自动拉起面板，但可运行一行命令在本地浏览器打开同源四标签配置台管理记忆与向量配置：
    ```bash
    python tools/memory_dashboard.py serve --open
-   # 尚未初始化项目时也可直接运行全局副本：
+   # Or run directly from the global installation before initializing a repo / 尚未初始化项目时也可直接运行全局副本：
    # python ~/.gemini/config/skills/three-tier-memory/scripts/memory_dashboard.py serve --open
    ```
 
-## 🟣 右脑云端向量备选方案与跨部门联邦绑定
+## 🟣 Cloud Embedding Alternatives & Star-Topology Federation Binding · 右脑云端向量备选方案与跨部门联邦绑定
 
+With zero external vector configuration, NeuroDuo runs out of the box on local `local_idf` (hybrid character/token TF-IDF + SQLite FTS5 compartment-isolated retrieval). On machines without a local GPU, you can optionally configure free cloud embedding providers; credentials are stored outside Git with `0600` permissions at `~/.gemini/config/right_brain_config.json` (taking precedence over legacy environment variables, **configured once and shared across all local projects**):  
 不配任何向量引擎时默认开箱运行本地 `local_idf`（字符/词元混合 TF-IDF + SQLite FTS5 防串味模式）。如设备无本地 GPU，可选配以下免费云端向量源；凭证以 `0600` 权限独立保存在仓库外 `~/.gemini/config/right_brain_config.json`（绝不入 Git，优先级高于系统同名旧环境变量，**一次配置本机所有项目永久通用**）：
 
-- **云端方案 A：谷歌官方免费原生 Key（768 维 `gemini-embedding-001`，需本机网络/代理可访问谷歌）**
-  1. 访问 `https://aistudio.google.com/app/api-keys` ➔ 点击 **`Create API key`** 复制原生密钥（请勿使用无向量权限的第三方中转站聊天令牌）。
-  2. 一键写入：
+- **Cloud Option A: Official Free Google Gemini Embedding Key (768-dim `gemini-embedding-001`, requires Google API network access)**  
+  **云端方案 A：谷歌官方免费原生 Key（768 维 `gemini-embedding-001`，需本机网络/代理可访问谷歌）**
+  1. Visit `https://aistudio.google.com/app/api-keys` ➔ click **`Create API key`** to copy a native key (do not use third-party chat-only relay tokens lacking embedding endpoints).  
+     访问 `https://aistudio.google.com/app/api-keys` ➔ 点击 **`Create API key`** 复制原生密钥（请勿使用无向量权限的第三方中转站聊天令牌）。
+  2. Save configuration in one command / 一键写入：
      ```bash
-     python tools/right_brain.py config --provider gemini --model gemini-embedding-001 --api-key "粘贴你的官方Key"
+     python tools/right_brain.py config --provider gemini --model gemini-embedding-001 --api-key "YOUR_OFFICIAL_GEMINI_KEY"
      ```
-- **云端方案 B：国内免代理直连免费源（硅基流动 `BAAI/bge-m3` 1024 维 / 兼容 OpenAI 接口）**
+- **Cloud Option B: OpenAI-Compatible Cloud Provider (e.g., SiliconFlow `BAAI/bge-m3` 1024-dim, direct connection in CN)**  
+  **云端方案 B：国内免代理直连免费源（硅基流动 `BAAI/bge-m3` 1024 维 / 兼容 OpenAI 接口）**
   ```bash
-  python tools/right_brain.py config --provider openai --base-url "https://api.siliconflow.cn/v1" --model "BAAI/bge-m3" --api-key "粘贴你的Key"
+  python tools/right_brain.py config --provider openai --base-url "https://api.siliconflow.cn/v1" --model "BAAI/bge-m3" --api-key "YOUR_API_KEY"
   ```
-- **真实联网/本机验活与星型单向汇报联邦绑定**：
+- **Live Connectivity Verification & Star-Topology Federation Binding · 真实联网/本机验活与星型单向汇报联邦绑定**:
   ```bash
-  # 发起真实向量自检（预期输出 live_ping: OK ... dim=2560/1024/768）
+  # Run live embedding self-check (expect: live_ping: OK ... dim=2560/1024/768) / 发起真实向量自检
   python tools/right_brain.py status --root . --ping
 
+  # Bind multi-workspace compartments to a Star-Topology Federation DB (right_brain.py bind --project ... --dept ... --role hub|spoke)
   # 同项目多部门工作区绑定星型单向汇报联邦库（spoke 职能子部门 SQL 物理硬墙防串味与倒灌 / hub 指挥中心全域只读+filter_dept / mesh 平级兼容）
   python tools/right_brain.py bind --project "your-project" --dept "core-team" --role spoke
   ```
 
-> 📖 **完整 7 端一键安装、存量半途项目接入与 `256k` 跨会话全自动接力教程**：请查阅 [installer/README.md](installer/README.md)。  
-> 🧠 **完整中英双语三页六图架构白皮书、十大工业级护城河与 16 维度四代演进矩阵**：请查阅 [docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)。
+> 🧠 **Full Bilingual Architecture Whitepaper · 完整中英双语三页六图架构白皮书**：[`docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md`](docs/ARCHITECTURE_BLUEPRINT_v3.1.5.md)  
+> 🏛️ **5-Step Multi-Workspace & Universal Technical CEO Playbook · 五步跨工作区联邦与通用技术 CEO 实战手册**：[`docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md`](docs/QUICKSTART_MULTI_AGENT_CEO_PLAYBOOK.md)  
+> 📦 **Offline Bundle Manual & 7-Agent Installer Guide · 离线发行包与 7 端安装指南**：[`dist/README.md`](dist/README.md) · [`installer/README.md`](installer/README.md)
