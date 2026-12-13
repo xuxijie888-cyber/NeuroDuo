@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroDuo v3.1.5 — Biomimetic Dual-Brain Architecture Panoramic Explorer</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1322;
+      --card: #111827;
+      --card-hover: #172036;
+      --card-border: #1e293b;
+      --card-border-strong: #334155;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --fg-subtle: #64748b;
+      --primary: #38bdf8;
+      --primary-bg: rgba(56, 189, 248, 0.14);
+      --primary-border: rgba(56, 189, 248, 0.44);
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --teal: #2dd4bf;
+      --canvas-bg: #f1f5f9;
+      --canvas-dot: #cbd5e1;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(980px 420px at 10% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(860px 420px at 92% -12%, rgba(167, 139, 250, 0.11), transparent 62%),
+        var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.48;
+    }
+
+    .shell {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(13, 19, 34, 0.93));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 280px;
+      flex: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #04131d;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+    }
+
+    .commit-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+    }
+
+    .agy-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    .brand-sub a {
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.5);
+    }
+    .brand-sub a:hover { border-bottom-style: solid; }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 10px;
+      background: #080d19;
+      border: 1px solid var(--primary-border);
+      gap: 4px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .lang-btn.active {
+      color: #04131d;
+      background: linear-gradient(135deg, #38bdf8, #60a5fa);
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Empirical Badge Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      padding: 10px 13px;
+      background: rgba(17, 24, 39, 0.86);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      line-height: 1.38;
+    }
+
+    /* Provenance Notice */
+    .provenance-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 116, 144, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .provenance-bar strong { color: #f8fafc; }
+    .provenance-bar code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--primary);
+    }
+
+    /* Tabs & Controls Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--card-border-strong);
+      background: var(--bg-elev);
+      color: var(--fg-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--fg);
+      border-color: var(--primary-border);
+      background: var(--card-hover);
+    }
+
+    .tab-btn.active {
+      color: var(--fg);
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn, .ctrl-link {
+      appearance: none;
+      border: 1px solid var(--card-border-strong);
+      background: var(--bg-elev);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover, .ctrl-link:hover {
+      background: var(--card-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ctrl-btn.active {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .zoom-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 54px;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      background: #080d19;
+      border: 1px solid var(--card-border-strong);
+      color: var(--emerald);
+    }
+
+    /* Caption Header */
+    .caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+    }
+
+    .caption-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .caption-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--fg-muted);
+    }
+
+    /* Digest Cards */
+    .digest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .digest-grid.hidden { display: none; }
+    @media (max-width: 960px) {
+      .digest-grid { grid-template-columns: 1fr; }
+    }
+
+    .digest-card {
+      padding: 10px 13px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+    }
+
+    .digest-card h4 {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .digest-card p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      line-height: 1.48;
+    }
+
+    /* Interactive Infinite-Zoom Vector Viewport */
+    .stage-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border-strong);
+      background-color: var(--canvas-bg);
+      background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: auto;
+      height: clamp(540px, 74vh, 960px);
+      cursor: grab;
+      user-select: none;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12), 0 18px 40px -20px rgba(0, 0, 0, 0.78);
+    }
+
+    .stage-wrap.dragging {
+      cursor: grabbing;
+    }
+
+    .stage-inner {
+      min-width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #diagram-img {
+      display: block;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(148, 163, 184, 0.35);
+      max-width: none;
+      transition: none;
+    }
+
+    .stage-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      padding: 2px 4px;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--card);
+      border: 1px solid var(--card-border-strong);
+      color: var(--fg);
+    }
+
+    /* Collapsible Mermaid Source Drawer */
+    .source-drawer {
+      background: var(--card);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .source-drawer.hidden { display: none; }
+
+    .source-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .source-pre {
+      margin: 0;
+      padding: 14px;
+      max-height: 360px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      background: #090e1a;
+      white-space: pre;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <span class="ver-pill">🧠 NeuroDuo v3.1.5</span>
+          <span class="commit-pill">Pure-Vector SVG + 3x Retina 4K</span>
+          <span class="agy-pill" id="agy-badge">⚡ Native Google Antigravity 2.0 Tested</span>
+        </div>
+        <h1 class="brand-title" id="brand-title">Lossless 3-Tier Memory &amp; Biomimetic Dual-Brain Neural Router — Panoramic Architecture Explorer</h1>
+        <div class="brand-sub" id="brand-sub">
+          Offline-first compact vector edition · Zero CDN runtime latency · Historical v3.0.12 archive:
+          <a href="https://ssso.top/blueprint.html" target="_blank" rel="noopener">ssso.top/blueprint.html</a>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn active" id="btn-lang-en">🌐 English</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh">中文对照</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <div class="provenance-bar" id="provenance-bar"><strong>🧬 Why &ldquo;Biomimetic&rdquo; Memory? — Neural Synapses &amp; Reverse (Retrograde) Activation of Connected Neurons:</strong> NeuroDuo wires code, configs, bug episodes, and invariants as <strong>neurons linked by directed synapses</strong>—touching one local synapse fires forward and <em>in reverse</em> (<code>Dirty_Upstream ➔ Active</code>) to wake connected hidden couplings, gated by <strong>thalamic lateral inhibition</strong> (<code>&lt; 4.5k</code> tokens) and <strong>left/right-hemisphere sleep consolidation</strong>.</div>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-d1"><span class="tab-num">Page 1</span><span id="tab-lbl-d1">5-Layer Dual-Brain Architecture</span></button>
+        <button type="button" class="tab-btn" id="tab-d2"><span class="tab-num">Page 2</span><span id="tab-lbl-d2">39-Step Relay &amp; Atomic Seal</span></button>
+        <button type="button" class="tab-btn" id="tab-d3"><span class="tab-num">Page 3</span><span id="tab-lbl-d3">Star Federation (1 Hub + 6 Spokes)</span></button>
+      </div>
+      <div class="controls">
+        <button type="button" class="ctrl-btn" id="btn-fit">↔ Fit</button>
+        <button type="button" class="ctrl-btn" id="btn-100">100%</button>
+        <button type="button" class="ctrl-btn" id="btn-200">200%</button>
+        <button type="button" class="ctrl-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+        <span class="zoom-badge" id="zoom-readout">100%</span>
+        <button type="button" class="ctrl-btn" id="btn-zoom-in" title="Zoom In">+</button>
+        <button type="button" class="ctrl-btn active" id="btn-digest">🗂️ Digest</button>
+        <a class="ctrl-link" id="link-raw-svg" href="diagrams/diagram1_en.svg" target="_blank" rel="noopener">↗ Raw SVG</a>
+        <a class="ctrl-link" id="link-raw-png" href="diagrams/diagram1_en.png" target="_blank" rel="noopener">🖼 3x PNG</a>
+        <button type="button" class="ctrl-btn" id="btn-source">&lt;/&gt; Mermaid</button>
+      </div>
+    </div>
+
+    <div class="caption-bar">
+      <h2 class="caption-title" id="caption-title"></h2>
+      <span class="caption-meta" id="caption-meta"></span>
+    </div>
+
+    <div class="digest-grid" id="digest-grid"></div>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="stage-inner" id="stage-inner">
+        <img id="diagram-img" src="diagrams/diagram1_en.svg" alt="NeuroDuo v3.1.5 Architecture Diagram" draggable="false" />
+      </div>
+    </div>
+
+    <div class="stage-hint">
+      <span id="hint-mouse">🖱️ <strong>Wheel</strong> anywhere on canvas for cursor-centered zoom (50%–500%) · <strong>Left-drag</strong> to pan freely</span>
+      <span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Pages · <span class="kbd">L</span> EN/中文 · <span class="kbd">F</span> Fit · <span class="kbd">0</span> 100% · <span class="kbd">+</span>/<span class="kbd">-</span> Zoom</span>
+    </div>
+
+    <section class="source-drawer hidden" id="source-drawer">
+      <div class="source-head">
+        <span id="source-title">Compact Mermaid Source (Zero Information Loss)</span>
+        <button type="button" class="ctrl-btn" id="btn-copy-src">📋 Copy Mermaid</button>
+      </div>
+      <pre class="source-pre" id="source-pre"></pre>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const MERMAID_SOURCES = {"diagram1_en": "flowchart TD\n    classDef l1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e\n    classDef guard fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f\n    classDef upgrade fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12\n    classDef thalamus fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764\n    classDef leftBrain fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a\n    classDef rightBrain fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#581c87\n    classDef gpuNode fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a\n    classDef store fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a\n    classDef gate fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d\n\n    subgraph EN_L1[\"Layer 1: 7-Runtime Offline Bundle · L0 Brainstem Orchestration · SessionStart Sandwich\"]\n        EN_L1_Pkg[\"Universal 7-Runtime Offline Bundle (407.3 KB / 41 files · Pure LF)<br/>Antigravity · Claude Code · Codex · Gemini CLI · Cursor · OpenCode · DeepSeek<br/>Embeds 10-file desktop-context Three-Source SHA-256 Mirror (Rule 4, 16, 31)\"]\n        EN_L1_Brain[\"L0 Brainstem Invariant Rules (always_on · Compaction-Immune)<br/>L1 ➔ L2 (invoke_subagent) ➔ L3-A (run_workflow) ➔ L3-B (auto-swarm)<br/>Parent cap ≤4 reads / 600 lines · Subagent arithmetic line budget<br/>PARTIAL_HANDOVER segmented relay (Rule 6, 9, 23)\"]\n        EN_L1_Sand[\"SessionStart Sandwich Briefing (≤1,500 chars · Zero Network)<br/>① hub_broadcast Pinned Global Slot (≤600B · 0-cost standalone exit)<br/>② North-Star Skeleton + Unsealed Git Sensitization<br/>+ Role-Isolated 3-Turn Warmth (Rule 14, 15, 26)\"]\n        EN_L1_Pkg --> EN_L1_Brain\n        EN_L1_Pkg --> EN_L1_Sand\n    end\n\n    subgraph EN_Gear[\"Sideband Governance: Anti-Hang · Watermark · 4-Tab Zero-Cache Console · Hot-Reload\"]\n        EN_GB_Hang[\"PreToolUse(run_command) Zero-DB Anti-Hang Dual Gate (Rule 18)<br/>Quote-aware pipeline parser blocks non-TTY stdin deadlocks<br/>(rg / grep / findstr / pause / more / interactive git commit)<br/>Auto-overwrites 180s watchdog (100% Parent & Subagents)\"]\n        EN_GB_UI[\"4-Tab Zero-Cache Console (Sidecar /api/hub & Web serve --open · v3.1.5)<br/>4 Zero-Cache headers (Cache-Control: no-store...) + X-TTM-UI-Version<br/>Tab 4 Live Unsaved Ping (in-memory temp_cfg reuses disk key · adapter.ping)<br/>'Local GPU Ollama 2560d' preset · #emb-provider scrub (AQ.*)<br/>Mode 0o600 --request-file isolation (Rule 14, 30, 31)\"]\n        EN_GB_Hook[\"context_guard_hook.py Watermark Sensor & 7-Gate Fallback (Rule 10, 25)<br/>Native trajectory_metadata_blob subagent check · file:// cleanup · 256KB log<br/>Elastic slider 45–85% · Large-window cascade 62% ➔ 70% ➔ 78%<br/>7-Gate auto-synthesized ≤3,800B conservative STANDBY_READY thin relay card<br/>Stop lifecycle four-state co-source dual-brain sync\"]\n        EN_GB_Upgrade[\"install.py / sync_and_pack.py Hot-Reload & 3-Source Mirror (Rule 29, 31)<br/>Fail-Closed 10-file guard · _atomic_copy_file_with_verify SHA-256 + HTML<br/>home_dir-scoped hot-reload: ProxyHandler({}) POST /shutdown-for-upgrade<br/>Fallback Source-A (sidecar_endpoint.json) + Source-B (sidecar.log)<br/>Verifies main.mjs cmdline ➔ single-PID kill only\"]\n        EN_GB_Sidecar[\"desktop-context Sidecar Dual Daemons (relay_engine.mjs + main.mjs)<br/>isCurrentEndpointOwner zombie fence & reconnect · resolveRelaySpawnModel pinning<br/>agentapi 1–100 hop full-budget relay · emitRelaySpawnedExtensions decoupled hooks<br/>startAutoBackfillDaemon (15s debounce / 120s) · Token-auth POST /shutdown-for-upgrade\"]\n        EN_GB_Hang -->|\"Lifecycle PreInvocation & Stop\"| EN_GB_Hook\n        EN_GB_UI -->|\"Zero-Cache Policy & Live Ping\"| EN_GB_Hook\n        EN_GB_Hang ~~~ EN_GB_Upgrade\n        EN_GB_Hook -->|\"Stop 4-State Co-Source: Refresh Hippo +<br/>Episodic + 0.35s /poke-backfill & /poke-relay\"| EN_GB_Sidecar\n        EN_GB_Upgrade -.->|\"Auth Drain / Single-PID main.mjs<br/>Restart + 3-Source SHA-256\"| EN_GB_Sidecar\n    end\n\n    subgraph EN_L2[\"Layer 2: Thalamus & Corpus Callosum Router (neural_mcp_server.py · 7-Tool Stdio MCP)\"]\n        EN_L2_MCP[\"7-Tool Zero-Dependency Stdio MCP Bus (Rule 3, 13, 21, 26)<br/>🔵 Left-Brain 3 Tools: neural_wakeup · locate_symbols · slice_rules<br/>🟣 Right-Brain 3 Tools: right_brain_recall · right_brain_memorize · right_brain_status<br/>🧾 7th Tool: memory_seal (Atomic Single-Card Ledger Seal & Transactional Rollback)\"]\n        EN_L2_Thal[\"Lateral Inhibition + Targeted Full Expansion + Bidirectional Synaptic Resonance<br/>--target exact hit pinned uncollapsed via target_matched · Surgical capsule ≤ 6 KB<br/>Dirty_Upstream ➔ Active reverse sensitization across Corpus Callosum<br/>expand_offline_synonyms zero-network bilingual bridge\"]\n        EN_L2_MCP --> EN_L2_Thal\n    end\n\n    subgraph EN_L3[\"Layer 3 (Pre-Retrieval Dam): Dual-Brain Navigation · 20k NumPy Scan · Local 2560d GPU\"]\n        subgraph EN_LeftNav[\"🔵 Left Brain: Code & Config Hippocampus\"]\n            EN_L3_Hippo[\"🗄️ hippocampus.db (SQLite FTS5 + byte_offset)<br/>Polyglot AST/Indent + Fence-Aware MD / JSON / YAML / TOML / SQL / Shell<br/>Rule 1–31 O(1) byte_offset slicing · 5 Core Neurons / 11 Directed Edges<br/>FileAnalysisCache 2-stage O(1) (21.5× speedup) · Excludes chat_archive & cold shards\"]\n        end\n        subgraph EN_RightNav[\"🟣 Right Brain: Dual-Cortex & 20k Direct Scan\"]\n            EN_L3_Right[\"🗄️ right_brain.db (Cortex-A Doc Tree + Cortex-B Episodic Web)<br/>20,000-Scale Vector Direct Scan (12k lexical + 8k anchor · >20k prioritizes is_semantic)<br/>_batch_dot_blobs_with_query Contiguous NumPy BLAS Dot (≈1.13ms/1k · Pure-Python fallback)<br/>Dual Covering Indexes skip 12KB overflow (13.8× · 88.6ms) + Zero-DELETE episodic_archived<br/>--collapse-relays Folding · spoke / hub / mesh SQL Hard Wall & hub_broadcast Pass-Through\"]\n        end\n        subgraph EN_LocalGPU[\"⚡ Sovereign Local GPU 2560d & Zero-Proxy Multi-Provider Layer\"]\n            EN_L3_GPU[\"Local GPU: Ollama + qwen3-embedding:4b (2560d) · DEFAULT_OLLAMA_KEEP_ALIVE='3m' · 15s/120s Cold-Load<br/>≤0.35s Dual-Stack _probe_local_tcp_reachable ➔ ≤0.5s Zero-urlopen Fail-Open to local_idf<br/>_LOOPBACK_NO_PROXY_OPENER (ProxyHandler({})) Loopback Bypass · Cloud Gemini 50× / OpenAI 32× (4.5s)<br/>_resolve_active_backend Anti-Leak Scrubbing Across Providers (Rule 17, 27–30)\"]\n        end\n        EN_L3_Hippo ~~~ EN_L3_GPU\n        EN_L3_Right <-->|\"Single / 50× Batch Embed · 15s Debounced Backfill · Anti-Leak Scrub\"| EN_L3_GPU\n    end\n\n    subgraph EN_L4[\"Layer 4 (Post-Retrieval Cold/Hot Vaults): 0 Baseline Tokens · O(1) Surgical Slicing\"]\n        subgraph EN_LeftStore[\"📦 Left Vault: Tiered Memory & Codebase\"]\n            EN_L4_Tier[\"Lossless Three-Tier Sliding Memory (45KB UTF-8 Byte-Wall)<br/>Tier-1: PROJECT_HANDOVER.md (≤340 lines & ≤44KB)<br/>Tier-1.5: RULES_RADAR_INDEX.md (31-Rule Single-Line Radar)<br/>Tier-2/3: CRITICAL_RULES_ARCHIVE.md (≤45KB) + docs/rules/ Half-Epoch Shards\"]\n            EN_L4_Code[\"Polyglot Source Code · MD/JSON/YAML/TOML/SQL/Shell Configs<br/>Automated Regression Suite (197/197 PASS: 136 Engine + 61 Sidecar)\"]\n            EN_L4_Tier ~~~ EN_L4_Code\n        end\n        subgraph EN_RightStore[\"🗂️ Right Vault: Corpus & Episodic Stream\"]\n            EN_L4_Docs[\"Structured & Unstructured Design/PRD Section Trees<br/>(chat_archive permanently excluded from active indexes)\"]\n            EN_L4_Epis[\"Stop Incremental Episodic Stream (episodic_archived preserves lineage)<br/>SHA1-Deduped 3-Hop Relay Chain + 7-Gate Thin Card (≤3,800B STANDBY_READY)\"]\n            EN_L4_Docs ~~~ EN_L4_Epis\n        end\n    end\n\n    subgraph EN_L5[\"Layer 5: Five-Dimensional Anti-Regression Gates & Atomic Single-Card Seal (v3.1.5)\"]\n        EN_L5_Static[\"1️⃣ Static Lexical Scope & SSoT Drift Gates (neuron_audit + memory_audit)<br/>182 code_guards.scope (103 bidirectional / 88 anti-bypass / anti_short_circuit)<br/>asset_hygiene_guards (read_file_snapshot honors git rm --cached)<br/>--strict-drift: 11 ssot_version_files (17/17 version · 7/7 rule anchors · 0 drift)\"]\n        EN_L5_DebtArt[\"2️⃣ Guard-Debt Hygiene & Declarative Artifact / Visual ROI Gates (Rule 19, 26)<br/>--guard-debt --strict-antipattern: 31/31 = 100.0% Direct Coverage · 0 Orphans · 0 Gaps<br/>3 Declarative artifact_guards (3/3 STRICT PASS): json_metric / file_check / image_check ROI\"]\n        EN_L5_Behav[\"3️⃣ Topology-Targeted Behavioral Regression (--preflight --run-tests / pre-commit)<br/>Deduplicated execution of test suites mapped to modified neurons/edges (197/197 PASS)<br/>Strict stdin=DEVNULL + timeout subprocess deadlock protection\"]\n        EN_L5_Seal[\"4️⃣ memory_seal 7th MCP Tool Atomic Single-Card Ledger Engine (Rule 26)<br/>Single JSON Card ➔ 4-File Sync + 42KB --auto-split Half-Epoch Shard + --collapse-relays<br/>Transactional Gate Chain: Any Gate Failure Triggers Full rolled_back Snapshot Restore\"]\n        EN_L5_Static -->|\"Gate 1 ➔ 3\"| EN_L5_Behav\n        EN_L5_DebtArt -->|\"Gate 2 ➔ 3\"| EN_L5_Behav\n        EN_L5_DebtArt -->|\"All 5D Gates ➔ Atomic Seal\"| EN_L5_Seal\n    end\n\n    EN_L1_Brain -->|\"[1] Shell commands pass Zero-DB<br/>Anti-Hang & 180s Watchdog\"| EN_GB_Hang\n    EN_L1_Sand ~~~ EN_GB_UI\n\n    EN_GB_Sidecar -->|\"[2] Mandatory Pre-Retrieval Wakeup<br/>before Coding/Debug (L1 ➔ L2 MCP)\"| EN_L2_MCP\n    EN_GB_Sidecar -.->|\"Stop Hook: Refresh Hippo Offsets &<br/>Sidecar 15s Batch embed_backfill_all\"| EN_L3_GPU\n\n    EN_L2_Thal -->|\"Exact Symbols/Rules +<br/>Offline Synonyms\"| EN_L3_Hippo\n    EN_L2_Thal -->|\"Semantic Context +<br/>coupled_neurons\"| EN_L3_Right\n\n    EN_L3_GPU ~~~ EN_L4_Tier\n    EN_L3_GPU ~~~ EN_L4_Docs\n    EN_L3_Hippo -->|\"[3A] O(1) byte_offset Rule &<br/>[3B] Start..End Code Slicing\"| EN_L4_Tier\n    EN_L3_Right -->|\"[3C] Doc Ranges · [3D] Consensus/Broadcasts<br/>+ Stop Incremental Episodic & Thin Relay\"| EN_L4_Docs\n\n    EN_L4_Code -.->|\"Pre-Commit / Pre-Seal: 45KB Wall,<br/>182 Scoped Guards & SSoT Drift\"| EN_L5_Static\n    EN_L4_Epis -.->|\"7th MCP Tool memory_seal Commit,<br/>3/3 Artifact ROI & Relay Folding\"| EN_L5_DebtArt\n    EN_L3_Hippo -.-|\"↑ On Seal PASS: Rebuild Hippo<br/>+ Seal Consensus\"| EN_L5_Behav\n    EN_L3_Right -.-|\"↑ On Seal PASS: Crystallize<br/>& Fold Relays\"| EN_L5_Seal\n\n    class EN_L1_Pkg,EN_L1_Brain,EN_L1_Sand l1\n    class EN_GB_Hang,EN_GB_Hook,EN_GB_UI,EN_GB_Sidecar guard\n    class EN_GB_Upgrade upgrade\n    class EN_L2_MCP,EN_L2_Thal thalamus\n    class EN_L3_Hippo leftBrain\n    class EN_L3_Right rightBrain\n    class EN_L3_GPU gpuNode\n    class EN_L4_Tier,EN_L4_Code,EN_L4_Docs,EN_L4_Epis store\n    class EN_L5_Static,EN_L5_DebtArt,EN_L5_Behav,EN_L5_Seal gate\n\n    style EN_L1 fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e\n    style EN_Gear fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f\n    style EN_L2 fill:#f5f3ff,stroke:#7c3aed,stroke-width:1.5px,color:#3b0764\n    style EN_L3 fill:#faf5ff,stroke:#6d28d9,stroke-width:1.5px,color:#4c1d95\n    style EN_LeftNav fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a\n    style EN_RightNav fill:#fdf4ff,stroke:#9333ea,stroke-width:1.5px,color:#581c87\n    style EN_LocalGPU fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#134e4a\n    style EN_L4 fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a\n    style EN_LeftStore fill:#f1f5f9,stroke:#475569,stroke-width:1px,color:#0f172a\n    style EN_RightStore fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a\n    style EN_L5 fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px,color:#14532d", "diagram2_en": "sequenceDiagram\n    autonumber\n    participant User as 👤 Human<br/>Engineer\n    participant W1 as Active Win<br/>(Parent/Sub)\n    participant Hook as context_guard<br/>_hook.py\n    participant Console as 4-Tab Console<br/>(UI + Dash)\n    participant Brain as Dual-Brain<br/>(Hippo+RB+GPU)\n    participant SealGate as 5D Gates &<br/>memory_seal\n    participant Sidecar as desktop-context<br/>Sidecar\n    participant Installer as install.py /<br/>sync_and_pack\n    participant W2 as Fresh Win<br/>(0 Token)\n\n    rect rgba(224, 242, 254, 0.42)\n        Note over User,Brain: Phase 1 — SessionStart Sandwich Wakeup (hub_broadcast 600B Slot & In-Flight Sensitization)\n        User->>W1: Issue complex multi-stage objective\n        W1->>Hook: Trigger SessionStart (file:// URI cleanup + native trajectory_metadata_blob check)\n        Hook-->>W1: Inject ≤1,500-char Sandwich (hub_broadcast 600B slot + North-Star + Unsealed Git Sensitization + 3-Turn Warmth)\n        W1->>Brain: Invoke neural_wakeup (with --target uncollapsed expansion + offline bilingual synonym bridge)\n        Brain-->>W1: Return <6KB Surgical Capsule (zero-drift Start..End + Dirty_Upstream reverse synapse + coupled consensus)\n    end\n\n    rect rgba(254, 243, 199, 0.42)\n        Note over W1,Sidecar: Phase 2 — Zero-DB Anti-Hang, Loopback No-Proxy Local GPU 2560d Recall & Tab 4 Live Unsaved Ping\n        W1->>Hook: Invoke run_command ➔ PreToolUse (Zero-DB quote-aware fast path)\n        alt Non-TTY block\n            Hook-->>W1: Sub-ms decision='deny' (unpiped rg/pause/interactive commit) + safe rewrite (Select-String / locate-symbols)\n        else Normal cmd\n            Hook-->>W1: Valid non-daemon omitted timeout ➔ decision='allow' + overwrite NotificationTimeoutSeconds=180 (3-min watchdog)\n        end\n        W1->>Brain: Invoke right_brain_recall (20,000-scale direct vector scan + NumPy BLAS matrix dot)\n        alt Loopback Ollama reachable (<0.35s dual-stack TCP probe)\n            Brain-->>W1: Route 127.0.0.1/localhost/::1 via ProxyHandler({}) to Ollama 2560d (keep_alive='3m' · 15s/120s) ➔ Top-K hits\n        else Local Ollama offline (<0.5s zero-urlopen short-circuit)\n            Brain-->>W1: Mark embed_pending=1 & fail open to local_idf + expand_offline_synonyms with zero stall\n        end\n        User->>Console: Click 'Local GPU Ollama 2560d' preset or edit Tab 4 form & click Live Ping\n        Console->>Sidecar: Scrub cross-provider residue & post live form (api_key written via mode 0o600 --request-file by main.mjs)\n        Sidecar->>Console: memory_dashboard.py builds in-memory temp_cfg (reusing disk key if blank) ➔ adapter.ping() & unlinks in finally\n        Console-->>User: Display sanitized diagnostics (effective_provider · dim · latency_ms · error_kind · http_status · zero disk write)\n    end\n\n    rect rgba(220, 252, 231, 0.42)\n        Note over W1,SealGate: Phase 3 — Atomic Single-Card Ledger Seal (memory_seal 7th MCP Tool) & Transactional Rollback\n        W1->>SealGate: Submit structured JSON seal card to memory_seal (with --auto-split & --collapse-relays)\n        SealGate->>SealGate: Pre-check 42KB byte-wall (auto half-epoch shard) + atomically update 4 tiers & 11 SSoT anchors\n        SealGate->>SealGate: Run full 5D gates: neuron_audit (182 guards + 3/3 artifact_guards + 31/31 debt) + memory_audit (--strict-drift) + 197/197 tests\n        alt All 5D gates pass (0 errors · 0 warnings)\n            SealGate->>Brain: Refresh hippocampus.db + commit Right-Brain semantic crystallization & fold transient relay checkpoints\n            SealGate-->>W1: Return SEAL_COMMITTED atomic receipt (version · rule index · telemetry summary)\n        else Any 5D gate fails\n            SealGate-->>W1: Static/artifact/SSoT/test failure ➔ immediate rolled_back snapshot restore (zero partial state on disk)\n        end\n    end\n\n    rect rgba(243, 232, 255, 0.42)\n        Note over W1,W2: Phase 4 — Adaptive Watermark Cutoffs, 7-Gate Fallback Relay & Sidecar Zombie Fence + Model Pinning\n        W1->>Hook: Trigger PreInvocation watermark audit (large window cascades eff_warn=62% ➔ eff_soft=70% ➔ eff_hard=78%)\n        Hook-->>W1: Emit strict wrap-up directive (exemptions removed) to write ≤4KB thin SESSION_RELAY.md (AUTO_RELAY READY)\n        W1->>Hook: Turn ends ➔ Stop lifecycle hook (100% co-source across auto and manual modes)\n        Hook->>Brain: Incrementally refresh Left-Brain line offsets + SHA1-deduped 3-hop checkpoint & episodic card (embed_pending=1)\n        Hook--)Sidecar: 0.35s Fail-Open poke to POST /poke-backfill (15s debounce triggers embed_backfill_all 50× batch backfill)\n        alt 7-Gate PASS\n            Hook->>Hook: Exceeds eff_soft & verified non-subagent · no OFF · anti-loop · ≤max_hops ➔ auto-synthesize ≤3,800B STANDBY_READY thin card\n        else Manual/skip\n            Hook->>Hook: Manual relay card or <eff_soft ➔ deduplicate enqueue fingerprint idempotently (human input resets hop counter to 0)\n        end\n        Hook->>Sidecar: Atomically enqueue relay_state.json + POST /poke-relay (authenticated via x-relay-token)\n        Sidecar->>Sidecar: isCurrentEndpointOwner zombie fence + resolveRelaySpawnModel workspace pinning (pinned > inherit > system)\n        Sidecar->>W2: Spawn full-budget W2 via agentapi new-conversation preserving ANTIGRAVITY_PROJECT_ID\n        Sidecar--)Sidecar: emitRelaySpawnedExtensions appends last_relay_event.json / relay_events.jsonl & invokes on_relay_spawned hooks\n        W2->>Hook: Trigger SessionStart ➔ Sandwich Briefing ➔ Read thin relay card & rename .consumed.md ➔ Resume at ≈3k Tokens\n    end\n\n    rect rgba(255, 237, 213, 0.48)\n        Note over User,Installer: Phase 5 — In-Place Upgrade Three-Source Verify, Scoped Single-PID main.mjs Hot-Reload & Zero-Cache Refresh (Rule 31)\n        User->>Installer: Execute install.py in-place upgrade or sync_and_pack.py --push-live\n        Installer->>Installer: Fail-Closed 10-file payload check + _atomic_copy_file_with_verify SHA-256 + HTML marker assertion\n        Installer->>Sidecar: Target home_dir loopback via ProxyHandler({}) ➔ POST /shutdown-for-upgrade (with x-relay-token)\n        alt Token verified\n            Sidecar-->>Installer: Return 200 shutting_down=true ➔ invoke handleSuperseded('installer_upgrade_restart') graceful exit\n        else Legacy fallback\n            Installer->>Installer: Timeout/legacy ➔ lookup PID via Source-A (sidecar_endpoint.json) + Source-B (sidecar.log) ➔ assert main.mjs ➔ single-PID kill\n        end\n        Installer-->>Console: Launch fresh v3.1.5 Sidecar ➔ app.page('/') & _send_html emit 4 no-store headers + X-TTM-UI-Version v3.1.5\n    end", "diagram3_en": "flowchart TB\n    classDef spoke fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a\n    classDef spokeBus fill:#e0e7ff,stroke:#4338ca,stroke-width:2px,color:#1e1b4b\n    classDef meshNode fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a\n    classDef wall fill:#fee2e2,stroke:#dc2626,stroke-width:2.5px,color:#7f1d1d\n    classDef fedEngine fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#581c87\n    classDef broadcast fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f\n    classDef hub fill:#fef9c3,stroke:#ca8a04,stroke-width:2.5px,color:#713f12\n    classDef bus fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d\n\n    subgraph EN_TopTier[\"🏛️ Tier 1: Executive Hub & Explicit Control Plane (1 Hub + Cross-Workspace Task/Contract Bus)\"]\n        EN_Coord[\"👑 Coordinator / CEO Hub (role: hub)<br/>Global read-only aggregation across all spokes · targeted filter_dept drill-down<br/>Sole authority for slot-keyed hub_broadcast · zero lateral private draft leakage<br/>Dispatches cross-spoke task orders & large contracts via Explicit Control Plane\"]\n        EN_Bus[\"🏛️ Explicit Control Plane / Task Bus (Decoupled Orchestration)<br/>Task Orders + 80+ Line Anti-Overflow Shared Contract Vault + Release Milestones<br/>Integrates externally via decoupled last_relay_event.json & on_relay_spawned hooks\"]\n    end\n\n    subgraph EN_FedDB[\"🗄️ Tier 2: Shared Federated Right-Brain (~/.gemini/memory_federation/{project}/right_brain.db)\"]\n        EN_Broadcast[\"📢 hub_broadcast Idempotent Pinned Slot Engine (Rule 26)<br/>Slot-keyed top-down governance directives<br/>Prior slot entry auto-marked superseded_by<br/>SessionStart _extract_hub_broadcast_layer ≤600B<br/>(0-cost early exit in standalone workspaces)\"]\n        EN_VecCore[\"⚡ 20k Direct Scan + 2560d Local GPU + P2 Covering Index<br/>NumPy BLAS dot (≈1.13ms/1k) · Ollama keep_alive='3m'<br/>ProxyHandler({}) loopback bypass · expand_offline_synonyms<br/>Zero-DELETE episodic_archived (13.8×) · 15s debounced<br/>db_path-deduped embed_backfill_all (Rule 17, 24, 27–29)\"]\n        EN_SQLWall[\"🧱 SQL Physical Isolation Wall & Access Arbiter (Rule 16, 26)<br/>① spoke recall / corpus_df / 1-hop doc_synapses & memory_edges / 3-hop checkpoints / SessionStart warmth<br/>strictly locked to own dept_id & workspace_key (never backfills <3 warmth items across spokes)<br/>② Unauthorized spoke attempt to emit hub_broadcast ➔ hard PermissionError rejection<br/>③ Selectively passes through active hub_broadcast global pinned slots & global hub read-only queries\"]\n        EN_Broadcast <-->|\"Read-Only Active Slot Pass-Through\"| EN_SQLWall\n        EN_VecCore <-->|\"Vector Recall & 15s Sleep Backfill\"| EN_SQLWall\n    end\n\n    subgraph EN_Spokes[\"📡 Tier 3: Domain Execution Workspaces (role: spoke · 6 Specialized R&D Spokes · SQL Hard-Wall Isolated)\"]\n        EN_SpokeBus[\"🔌 6-Spoke Federated R/W & Control Gateway Bus (Unified NeuroDuo v3.1.5 Pillars)<br/>↑ Unidirectional Bottom-Up Sedimentation (--collapse-relays)  ·  ↓ Receive ≤600B Pinned hub_broadcast & Explicit Task/Contract Orders\"]\n        EN_S1[\"📡 S1: Core Geometry & CAD Engine<br/>[300k+ LoC Production Mainline]<br/>spoke isolation · 397 domain rules<br/>1,700+ physical guards active\"]\n        EN_S2[\"📡 S2: Security & Cryptography<br/>[Release & Hardening Spoke]<br/>spoke isolation · binary hardening<br/>license auth & release security audit\"]\n        EN_S3[\"📡 S3: Cloud Web & SEO/GEO<br/>[Global Distribution Spoke]<br/>spoke isolation · dual-origin APIs<br/>global search & generative SEO/GEO\"]\n        EN_S4[\"📡 S4: Commercialization & Growth<br/>[Monetization & Pricing Spoke]<br/>spoke isolation · multi-tier pricing<br/>entitlement & growth ops execution\"]\n        EN_S5[\"📡 S5: Neuro-Memory Core [v3.1.5]<br/>[Self-Hosting Architecture Spoke]<br/>spoke isolation · 31/31 rules · 185 guards<br/>197/197 tests · 407.3 KB 7-runtime bundle\"]\n        EN_S6[\"📡 S6: War-Room IM & Collab Bus<br/>[Cross-Workspace Bus Spoke]<br/>spoke isolation · sub-second wakeup<br/>205 orders & 80+ line Contract Vault\"]\n\n        EN_SpokeBus --> EN_S1 & EN_S2 & EN_S3\n        EN_S1 --- EN_S4\n        EN_S2 --- EN_S5\n        EN_S3 --- EN_S6\n    end\n\n    subgraph EN_Mesh[\"🔗 Tier 4: Optional Peer Mesh Zone (role: mesh · Explicitly Authorized Squads Only)\"]\n        EN_M1[\"🔗 Mesh Squad A ↔ Mesh Squad B (Explicit Opt-In Symmetric Recall)<br/>Shared episodic/semantic crystallization within authorized squad · retains chat_archive exclusion & 20k direct scan\"]\n    end\n\n    EN_Coord -->|\"Top-Down Slot-Keyed Idempotent hub_broadcast\"| EN_Broadcast\n    EN_Bus ~~~ EN_VecCore\n    EN_Coord <-->|\"Global Read-Only Aggregation (filter_dept)\"| EN_SQLWall\n\n    EN_SQLWall <-->|\"↑ Unidirectional Spoke Sedimentation (--collapse-relays)<br/>🧱 Strict dept_id & workspace_key SQL Hard Wall\"| EN_SpokeBus\n    EN_Broadcast -.->|\"↓ SessionStart ≤600B Pinned Slot Injection\"| EN_SpokeBus\n    EN_Bus -.->|\"↓ Explicit Cross-Spoke Task Orders & 80+ Line Contracts\"| EN_SpokeBus\n\n    EN_S5 ~~~ EN_M1\n    EN_SQLWall <-->|\"Explicit Opt-In role: mesh Symmetric Channel\"| EN_M1\n\n    class EN_SpokeBus spokeBus\n    class EN_S1,EN_S2,EN_S3,EN_S4,EN_S5,EN_S6 spoke\n    class EN_M1 meshNode\n    class EN_SQLWall wall\n    class EN_Broadcast broadcast\n    class EN_VecCore fedEngine\n    class EN_Coord hub\n    class EN_Bus bus\n\n    style EN_TopTier fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px,color:#713f12\n    style EN_FedDB fill:#faf5ff,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95\n    style EN_Spokes fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a\n    style EN_Mesh fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#134e4a", "diagram1_zh": "flowchart TD\n    classDef l1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e\n    classDef guard fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f\n    classDef upgrade fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12\n    classDef thalamus fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764\n    classDef leftBrain fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a\n    classDef rightBrain fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#581c87\n    classDef gpuNode fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a\n    classDef store fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#0f172a\n    classDef gate fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d\n\n    subgraph L1[\"第1层：7端一体化离线接入 · L0 脑干四级编排 · 开窗三明治简报 (SessionStart ≤1500字)\"]\n        L1_Pkg[\"7端通用离线包 (407.3 KB / 41文件 · 纯LF)<br/>Antigravity · Claude Code · Codex · Gemini CLI · Cursor · OpenCode · DeepSeek<br/>内嵌 desktop-context 10文件物理三源 SHA-256 镜像 (Rule 4, 16, 31)\"]\n        L1_Brain[\"L0 脑干常驻规则 (always_on 免疫 256k 压缩)<br/>L1 ➔ L2 (invoke_subagent) ➔ L3-A (run_workflow) ➔ L3-B (auto-swarm)<br/>主窗读盘 ≤4次/600行 · 子代理算术行号硬预算<br/>PARTIAL_HANDOVER 分段交棒熔断 (Rule 6, 9, 23)\"]\n        L1_Sand[\"SessionStart 三明治简报 (≤1500字 · 0网络开销)<br/>① hub_broadcast 全局置顶状态槽 (≤600B · 非联邦0开销早退)<br/>② 北极星骨架 + Git 未封版在途致敏<br/>+ 角色隔离 3 条对话余温 (Rule 14, 15, 26)\"]\n        L1_Pkg --> L1_Brain\n        L1_Pkg --> L1_Sand\n    end\n\n    subgraph Gearbox[\"旁路双护航：全局防卡死闸门 · 硬件水位熔断 · 4-Tab 零缓存总控台 · 驻留热升级引擎\"]\n        GB_Hang[\"PreToolUse(run_command) 零DB防卡死双闸门 (Rule 18)<br/>引号感知管道解析毫秒硬拦 non-TTY stdin 死锁<br/>(rg / grep / findstr / pause / more / 交互 git commit)<br/>非守护缺省自动 overwrite 注入 180s 看门狗<br/>主对话窗口与全部子代理 100% 实时生效\"]\n        GB_UI[\"4-Tab 零缓存治理总控台 (Sidecar /api/hub & Web 同源 · v3.1.5)<br/>强制 Cache-Control: no-store 四头 + X-TTM-UI-Version 徽标<br/>Tab 4 实时免保存 Ping (temp_cfg 复用磁盘密钥 · adapter.ping 脱敏)<br/>'🚀 本地显卡 Ollama 2560d' 预设 · #emb-provider 防串味 (AQ.*)<br/>mode 0o600 --request-file 密钥落盘隔离 (Rule 14, 30, 31)\"]\n        GB_Hook[\"context_guard_hook.py 水位传感器与 7 重兜底 (Rule 10, 25)<br/>trajectory_metadata_blob 判子代理 · file:// 清洗 · 256KB 日志<br/>弹性滑块 45–85% · 大窗分段联动 62% ➔ 70% ➔ 78%<br/>方案 A 7 重门禁自动合成 ≤3,800B 保守 STANDBY_READY 薄交接单<br/>Stop 生命周期自动/手动四态同源双脑保鲜\"]\n        GB_Upgrade[\"install.py / sync_and_pack.py 覆盖升级与三源镜像 (Rule 29, 31)<br/>10 文件 Fail-Closed · _atomic_copy_file_with_verify SHA-256 + UI 锚点<br/>home_dir 作用域热重启: ProxyHandler({}) 调 /shutdown-for-upgrade<br/>回退源A (sidecar_endpoint.json) + 源B (sidecar.log)<br/>核验命令行含 main.mjs ➔ 仅终止单 PID (严禁 /T /IM)\"]\n        GB_Sidecar[\"desktop-context Sidecar 双后台守护 (relay_engine.mjs + main.mjs)<br/>isCurrentEndpointOwner 僵尸栅栏与重连 · resolveRelaySpawnModel 模型锁<br/>agentapi 1–100 跳满血接力 · emitRelaySpawnedExtensions 零耦合事件钩子<br/>startAutoBackfillDaemon (15s防抖/120s) · POST /shutdown-for-upgrade\"]\n        GB_Hang -->|\"PreInvocation 水位检查 & Stop\"| GB_Hook\n        GB_UI -->|\"零缓存策略与免保存 Ping\"| GB_Hook\n        GB_Hang ~~~ GB_Upgrade\n        GB_Hook -->|\"Stop 四态同源: 刷左脑 + 沉淀检查点<br/>+ 0.35s 轻推 /poke-backfill & /poke-relay\"| GB_Sidecar\n        GB_Upgrade -.->|\"鉴权退场 / 单 PID main.mjs<br/>热重启 + 三源 SHA-256 校验\"| GB_Sidecar\n    end\n\n    subgraph L2[\"第2层：丘脑与胼胝体联合路由器 (neural_mcp_server.py · 7 工具零依赖 Stdio MCP)\"]\n        L2_MCP[\"7 工具零依赖 Stdio MCP 路由总线 (Rule 3, 13, 21, 26)<br/>🔵 左脑 3 工具: neural_wakeup · locate_symbols · slice_rules<br/>🟣 右脑 3 工具: right_brain_recall · right_brain_memorize · right_brain_status<br/>🧾 第 7 工具: memory_seal (单卡一键原子结单分账与事务回滚)\"]\n        L2_Thal[\"丘脑侧抑制 + 定点全量展开 + 双向突触共振 + 离线同义词桥接<br/>--target 精确命中 target_matched 置顶全量展开免折叠 · 微胶囊恒定 ≤ 6 KB<br/>Dirty_Upstream ➔ Active 反向点火透传胼胝体<br/>expand_offline_synonyms 零网络中英同义词阻尼桥接\"]\n        L2_MCP --> L2_Thal\n    end\n\n    subgraph L3[\"第3层（前置防洪大坝）：双半球神经突触导航 · 万级 NumPy 直扫 · 本地 2560d GPU 底座\"]\n        subgraph LeftNav[\"🔵 左脑前排：多语言代码与配置海马体\"]\n            L3_Hippo[\"🗄️ hippocampus.db (SQLite FTS5 + byte_offset)<br/>多语言 AST/缩进符号 + MD 标题栈 / JSON / YAML / TOML / SQL / Shell<br/>Rule 1–31 精确 byte_offset 直切 · 5 中枢 / 11 条有向突触<br/>FileAnalysisCache 两阶段 O(1) 检索 (21.5× 提速) · 永排 chat_archive 与冷分卷\"]\n        end\n        subgraph RightNav[\"🟣 右脑前排：双皮层与 20,000 全库直扫\"]\n            L3_Right[\"🗄️ right_brain.db (皮层A文稿树 + 皮层B情景网)<br/>20,000 全库向量直扫 (12k 词法 + 8k 锚点槽 · 超 20k 优先 is_semantic)<br/>_batch_dot_blobs_with_query NumPy BLAS 矩阵点积 (≈1.13ms/1k · 纯Python回退)<br/>双覆盖索引跳过 12KB overflow 页 (13.8× · 88.6ms) + episodic_archived 零删归档<br/>--collapse-relays 检查点折叠 · spoke / hub / mesh SQL 硬墙 & hub_broadcast 穿透\"]\n        end\n        subgraph LocalGPU[\"⚡ 主权本地 GPU 2560d 与跨源免代理向量底座\"]\n            L3_GPU[\"本地 GPU: Ollama + qwen3-embedding:4b (2560d) · DEFAULT_OLLAMA_KEEP_ALIVE='3m' 自动释显存 · 15s/120s 冷加载<br/>≤0.35s 双栈 _probe_local_tcp_reachable 离线 ≤0.5s 零 urlopen 秒降 local_idf · _LOOPBACK_NO_PROXY_OPENER 免代理回环<br/>云端远端: Gemini 50× / OpenAI 32× · 4.5s 冷握手保留系统代理 · _resolve_active_backend 防跨源串味 (Rule 17, 27–30)\"]\n        end\n        L3_Hippo ~~~ L3_GPU\n        L3_Right <-->|\"单条/50×批量嵌入 · 15s 防抖回填 · 跨源残留清洗\"| L3_GPU\n    end\n\n    subgraph L4[\"第4层（后置无限冷热资产仓）：默认占 0 Token · 仅接受前置 O(1) 外科手术直切\"]\n        subgraph LeftStore[\"📦 左脑冷热记忆与受控代码仓\"]\n            L4_Tier[\"三级滑动记忆底盘 (45KB UTF-8 字节墙双控)<br/>Tier-1: PROJECT_HANDOVER.md (≤340行 & ≤44KB)<br/>Tier-1.5: RULES_RADAR_INDEX.md (31条全量单行雷达)<br/>Tier-2/3: CRITICAL_RULES_ARCHIVE.md (≤45KB) + docs/rules/ 半纪元分卷\"]\n            L4_Code[\"多语言源码 · MD/JSON/YAML/TOML/SQL/Shell 配置仓<br/>全量回归单测套件 (197/197 PASS: 136 引擎 + 61 Sidecar)\"]\n            L4_Tier ~~~ L4_Code\n        end\n        subgraph RightStore[\"🗂️ 右脑文稿树与增量情景流\"]\n            L4_Docs[\"结构化与非结构化文稿章节树<br/>(永久排除 chat_archive 防历史废话污染)\"]\n            L4_Epis[\"Stop 增量情景流 (episodic_archived 禁物理 DELETE)<br/>SHA1 去重 3 跳接力链 + 方案 A 7 重门禁薄交接单 (≤3,800B STANDBY_READY)\"]\n            L4_Docs ~~~ L4_Epis\n        end\n    end\n\n    subgraph L5[\"第5层：五维防退化写回门禁与单卡原子结单闭环 (v3.1.5)\"]\n        L5_Static[\"1️⃣ 静态作用域与 SSoT 漂移门禁 (neuron_audit + memory_audit)<br/>182 道 code_guards.scope (103 双向 / 88 防旁路 / 防前置短路 anti_short_circuit)<br/>asset_hygiene_guards (走 read_file_snapshot 识别 git rm --cached)<br/>--strict-drift: 11 项 ssot_version_files (17/17 版本 · 7/7 铁律 · 0 漂移)\"]\n        L5_DebtArt[\"2️⃣ 守卫债务体检与声明式产出物/视觉门禁 (Rule 19, 26)<br/>--guard-debt --strict-antipattern: 31/31 = 100.0% 直守 · 0 孤儿 · 0 缺口<br/>3 道 artifact_guards (3/3 STRICT PASS): json_metric / file_check / image_check 尺寸与 ROI\"]\n        L5_Behav[\"3️⃣ 动态行为回归门禁 (--preflight --run-tests / pre-commit --auto-tests)<br/>按命中神经元/突触边去重触发关联行为单测 (197/197 PASS)<br/>强制 stdin=DEVNULL + timeout 防子进程挂死\"]\n        L5_Seal[\"4️⃣ memory_seal 第 7 MCP 工具单卡原子结单引擎 (Rule 26)<br/>单卡 JSON ➔ 四档同步 + 42KB 预检 --auto-split 半纪元切卷 + --collapse-relays<br/>串联全量门禁校验: 任一失败立即 rolled_back 事务全量回滚零脏盘\"]\n        L5_Static -->|\"门禁 1 ➔ 3\"| L5_Behav\n        L5_DebtArt -->|\"门禁 2 ➔ 3\"| L5_Behav\n        L5_DebtArt -->|\"五维全绿 ➔ 原子结单\"| L5_Seal\n    end\n\n    L1_Brain -->|\"[1] 终端命令先经零DB<br/>防卡死与 180s 看门狗\"| GB_Hang\n    L1_Sand ~~~ GB_UI\n\n    GB_Sidecar -->|\"[2] 编码/排障/规划前强制<br/>调 MCP 先唤醒 (L1 ➔ L2)\"| L2_MCP\n    GB_Sidecar -.->|\"Stop 同源刷左脑行号 &<br/>Sidecar 15s 防抖批量 embed_backfill_all\"| L3_GPU\n\n    L2_Thal -->|\"左脑精确符号/铁律<br/>+ 离线同义词\"| L3_Hippo\n    L2_Thal -->|\"右脑语义背景 +<br/>coupled_neurons\"| L3_Right\n\n    L3_GPU ~~~ L4_Tier\n    L3_GPU ~~~ L4_Docs\n    L3_Hippo -->|\"[3A] byte_offset 直切铁律 &<br/>[3B] Start..End 源码切片\"| L4_Tier\n    L3_Right -->|\"[3C] 精确章节突触 · [3D] 共识/广播<br/>+ Stop 增量情景卡与薄交接单\"| L4_Docs\n\n    L4_Code -.->|\"提交/结单前触发: 45KB 字节墙、<br/>182 作用域守卫与 SSoT 对账\"| L5_Static\n    L4_Epis -.->|\"第 7 工具 memory_seal 原子提交、<br/>3/3 产出物视觉门禁与检查点折叠\"| L5_DebtArt\n    L3_Hippo -.-|\"↑ 结单全绿: 重刷左脑<br/>+ 沉淀共识\"| L5_Behav\n    L3_Right -.-|\"↑ 结单全绿: 沉淀结晶<br/>与折叠检查点\"| L5_Seal\n\n    class L1_Pkg,L1_Brain,L1_Sand l1\n    class GB_Hang,GB_Hook,GB_UI,GB_Sidecar guard\n    class GB_Upgrade upgrade\n    class L2_MCP,L2_Thal thalamus\n    class L3_Hippo leftBrain\n    class L3_Right rightBrain\n    class L3_GPU gpuNode\n    class L4_Tier,L4_Code,L4_Docs,L4_Epis store\n    class L5_Static,L5_DebtArt,L5_Behav,L5_Seal gate\n\n    style L1 fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e\n    style Gearbox fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f\n    style L2 fill:#f5f3ff,stroke:#7c3aed,stroke-width:1.5px,color:#3b0764\n    style L3 fill:#faf5ff,stroke:#6d28d9,stroke-width:1.5px,color:#4c1d95\n    style LeftNav fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a\n    style RightNav fill:#fdf4ff,stroke:#9333ea,stroke-width:1.5px,color:#581c87\n    style LocalGPU fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#134e4a\n    style L4 fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a\n    style LeftStore fill:#f1f5f9,stroke:#475569,stroke-width:1px,color:#0f172a\n    style RightStore fill:#f8fafc,stroke:#64748b,stroke-width:1px,color:#0f172a\n    style L5 fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px,color:#14532d", "diagram2_zh": "sequenceDiagram\n    autonumber\n    participant User as 👤 人类<br/>指挥官\n    participant W1 as 前序窗口<br/>(主/子代理)\n    participant Hook as context_guard<br/>_hook.py\n    participant Console as 4-Tab总控台<br/>(UI+Dash)\n    participant Brain as 双脑数据库<br/>(左+右+2560d)\n    participant SealGate as 五维门禁与<br/>memory_seal\n    participant Sidecar as desktop-context<br/>驻留Sidecar\n    participant Installer as install.py /<br/>sync_and_pack\n    participant W2 as 满血新窗口<br/>(0 Token)\n\n    rect rgba(224, 242, 254, 0.42)\n        Note over User,Brain: Phase 1 — 开窗三明治唤醒 (含 hub_broadcast 600B 置顶槽与在途致敏)\n        User->>W1: 启动复杂跨阶段工程任务\n        W1->>Hook: 触发 SessionStart (file:// URI 清洗 + 原生 trajectory_metadata_blob 识别)\n        Hook-->>W1: 注入 ≤1500字三明治简报 (hub_broadcast 600B 置顶层 + 北极星 + 在途致敏 + 角色隔离 3 条余温)\n        W1->>Brain: 调 neural_wakeup (带 --target 精确置顶全量展开 + 离线中英同义词桥接)\n        Brain-->>W1: 返回 <6KB 外科手术微胶囊 (最新 Start..End 行号 + Dirty_Upstream 反向突触 + 耦合共识)\n    end\n\n    rect rgba(254, 243, 199, 0.42)\n        Note over W1,Sidecar: Phase 2 — 零 DB 防卡死、本地 2560d 免代理直通检索与 Tab 4 实时免保存 Ping\n        W1->>Hook: 调用 run_command 触发 PreToolUse (零 DB 引号感知快路径)\n        alt 死锁硬拦截\n            Hook-->>W1: 命中 non-TTY 阻塞 (无管道 rg/pause/交互 git commit) ➔ 毫秒硬拦 decision='deny' + 安全替代 (Select-String / locate-symbols)\n        else 正常命令\n            Hook-->>W1: 合法非守护命令且缺省超时 ➔ decision='allow' + overwrite NotificationTimeoutSeconds=180 (3分钟防卡死看门狗)\n        end\n        W1->>Brain: 调 right_brain_recall 跨轮语义召回 (20,000 全库直扫 + NumPy BLAS 矩阵点积)\n        alt 回环 Ollama <0.35s 双栈 TCP 可达\n            Brain-->>W1: 127.0.0.1/localhost/::1 走 ProxyHandler({}) 免代理直通 Ollama 2560d (keep_alive='3m' · 15s/120s) 返回 Top-K\n        else 本地服务离线 (<0.5s 零 urlopen 短路)\n            Brain-->>W1: 标记 embed_pending=1 并无缝降级 local_idf + expand_offline_synonyms 保障零阻塞\n        end\n        User->>Console: Tab 4 点选 '🚀 本地显卡 Ollama 2560d' 预设或修改表单后点击免保存 Ping\n        Console->>Sidecar: 前端防串味清洗后透传实时载荷 (含 api_key 时 main.mjs 写 mode 0o600 --request-file)\n        Sidecar->>Console: memory_dashboard.py 基于 temp_cfg (留空复用磁盘密钥) 直调 adapter.ping() 并在 finally 销毁临时文件\n        Console-->>User: 展示脱敏结构化诊断 (effective_provider · dim · latency_ms · error_kind · http_status · 零改磁盘)\n    end\n\n    rect rgba(220, 252, 231, 0.42)\n        Note over W1,SealGate: Phase 3 — memory_seal 第 7 MCP 工具单卡原子结单与事务回滚保护\n        W1->>SealGate: 提交单张结构化 JSON 结单卡调用 memory_seal (带 --auto-split 与 --collapse-relays)\n        SealGate->>SealGate: 预检冷主档 42KB 字节墙 (必要时自动半纪元分卷) + 原子写入四档记忆与 11 项 SSoT 锚点\n        SealGate->>SealGate: 串联全量门禁: neuron_audit (182守卫+3/3 artifact_guards+31/31债务) + memory_audit (--strict-drift) + --run-tests (197/197)\n        alt 五维门禁 0 错 0 警放行\n            SealGate->>Brain: 增量/--force 重刷 hippocampus.db + 沉淀右脑语义结晶并折叠在途 relay_checkpoint\n            SealGate-->>W1: 返回 SEAL_COMMITTED 原子结单凭证 (版本号 · Rule 编号 · 统计摘要)\n        else 任一门禁校验失败\n            SealGate-->>W1: 静态/产出物/SSoT/单测任一不过 ➔ 立即触发 rolled_back 事务全量回滚 (恢复快照 · 严禁半成品脏盘)\n        end\n    end\n\n    rect rgba(243, 232, 255, 0.42)\n        Note over W1,W2: Phase 4 — 水位分段熔断、7 重门禁兜底换窗与 Sidecar 僵尸栅栏 + 工作区模型锁定\n        W1->>Hook: 触发 PreInvocation 检查水位 (大窗自动联动 eff_warn=62% ➔ eff_soft=70% ➔ eff_hard=78%)\n        Hook-->>W1: 取消弱豁免语强提示收尾并落盘 ≤4KB 薄 SESSION_RELAY.md (首行 AUTO_RELAY READY)\n        W1->>Hook: 回合结束触发 Stop 生命周期钩子 (自动 / 手动四态 100% 同源)\n        Hook->>Brain: 增量刷左脑行号 + SHA1 去重沉淀 3 跳检查点与新情景卡 (embed_pending=1)\n        Hook--)Sidecar: 0.35s Fail-Open 轻推 POST /poke-backfill (15s 防抖触发 embed_backfill_all 50× 补算)\n        alt 7重门禁通过\n            Hook->>Hook: 超 eff_soft 且校验非子代理 · 无 OFF · 防循环锁 · ≤max_hops ➔ 自动合成 ≤3,800B 保守 STANDBY_READY 薄交接单\n        else 手工/未超线\n            Hook->>Hook: 已有手工交接单或未达阈值 ➔ 按指纹幂等去重校验入队状态 (人类发言自动归零跳数)\n        end\n        Hook->>Sidecar: 原子入队 relay_state.json + POST /poke-relay (携带 x-relay-token)\n        Sidecar->>Sidecar: isCurrentEndpointOwner 僵尸栅栏验活 + resolveRelaySpawnModel 工作区锁定模型 (pinned > inherit > system)\n        Sidecar->>W2: 经 agentapi 拉起满血新窗口 W2 保留同项目 ANTIGRAVITY_PROJECT_ID\n        Sidecar--)Sidecar: emitRelaySpawnedExtensions 零耦合写 last_relay_event.json / relay_events.jsonl 并派发 on_relay_spawned 钩子\n        W2->>Hook: 触发 SessionStart ➔ 注入三明治简报 ➔ 仅读薄交接单并重命名 .consumed.md ➔ ≈3k Tokens 轻装接续\n    end\n\n    rect rgba(255, 237, 213, 0.48)\n        Note over User,Installer: Phase 5 — 覆盖升级三源校验、单 PID main.mjs 精准热重启与 no-store 零缓存强刷 (Rule 31)\n        User->>Installer: 执行 install.py 覆盖安装或 sync_and_pack.py --push-live\n        Installer->>Installer: 校验 10 文件载荷完整 (Fail-Closed) + _atomic_copy_file_with_verify 写后 SHA-256 + HTML 锚点回读断言\n        Installer->>Sidecar: 限定目标 home_dir 经 ProxyHandler({}) 回环直连调 POST /shutdown-for-upgrade (附 x-relay-token)\n        alt 验权通过\n            Sidecar-->>Installer: 新版驻留 Sidecar 返回 200 shutting_down=true 并调 handleSuperseded('installer_upgrade_restart') 优雅退场\n        else 旧版回退\n            Installer->>Installer: 超时或历史旧版 ➔ 源A (sidecar_endpoint.json) + 源B (sidecar.log) 查监听 PID ➔ 验含 main.mjs ➔ 仅杀单 PID (禁 /T /IM)\n        end\n        Installer-->>Console: 拉起全新 v3.1.5 Sidecar ➔ app.page('/') 与 _send_html 输出 no-store 四头 + X-TTM-UI-Version v3.1.5 强刷零旧缓存\n    end", "diagram3_zh": "flowchart TB\n    classDef spoke fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a\n    classDef spokeBus fill:#e0e7ff,stroke:#4338ca,stroke-width:2px,color:#1e1b4b\n    classDef meshNode fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a\n    classDef wall fill:#fee2e2,stroke:#dc2626,stroke-width:2.5px,color:#7f1d1d\n    classDef fedEngine fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#581c87\n    classDef broadcast fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f\n    classDef hub fill:#fef9c3,stroke:#ca8a04,stroke-width:2.5px,color:#713f12\n    classDef bus fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d\n\n    subgraph TopTier[\"🏛️ 第1层：集团总控协调中枢与显式协同控制面 (1 Hub + 跨工作区派工/契约总线)\"]\n        Coordinator[\"👑 Coordinator / CEO Hub (集团总控中枢 · role: hub)<br/>全域只读汇聚全部门进展 · 支持 filter_dept 点名精准钻取<br/>独占 hub_broadcast 置顶状态槽签发权 · 绝不横向倒灌私密草稿<br/>经右侧显式协同控制面签发跨分舱任务派工单与 80+ 行大契约\"]\n        TaskBus[\"🏛️ 显式协同控制面 (Explicit Control Plane / Task Bus)<br/>任务派工单 (Task Orders) + 80+行防爆窗共享契约柜 + 甘特里程碑基线<br/>经零耦合事件流 (last_relay_event.json / on_relay_spawned) 对接外围平台\"]\n    end\n\n    subgraph FedDB[\"🗄️ 第2层：同项目共享联邦右脑中枢 (~/.gemini/memory_federation/{project}/right_brain.db)\"]\n        BroadcastSlot[\"📢 hub_broadcast 幂等置顶状态槽引擎 (Rule 26)<br/>按 slot 键签发全局战略红线 · 旧槽自动标 superseded_by<br/>SessionStart _extract_hub_broadcast_layer 截断 ≤600B<br/>(非联邦独立工作区 0 开销早退)\"]\n        VecCore[\"⚡ 20,000 全库直扫 + 2560d 本地 GPU + P2 覆盖索引<br/>NumPy BLAS 点积 (≈1.13ms/1k) · Ollama keep_alive='3m'<br/>ProxyHandler({}) 免代理直通 · expand_offline_synonyms<br/>episodic_archived 零删冷归档 (13.8×) · 15s 防抖批量补算<br/>embed_backfill_all 按 db_path 去重 (Rule 17, 24, 27–29)\"]\n        SQLWall[\"🧱 SQL 物理硬墙与权限仲裁器 (Rule 16, 26)<br/>① spoke 主查询 / corpus_df / 1跳 doc_synapses & memory_edges / 3跳接力链 / SessionStart 余温<br/>严格强锁本舱 dept_id & workspace_key (新分舱不足 3 条绝不跨部补齐)<br/>② spoke 尝试越权发送 hub_broadcast ➔ 立即抛出 PermissionError 物理硬拒<br/>③ 精准穿透放行激活态 hub_broadcast 全局置顶红线及 hub 全域只读汇聚查询\"]\n        BroadcastSlot <-->|\"只读穿透放行激活态置顶槽\"| SQLWall\n        VecCore <-->|\"向量检索与 15s 后台睡眠整理\"| SQLWall\n    end\n\n    subgraph Spokes[\"📡 第3层：职能执行工作区层 (role: spoke · 6 大专业研发分舱 · SQL 物理硬墙绝缘)\"]\n        SpokeBus[\"🔌 6 大职能分舱联邦读写与协同接入网关总线 (统配 NeuroDuo v3.1.5 五大支柱与防卡死门禁)<br/>↑ 自下而上单向写入沉淀 (含 --collapse-relays 折叠)  ·  ↓ 接收 ≤600B 置顶红线与跨分舱派工单/共享契约\"]\n        S1[\"📡 S1: 核心计算几何与 CAD 主研部<br/>[300k+ LoC 核心生产主线]<br/>spoke 隔离 · 397 条领域铁律<br/>1,700+ 道物理守卫实时护航\"]\n        S2[\"📡 S2: 安全加密与合规封包部<br/>[安全加固与发版审计分舱]<br/>spoke 隔离 · 编译加密硬化<br/>硬件指纹授权与发版安全审计\"]\n        S3[\"📡 S3: 云端官网与全球增长部<br/>[高可用分发与 SEO/GEO 分舱]<br/>spoke 隔离 · 高可用双源分发<br/>全球搜索与生成式引擎优化\"]\n        S4[\"📡 S4: 商业化定价与增长运营部<br/>[多梯度商业变现分舱]<br/>spoke 隔离 · 多梯度权益架构<br/>定价策略与商业化增长执行\"]\n        S5[\"📡 S5: 神经记忆核心研发部 [v3.1.5]<br/>[双脑架构自举演进分舱]<br/>spoke 隔离 · 31/31 铁律 · 185 守卫<br/>197/197 单测 · 407.3 KB 7端离线包\"]\n        S6[\"📡 S6: 跨工作区作战室协同总线部<br/>[多智能体 IM 总线分舱]<br/>spoke 隔离 · 跨窗毫秒级唤醒<br/>205 张工单与 80+ 行防爆窗契约柜\"]\n\n        SpokeBus --> S1 & S2 & S3\n        S1 --- S4\n        S2 --- S5\n        S3 --- S6\n    end\n\n    subgraph MeshZone[\"🔗 第4层：可选对等协作区 (role: mesh · 仅限显式授权紧密耦合小组)\"]\n        M1[\"🔗 Mesh Squad A ↔ Mesh Squad B (显式授权对等双向共享)<br/>同项目授权小组内共享情景与语义结晶 · 仍受 chat_archive 排污与 20,000 直扫保护\"]\n    end\n\n    Coordinator -->|\"自上而下按 slot 幂等签发 hub_broadcast\"| BroadcastSlot\n    TaskBus ~~~ VecCore\n    Coordinator <-->|\"全域只读汇聚透视 (支持 filter_dept)\"| SQLWall\n\n    SQLWall <-->|\"↑ 分舱单向写入沉淀 (--collapse-relays)<br/>🧱 dept_id & workspace_key 物理硬墙\"| SpokeBus\n    BroadcastSlot -.->|\"↓ SessionStart ≤600B 置顶状态槽穿透下发\"| SpokeBus\n    TaskBus -.->|\"↓ 显式跨分舱任务派工与 80+ 行共享契约交付\"| SpokeBus\n\n    S5 ~~~ M1\n    SQLWall <-->|\"显式授权 role: mesh 双向共享通道\"| M1\n\n    class SpokeBus spokeBus\n    class S1,S2,S3,S4,S5,S6 spoke\n    class M1 meshNode\n    class SQLWall wall\n    class BroadcastSlot broadcast\n    class VecCore fedEngine\n    class Coordinator hub\n    class TaskBus bus\n\n    style TopTier fill:#fefce8,stroke:#ca8a04,stroke-width:1.5px,color:#713f12\n    style FedDB fill:#faf5ff,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95\n    style Spokes fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a\n    style MeshZone fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#134e4a"};
+      const METRICS = {"diagram1_en": {"png_px": "4302x15249", "css_1x": "1434.0x5083.0", "css_w": 1434.0, "svg_box": "1434x5083"}, "diagram2_en": {"png_px": "4350x16824", "css_1x": "1450.0x5608.0", "css_w": 1450.0, "svg_box": "1450x5608"}, "diagram3_en": {"png_px": "4206x6945", "css_1x": "1402.0x2315.0", "css_w": 1402.0, "svg_box": "1402x2315"}, "diagram1_zh": {"png_px": "4212x13731", "css_1x": "1404.0x4577.0", "css_w": 1404.0, "svg_box": "1404x4577"}, "diagram2_zh": {"png_px": "4416x15501", "css_1x": "1472.0x5167.0", "css_w": 1472.0, "svg_box": "1472x5167"}, "diagram3_zh": {"png_px": "4176x6336", "css_1x": "1392.0x2112.0", "css_w": 1392.0, "svg_box": "1392x2112"}};
+
+      const COPY = {
+        en: {
+          agyBadge: '⚡ Native Google Antigravity 2.0 Validated',
+          brandTitle: 'Lossless 3-Tier Memory & Biomimetic Dual-Brain Neural Router — Panoramic Architecture Explorer',
+          brandSub: 'Instant pure-vector SVG canvas · Zero external CDN dependency · Upgrades early v3.0.12 archive (<a href="https://ssso.top/blueprint.html" target="_blank" rel="noopener">ssso.top/blueprint.html</a>) to full v3.1.5 open-source production baseline',
+          provenance: '<strong>🧬 Why &ldquo;Biomimetic&rdquo; Memory? — Neural Synapses &amp; Reverse (Retrograde) Activation of Connected Neurons:</strong> Unlike flat keyword/RAG tables, NeuroDuo wires code, configs, bug episodes, and invariants as <strong>neurons linked by directed synapses</strong>—touching one local synapse fires forward and <em>in reverse</em> (<code>Dirty_Upstream ➔ Active</code>) to wake connected hidden couplings, gated by <strong>thalamic lateral inhibition</strong> (<code>&lt; 4.5k</code> tokens) and <strong>left/right-hemisphere sleep consolidation</strong>.<br/><strong>⚡ Google Antigravity 2.0 Native Visual &amp; Lifecycle Adaptation:</strong> Native <code>trajectory_metadata_blob</code> subagent awareness · <code>agentapi</code> 1–100 hop full-budget window relay · <code>resolveRelaySpawnModel</code> workspace model pinning · 4-Tab Zero-Cache Sidecar Console (<code>/api/hub</code>) · Sovereign local GPU <code>Ollama + qwen3-embedding:4b (2560d)</code> · <a href="https://github.com/xuxijie888-cyber/NeuroDuo" target="_blank" rel="noopener" style="color:var(--primary)">GitHub Repo (Apache-2.0) ↗</a>',
+          kpis: [
+            { val: '300,000+ LoC Pure Gemini', lbl: 'Validated on a 300k+ LoC production system built inside Google Antigravity 2.0' },
+            { val: '5 Months · 400+ Windows · 0 Drift', lbl: 'Continuous multi-month campaign across 400+ fresh 256k context relays with zero SSoT drift' },
+            { val: '7 Autonomous Workspaces', lbl: '1 Executive Hub + 6 Specialized R&D Spokes isolated by physical SQL Hard Wall' },
+            { val: 'Biomimetic Reverse Activation', lbl: 'Dirty_Upstream ➔ Active synaptic sensitization & ≤6KB O(1) surgical pre-retrieval' },
+            { val: '197/197 Tests · 185 Guards', lbl: '31/31 rules (100% direct guard coverage) · 7 Stdio MCP tools · 20k NumPy BLAS scan' }
+          ],
+          tabs: {
+            d1: '5-Layer Dual-Brain Architecture',
+            d2: '39-Step Relay & Atomic Seal',
+            d3: 'Star Federation (1 Hub + 6 Spokes)'
+          },
+          btns: {
+            fit: '↔ Fit',
+            digest: '🗂️ Digest',
+            rawSvg: '↗ Raw SVG',
+            rawPng: '🖼 3x PNG',
+            source: '</> Mermaid',
+            copy: '📋 Copy Mermaid'
+          },
+          hintMouse: '🖱️ <strong>Mouse Wheel</strong> on canvas for cursor-centered infinite zoom (50%–500%) · <strong>Left-Drag</strong> to pan freely',
+          sourceTitle: 'Refactored Vertically-Compact Mermaid Source (v3.1.5 · 100% Information Preserved)',
+          toastCopied: 'Copied compact Mermaid source to clipboard',
+          toastLang: 'Switched to English Edition',
+          pages: {
+            d1: {
+              key: 'diagram1_en',
+              title: 'Diagram 1 — Five-Layer Biomimetic Dual-Brain Pre-Retrieval, Five Universal Pillars, Sovereign 2560d Local GPU & 5D Atomic Seal',
+              digests: [
+                { t: 'L1 + Sideband Governance', d: '407.3 KB 7-runtime offline bundle, L0 compaction-immune brainstem rules, PreToolUse Zero-DB anti-hang + 180s watchdog, 7-Gate STANDBY_READY fallback relay, and 4-Tab zero-cache console.' },
+                { t: 'L2 Thalamus + L3 Dual-Hemisphere Dam', d: '7-tool zero-dependency Stdio MCP router, O(1) byte_offset polyglot hippocampus.db, 20,000-scale NumPy BLAS direct vector scan (≈1.13ms/1k), and loopback no-proxy Ollama 2560d GPU engine.' },
+                { t: 'L4 0-Token Vaults + L5 Atomic memory_seal', d: '45KB UTF-8 sliding memory byte-wall, 182 scoped code guards + 3 declarative artifact/visual ROI guards (31/31 = 100% rule coverage), and transactional single-card memory_seal rollback.' }
+              ]
+            },
+            d2: {
+              key: 'diagram2_en',
+              title: 'Diagram 2 — O(1) Four-State Co-Source Cross-Window Relay, Workspace Model Pinning, Anti-Hang, memory_seal & Single-PID Hot-Reload (39 Steps)',
+              digests: [
+                { t: 'Phases 1–2: Wakeup, Anti-Hang & Live Ping', d: '≤1,500-char SessionStart sandwich with 600B hub_broadcast slot, sub-ms non-TTY deadlock block, <0.35s dual-stack TCP probe to local 2560d GPU, and zero-disk-write Tab 4 live ping.' },
+                { t: 'Phases 3–4: Atomic Seal & 7-Gate Relay', d: 'Single JSON card triggers 4-tier sync + 5D gates (rolled_back on any error); adaptive 62%/70%/78% watermarks & Sidecar zombie fence spawn model-pinned W2 resuming at ≈3k Tokens.' },
+                { t: 'Phase 5: 3-Source Verify & Scoped Hot-Reload', d: 'Fail-Closed 10-file SHA-256 verification, authenticated POST /shutdown-for-upgrade with Source-A/B main.mjs single-PID fallback, and 4 no-store cache-purging HTTP headers.' }
+              ]
+            },
+            d3: {
+              key: 'diagram3_en',
+              title: 'Diagram 3 — Star-Topology Federation (spoke | hub | mesh) SQL Physical Hard Wall, hub_broadcast 600B Slot & 7-Workspace Production Topology',
+              digests: [
+                { t: 'Tier 1: Executive Hub & Explicit Control Bus', d: 'Coordinator / CEO Hub holds global read-only visibility (filter_dept) and exclusive hub_broadcast authority while dispatching cross-spoke orders & 80+ line contracts via Task Bus.' },
+                { t: 'Tier 2: Shared Federated Right-Brain & SQL Wall', d: 'SQL Physical Arbiter strictly locks spoke recall, synapses, 3-hop relays, and warmth to own dept_id & workspace_key while passing through ≤600B idempotent hub_broadcast slots.' },
+                { t: 'Tiers 3–4: 6 R&D Spokes (3×2 Grid) + Opt-In Mesh', d: '6 specialized R&D spokes (Core CAD 300k+ LoC, Security, Cloud/SEO, Growth, Self-Hosting Memory v3.1.5, War-Room Bus) in zero-contamination isolation plus optional peer mesh.' }
+              ]
+            }
+          }
+        },
+        zh: {
+          agyBadge: '⚡ Google Antigravity 2.0 原生深度实证',
+          brandTitle: 'NeuroDuo v3.1.5 无损三级记忆与仿生双脑神经路由 — 全景架构无极缩放看图台',
+          brandSub: '预渲染纯矢量 SVG 秒开画布 · 零外网 CDN 依赖 · 由早期 v3.0.12 历史归档 (<a href="https://ssso.top/blueprint.html" target="_blank" rel="noopener">ssso.top/blueprint.html</a>) 全面升级至 v3.1.5 生产开源基线',
+          provenance: '<strong>🧬 为什么叫“仿生记忆”？—— 模仿人脑神经突触与“触点反向激活相连神经元”：</strong>不同于死板查字典的传统 RAG，NeuroDuo 将代码模块、配置、踩坑情景与领域铁律织成有向<strong>神经元—突触网</strong>；触碰任一局部突触不仅顺向传导，更会<strong>逆向反向激活（<code>Dirty_Upstream ➔ Active</code>）</strong>相连结的上游隐患与历史铁律，再经<strong>丘脑侧抑制</strong>剪除噪声（恒定 <code>&lt; 4.5k Tokens</code>）与<strong>左右脑睡眠记忆巩固</strong>越用越敏锐。<br/><strong>⚡ Google Antigravity 2.0 原生可视化与跨窗接力适配：</strong>原生识别 <code>trajectory_metadata_blob</code> 子代理身份 · <code>agentapi</code> 1–100 跳满血新窗自动拉起 · <code>resolveRelaySpawnModel</code> 按工作区锁定目标模型 · 4-Tab 零缓存总控台 (<code>/api/hub</code>) · 主权本地显卡 <code>Ollama + qwen3-embedding:4b (2560d)</code> 免代理回环直通 · <a href="https://github.com/xuxijie888-cyber/NeuroDuo" target="_blank" rel="noopener" style="color:var(--primary)">GitHub 开源主仓 ↗</a>',
+          kpis: [
+            { val: '300,000+ 行纯 Gemini 实战', lbl: '在 Google Antigravity 2.0 内纯靠 Gemini 驱动 30 万行工业级核心代码演进' },
+            { val: '5 个月 · 400+ 新窗 · 0 漂移', lbl: '连续 5 个月跨越 400+ 次满血换窗接力，核心架构铁律与版本号零遗忘零漂移' },
+            { val: '7 大独立部门工作区协同', lbl: '1 个集团总控中枢 + 6 大专业研发分舱，经 SQL 物理硬墙实现零串味隔离' },
+            { val: '仿生突触反向致敏激活', lbl: 'Dirty_Upstream ➔ Active 跨胼胝体反向点火与 ≤6KB O(1) 外科手术微胶囊' },
+            { val: '197/197 单测 · 185 物理守卫', lbl: '31/31 条铁律 100% 物理直守 · 7 工具零依赖 MCP · 20,000 全库 NumPy 直扫' }
+          ],
+          tabs: {
+            d1: '图一：五层双脑与五大支柱全景',
+            d2: '图二：39步跨窗接力与原子结单',
+            d3: '图三：星型联邦 (1中枢 + 6分舱)'
+          },
+          btns: {
+            fit: '↔ 适应宽度',
+            digest: '🗂️ 结构导读',
+            rawSvg: '↗ 原始矢量 SVG',
+            rawPng: '🖼 3x 超清 PNG',
+            source: '</> Mermaid 源码',
+            copy: '📋 复制源码'
+          },
+          hintMouse: '🖱️ 在画布任意位置滚动 <strong>鼠标滚轮</strong> 以光标为中心无极缩放 (50%–500%) · 按住 <strong>鼠标左键拖拽</strong> 自由平移',
+          sourceTitle: '竖向紧凑重构版 Mermaid 源码 (v3.1.5 · 100% 零信息删减)',
+          toastCopied: '已复制紧凑版 Mermaid 源码到剪贴板',
+          toastLang: '已切换至中文完整对照版',
+          pages: {
+            d1: {
+              key: 'diagram1_zh',
+              title: '图一：五层双脑前置检索、五大通用支柱、主权本地 2560d GPU 向量、驻留热升级与五维单卡原子结单闭环架构图',
+              digests: [
+                { t: 'L1 接入脑干 + 旁路双护航引擎', d: '407.3 KB 7端通用离线包、免疫压缩的 L0 常驻脑干规则、PreToolUse 零DB防卡死 + 180s 看门狗、7重门禁 STANDBY_READY 兜底薄交接单与 4-Tab 零缓存总控台。' },
+                { t: 'L2 丘脑路由 + L3 左右脑防洪大坝', d: '7工具零依赖 Stdio MCP 总线、O(1) byte_offset 多语言海马体、20,000 全库 NumPy BLAS 矩阵点积直扫 (≈1.13ms/1k) 与免代理回环 Ollama 2560d 本地显卡底座。' },
+                { t: 'L4 零底噪资产仓 + L5 单卡原子结单', d: '45KB UTF-8 字节墙滑动窗口、182 道作用域代码守卫 + 3 道声明式产出物视觉门禁 (31/31 = 100% 铁律直守)，任一失败由 memory_seal 全量事务回滚。' }
+              ]
+            },
+            d2: {
+              key: 'diagram2_zh',
+              title: '图二：O(1) 自动/手动四态同源跨窗接力、工作区模型锁定、防卡死看门狗、memory_seal 结单与单 PID 精准热重启时序图 (39 步)',
+              digests: [
+                { t: 'Phase 1–2：三明治唤醒、防卡死与免保存 Ping', d: '≤1500字开窗简报直注 600B 置顶红线；毫秒拦截 non-TTY 死锁；<0.35s 双栈 TCP 探针直连本地 2560d 显卡；Tab 4 内存态 temp_cfg 脱敏免保存验活。' },
+                { t: 'Phase 3–4：单卡原子结单与 7 重门禁换窗', d: '单张 JSON 卡串联四档同步与五维门禁（失败即 rolled_back）；62%/70%/78% 水位联动与僵尸栅栏按工作区模型锁拉起满血新窗，≈3k Tokens 轻装接续。' },
+                { t: 'Phase 5：三源镜像校验与单 PID 精准热重启', d: '10 文件 Fail-Closed SHA-256 写后回读校验，优先调 /shutdown-for-upgrade 优雅退场，回退源A/B 校验 main.mjs 单 PID 终止并输出 no-store 四头强刷缓存。' }
+              ]
+            },
+            d3: {
+              key: 'diagram3_zh',
+              title: '图三：星型联邦 (spoke | hub | mesh) SQL 物理硬墙、hub_broadcast 600B 置顶槽与 7 大独立部门 (1 Hub + 6 Spokes) 协同拓扑图',
+              digests: [
+                { t: '第 1 层：集团总控中枢与显式协同控制面', d: 'Coordinator / CEO Hub 拥有全域只读汇聚透视权 (filter_dept) 与唯一 hub_broadcast 签发权，并经任务总线派发跨部门工单与 80+ 行防爆窗共享契约。' },
+                { t: '第 2 层：共享联邦右脑与 SQL 物理硬墙', d: 'SQL 权限仲裁器将各分舱主检索、突触边、3跳接力链与对话余温严格锁死在本部门 dept_id & workspace_key，同时精准穿透放行 ≤600B 全局置顶红线。' },
+                { t: '第 3–4 层：6 大研发分舱 (3×2 矩阵) + 对等协作区', d: '核心 CAD 主研 (30万+行)、安全加密、云端 SEO/GEO、商业增长、神经记忆自举 v3.1.5、作战室总线 6 大分舱物理绝缘运行，底部支持显式授权 mesh 小组。' }
+              ]
+            }
+          }
+        }
+      };
+
+      const state = {
+        lang: 'en',
+        page: 'd1',
+        zoom: 1.0,
+        fitMode: true,
+        showDigest: true,
+        showSource: false,
+        naturalW: 1400,
+        naturalH: 2200
+      };
+
+      const els = {
+        agyBadge: document.getElementById('agy-badge'),
+        brandTitle: document.getElementById('brand-title'),
+        brandSub: document.getElementById('brand-sub'),
+        kpiGrid: document.getElementById('kpi-grid'),
+        provenanceBar: document.getElementById('provenance-bar'),
+        btnLangEn: document.getElementById('btn-lang-en'),
+        btnLangZh: document.getElementById('btn-lang-zh'),
+        tabBtns: {
+          d1: document.getElementById('tab-d1'),
+          d2: document.getElementById('tab-d2'),
+          d3: document.getElementById('tab-d3')
+        },
+        tabLbls: {
+          d1: document.getElementById('tab-lbl-d1'),
+          d2: document.getElementById('tab-lbl-d2'),
+          d3: document.getElementById('tab-lbl-d3')
+        },
+        btnFit: document.getElementById('btn-fit'),
+        btn100: document.getElementById('btn-100'),
+        btn200: document.getElementById('btn-200'),
+        btnZoomOut: document.getElementById('btn-zoom-out'),
+        btnZoomIn: document.getElementById('btn-zoom-in'),
+        zoomReadout: document.getElementById('zoom-readout'),
+        btnDigest: document.getElementById('btn-digest'),
+        linkRawSvg: document.getElementById('link-raw-svg'),
+        linkRawPng: document.getElementById('link-raw-png'),
+        btnSource: document.getElementById('btn-source'),
+        captionTitle: document.getElementById('caption-title'),
+        captionMeta: document.getElementById('caption-meta'),
+        digestGrid: document.getElementById('digest-grid'),
+        stageWrap: document.getElementById('stage-wrap'),
+        stageInner: document.getElementById('stage-inner'),
+        img: document.getElementById('diagram-img'),
+        hintMouse: document.getElementById('hint-mouse'),
+        sourceDrawer: document.getElementById('source-drawer'),
+        sourceTitle: document.getElementById('source-title'),
+        sourcePre: document.getElementById('source-pre'),
+        btnCopySrc: document.getElementById('btn-copy-src'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2100);
+      }
+
+      function clampZoom(z) {
+        return Math.min(5.0, Math.max(0.5, Math.round(z * 100) / 100));
+      }
+
+      function computeFitZoom() {
+        const avail = Math.max(320, els.stageWrap.clientWidth - 52);
+        return clampZoom(Math.min(1.15, avail / Math.max(400, state.naturalW)));
+      }
+
+      function applyZoom(focalClientX, focalClientY) {
+        const prevW = els.img.offsetWidth || state.naturalW;
+        const prevH = els.img.offsetHeight || state.naturalH;
+
+        let ratioX = 0.5, ratioY = 0;
+        let hasFocal = typeof focalClientX === 'number' && typeof focalClientY === 'number';
+        let wrapRect = null;
+        if (hasFocal) {
+          wrapRect = els.stageWrap.getBoundingClientRect();
+          const imgRect = els.img.getBoundingClientRect();
+          ratioX = (focalClientX - imgRect.left) / Math.max(1, prevW);
+          ratioY = (focalClientY - imgRect.top) / Math.max(1, prevH);
+        }
+
+        if (state.fitMode) {
+          state.zoom = computeFitZoom();
+        } else {
+          state.zoom = clampZoom(state.zoom);
+        }
+
+        const targetW = Math.round(state.naturalW * state.zoom);
+        const targetH = Math.round(state.naturalH * state.zoom);
+        els.img.style.width = targetW + 'px';
+        els.img.style.height = targetH + 'px';
+
+        els.zoomReadout.textContent = Math.round(state.zoom * 100) + '%';
+        els.btnFit.classList.toggle('active', state.fitMode);
+        els.btn100.classList.toggle('active', !state.fitMode && Math.abs(state.zoom - 1.0) < 0.02);
+        els.btn200.classList.toggle('active', !state.fitMode && Math.abs(state.zoom - 2.0) < 0.02);
+
+        if (hasFocal && wrapRect) {
+          const newImgRect = els.img.getBoundingClientRect();
+          const desiredClientX = newImgRect.left + ratioX * targetW;
+          const desiredClientY = newImgRect.top + ratioY * targetH;
+          els.stageWrap.scrollLeft += (desiredClientX - focalClientX);
+          els.stageWrap.scrollTop += (desiredClientY - focalClientY);
+        }
+      }
+
+      function renderUI() {
+        const c = COPY[state.lang];
+        const p = c.pages[state.page];
+        const key = p.key;
+        const m = METRICS[key] || { svg_box: '1400x2200', png_px: '4200x6600' };
+        const [sw, sh] = m.svg_box.split('x').map(Number);
+        state.naturalW = sw || 1400;
+        state.naturalH = sh || 2200;
+
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        els.btnLangEn.classList.toggle('active', state.lang === 'en');
+        els.btnLangZh.classList.toggle('active', state.lang === 'zh');
+
+        els.agyBadge.textContent = c.agyBadge;
+        els.brandTitle.textContent = c.brandTitle;
+        els.brandSub.innerHTML = c.brandSub;
+        els.provenanceBar.innerHTML = c.provenance;
+
+        els.kpiGrid.innerHTML = c.kpis.map(k =>
+          `<div class="kpi-card"><div class="kpi-val">${k.val}</div><div class="kpi-lbl">${k.lbl}</div></div>`
+        ).join('');
+
+        ['d1', 'd2', 'd3'].forEach(id => {
+          els.tabBtns[id].classList.toggle('active', state.page === id);
+          els.tabLbls[id].textContent = c.tabs[id];
+        });
+
+        els.btnFit.textContent = c.btns.fit;
+        els.btnDigest.textContent = c.btns.digest;
+        els.btnDigest.classList.toggle('active', state.showDigest);
+        els.linkRawSvg.textContent = c.btns.rawSvg;
+        els.linkRawPng.textContent = c.btns.rawPng;
+        els.btnSource.textContent = c.btns.source;
+        els.btnSource.classList.toggle('active', state.showSource);
+        els.btnCopySrc.textContent = c.btns.copy;
+        els.hintMouse.innerHTML = c.hintMouse;
+
+        els.captionTitle.textContent = p.title;
+        els.captionMeta.textContent = `1x Vector: ${m.svg_box.replace('x', ' × ')} px  |  3x Retina PNG: ${m.png_px.replace('x', ' × ')} px`;
+
+        els.digestGrid.classList.toggle('hidden', !state.showDigest);
+        els.digestGrid.innerHTML = p.digests.map(d =>
+          `<div class="digest-card"><h4>${d.t}</h4><p>${d.d}</p></div>`
+        ).join('');
+
+        const svgHref = `diagrams/${key}.svg`;
+        const pngHref = `diagrams/${key}.png`;
+        els.linkRawSvg.href = svgHref;
+        els.linkRawPng.href = pngHref;
+
+        if (els.img.getAttribute('src') !== svgHref) {
+          els.img.setAttribute('src', svgHref);
+          els.stageWrap.scrollTop = 0;
+          els.stageWrap.scrollLeft = 0;
+        }
+
+        els.sourceDrawer.classList.toggle('hidden', !state.showSource);
+        els.sourceTitle.textContent = c.sourceTitle;
+        els.sourcePre.textContent = MERMAID_SOURCES[key] || '';
+
+        applyZoom();
+      }
+
+      els.img.addEventListener('load', () => {
+        if (els.img.naturalWidth > 0 && els.img.naturalHeight > 0) {
+          state.naturalW = els.img.naturalWidth;
+          state.naturalH = els.img.naturalHeight;
+        }
+        applyZoom();
+      });
+
+      // Language & Tab Switching
+      els.btnLangEn.addEventListener('click', () => {
+        if (state.lang === 'en') return;
+        state.lang = 'en';
+        renderUI();
+        showToast(COPY.en.toastLang);
+      });
+
+      els.btnLangZh.addEventListener('click', () => {
+        if (state.lang === 'zh') return;
+        state.lang = 'zh';
+        renderUI();
+        showToast(COPY.zh.toastLang);
+      });
+
+      ['d1', 'd2', 'd3'].forEach(id => {
+        els.tabBtns[id].addEventListener('click', () => {
+          if (state.page === id) return;
+          state.page = id;
+          state.fitMode = true;
+          renderUI();
+        });
+      });
+
+      // Zoom buttons
+      els.btnFit.addEventListener('click', () => { state.fitMode = true; applyZoom(); });
+      els.btn100.addEventListener('click', () => { state.fitMode = false; state.zoom = 1.0; applyZoom(); });
+      els.btn200.addEventListener('click', () => { state.fitMode = false; state.zoom = 2.0; applyZoom(); });
+      els.btnZoomIn.addEventListener('click', () => { state.fitMode = false; state.zoom = clampZoom(state.zoom + 0.2); applyZoom(); });
+      els.btnZoomOut.addEventListener('click', () => { state.fitMode = false; state.zoom = clampZoom(state.zoom - 0.2); applyZoom(); });
+
+      els.btnDigest.addEventListener('click', () => { state.showDigest = !state.showDigest; renderUI(); });
+      els.btnSource.addEventListener('click', () => {
+        state.showSource = !state.showSource;
+        renderUI();
+        if (state.showSource) els.sourceDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      els.btnCopySrc.addEventListener('click', async () => {
+        const key = COPY[state.lang].pages[state.page].key;
+        const text = MERMAID_SOURCES[key] || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(COPY[state.lang].toastCopied);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(COPY[state.lang].toastCopied);
+        }
+      });
+
+      // Cursor-centered mouse wheel infinite zoom (50% ~ 500%)
+      els.stageWrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        state.fitMode = false;
+        const factor = e.deltaY < 0 ? 1.14 : (1 / 1.14);
+        state.zoom = clampZoom(state.zoom * factor);
+        applyZoom(e.clientX, e.clientY);
+      }, { passive: false });
+
+      // Left-button drag-to-pan
+      let drag = null;
+      els.stageWrap.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          sl: els.stageWrap.scrollLeft,
+          st: els.stageWrap.scrollTop
+        };
+        els.stageWrap.classList.add('dragging');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!drag) return;
+        els.stageWrap.scrollLeft = drag.sl - (e.clientX - drag.x);
+        els.stageWrap.scrollTop = drag.st - (e.clientY - drag.y);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!drag) return;
+        drag = null;
+        els.stageWrap.classList.remove('dragging');
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.fitMode) applyZoom();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === '1') { state.page = 'd1'; state.fitMode = true; renderUI(); }
+        else if (e.key === '2') { state.page = 'd2'; state.fitMode = true; renderUI(); }
+        else if (e.key === '3') { state.page = 'd3'; state.fitMode = true; renderUI(); }
+        else if (e.key === 'l' || e.key === 'L') {
+          state.lang = state.lang === 'en' ? 'zh' : 'en';
+          renderUI();
+          showToast(COPY[state.lang].toastLang);
+        } else if (e.key === 'f' || e.key === 'F') {
+          state.fitMode = true; applyZoom();
+        } else if (e.key === '0') {
+          state.fitMode = false; state.zoom = 1.0; applyZoom();
+        } else if (e.key === '+' || e.key === '=') {
+          state.fitMode = false; state.zoom = clampZoom(state.zoom + 0.2); applyZoom();
+        } else if (e.key === '-') {
+          state.fitMode = false; state.zoom = clampZoom(state.zoom - 0.2); applyZoom();
+        }
+      });
+
+      renderUI();
+    })();
+  </script>
+</body>
+</html>

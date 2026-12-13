@@ -1,0 +1,3685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Usage</title>
+<script src="/preload.js"></script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --c-system: #9aa0a6;
+    --c-user: #a8c7fa;
+    --c-agent: #4c8df6;
+    --c-compact: #81c995;
+    --c-tool: #f9ab00;
+    --c-custom: #c58af9;
+    --c-sysmsg: #f28b82;
+    --c-warn: #f9ab00;
+    --c-crit: #f28b82;
+    --fg: var(--foreground, #e3e3e3);
+    --dim: var(--muted-foreground, #9aa0a6);
+    --line: var(--border, rgba(127, 127, 127, .25));
+    --empty: color-mix(in oklab, var(--dim) 42%, transparent);
+    --res-line: color-mix(in oklab, var(--dim) 24%, transparent);
+    --res-hatch: color-mix(in oklab, var(--dim) 20%, transparent);
+    --pill-active: color-mix(in oklab, var(--fg) 14%, transparent);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  /* thin overlay-style scrollbar instead of the platform default */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--dim) 30%, transparent);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--dim) 55%, transparent); }
+
+  /* preload.js zeroes the body's padding, so the page padding lives here */
+  main { padding: 12px 14px 18px; }
+  .dim { color: var(--dim); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .model { font-size: 12px; color: var(--dim); display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .live { width: 6px; height: 6px; border-radius: 50%; background: var(--empty); flex: none; }
+  .live.on { background: #81c995; }
+  .actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+  .seg-group {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px;
+    gap: 1px;
+  }
+  .seg-group button {
+    border: 0;
+    border-radius: 4px;
+    padding: 2px 7px;
+    min-block-size: 24px;
+    min-inline-size: 24px;
+  }
+  .seg-group button[aria-pressed="true"] {
+    background: var(--pill-active);
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .usage { margin: 4px 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .usage .big { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .usage .of { color: var(--dim); }
+  .usage .pct { margin-left: auto; font-size: 13px; font-weight: 600; }
+  .usage .pct.warn { color: var(--c-warn); }
+  .usage .pct.crit { color: var(--c-crit); }
+
+  .budget-bar {
+    font-size: 12px;
+    color: var(--dim);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .budget-bar strong { color: var(--fg); font-weight: 600; }
+  .budget-bar.warn strong, .budget-bar.warn .budget-state { color: var(--c-warn); }
+  .budget-bar.crit strong, .budget-bar.crit .budget-state { color: var(--c-crit); }
+
+  /* auto-relay control bar & handoff banners */
+  .relay-wrap { margin: 0 0 11px; display: flex; flex-direction: column; gap: 6px; }
+  .relay-bar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12px; padding: 5px 8px;
+    border: 1px solid var(--line); border-radius: 7px;
+    background: color-mix(in oklab, var(--fg) 3%, transparent);
+  }
+  .relay-title { color: var(--fg); font-weight: 500; white-space: nowrap; }
+  .relay-hop {
+    font-size: 11px; padding: 1px 6px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--dim); white-space: nowrap;
+  }
+  .relay-hop.paused {
+    color: var(--c-warn);
+    border-color: color-mix(in oklab, var(--c-warn) 55%, var(--line));
+    background: color-mix(in oklab, var(--c-warn) 10%, transparent);
+    font-weight: 600;
+  }
+  .relay-reset { font-size: 11px; padding: 1px 6px; min-block-size: 20px; min-inline-size: 0; border-radius: 5px; }
+  .relay-pill {
+    margin-left: auto; font-size: 11.5px; padding: 2px 8px; min-block-size: 22px;
+    border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .relay-pill.on {
+    color: #81c995;
+    border-color: color-mix(in oklab, #81c995 48%, var(--line));
+    background: color-mix(in oklab, #81c995 10%, transparent);
+    font-weight: 600;
+  }
+  .relay-pill .relay-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--empty); flex: none; }
+  .relay-pill.on .relay-dot { background: #81c995; }
+  .relay-banner { border-radius: 7px; padding: 6px 8px; font-size: 11.5px; line-height: 1.4; }
+  .relay-banner.outgoing {
+    border: 1px solid color-mix(in oklab, #81c995 55%, var(--line));
+    background: color-mix(in oklab, #81c995 9%, transparent);
+    color: var(--fg); display: flex; flex-direction: column; gap: 4px;
+  }
+  .relay-out-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; font-weight: 600; color: #81c995; }
+  .relay-out-title { word-break: break-word; flex: 1; min-width: 0; }
+  .relay-copy-btn {
+    font-size: 11px; padding: 1px 7px; min-block-size: 20px; flex: none;
+    border-color: color-mix(in oklab, #81c995 45%, var(--line)); color: #81c995;
+  }
+  .relay-out-hint { color: var(--dim); font-size: 11px; }
+  .relay-banner.incoming {
+    border: 1px solid color-mix(in oklab, var(--c-agent) 45%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 8%, transparent);
+    color: var(--fg); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .relay-banner.failed {
+    border: 1px solid color-mix(in oklab, var(--c-crit) 50%, var(--line));
+    background: color-mix(in oklab, var(--c-crit) 8%, transparent);
+    color: var(--c-crit);
+  }
+
+  button {
+    font: inherit; font-size: 12px; color: var(--dim); cursor: pointer; white-space: nowrap;
+    background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+    min-block-size: 24px; min-inline-size: 24px;
+  }
+  button:hover { color: var(--fg); border-color: var(--dim); }
+  button:focus-visible { outline: 2px solid var(--c-agent); outline-offset: 2px; }
+
+  /* grid: each dot is 1% of the active view scale (256k budget or 1M native window) */
+  .grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; max-width: 320px; margin-bottom: 4px; }
+  .dot { aspect-ratio: 1; border-radius: 50%; }
+  .dot.free {
+    background: transparent;
+    border: 1.5px solid var(--empty);
+  }
+  .dot.reserved {
+    border-radius: 3px;
+    border: 1px solid var(--res-line);
+    background: repeating-linear-gradient(-45deg, var(--res-hatch) 0 1.5px, transparent 0 4px);
+  }
+
+  /* sections */
+  section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+  h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); margin: 0 0 6px; display: flex; justify-content: space-between; }
+  h2 .hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .note { font-size: 12px; color: var(--dim); margin: -2px 0 8px; }
+
+  /* semantic data table for token breakdown */
+  .usage-table { width: 100%; border-collapse: collapse; border-spacing: 0; }
+  .usage-table th, .usage-table td { padding: 2.5px 0; font-weight: 400; text-align: left; vertical-align: middle; }
+  .usage-table tr.spacer-before th, .usage-table tr.spacer-before td { padding-top: 10px; }
+  .usage-table .cat-cell { display: flex; align-items: center; gap: 8px; }
+  .usage-table .tok { text-align: right; padding-left: 8px; white-space: nowrap; }
+  .usage-table .p { text-align: right; color: var(--dim); font-size: 12px; width: 46px; padding-left: 6px; white-space: nowrap; }
+
+  .mark { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+  .mark.sq { border-radius: 2px; }
+  .mark.free { background: transparent; border: 1.5px solid var(--empty); }
+  .mark.reserved {
+    border-radius: 2px;
+    border: 1px solid var(--res-line);
+    background: repeating-linear-gradient(-45deg, var(--res-hatch) 0 1.5px, transparent 0 3.5px);
+  }
+
+  @media (forced-colors: active) {
+    .dot.reserved, .mark.reserved {
+      border: 1px dashed GrayText;
+      background: transparent;
+    }
+    .dot.free, .mark.free {
+      border: 1.5px solid CanvasText;
+    }
+    .seg-group button[aria-pressed="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  .files li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 3px 0; }
+  .files .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .files .dir { display: block; font-size: 12px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+  .files .tok { color: var(--dim); font-size: 12px; align-self: start; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .ck-main { display: flex; justify-content: space-between; gap: 8px; }
+  .badge { font-size: 11px; color: #81c995; border: 1px solid color-mix(in oklab, #81c995 40%, transparent); border-radius: 999px; padding: 0 6px; white-space: nowrap; line-height: 1.45; }
+  .badge.handover { color: var(--c-warn); border-color: color-mix(in oklab, var(--c-warn) 45%, transparent); }
+
+  /* subagent telemetry & drill-down */
+  @keyframes subpulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .42; transform: scale(.86); }
+  }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #81c995;
+    display: inline-block; vertical-align: middle; margin-right: 5px;
+    animation: subpulse 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot { animation: none; }
+  }
+  .drill-bar {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin: 0 0 10px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid color-mix(in oklab, var(--c-agent) 45%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 8%, transparent);
+    font-size: 12px;
+  }
+  .drill-bar button { padding: 2px 7px; min-block-size: 22px; color: var(--fg); }
+  .drill-tag { color: var(--dim); font-size: 11.5px; }
+  .drill-role { font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+  .drill-badges { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+
+  .sub-list { display: flex; flex-direction: column; gap: 6px; }
+  .sub-card {
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+    cursor: pointer; transition: border-color .14s ease, background-color .14s ease;
+  }
+  .sub-card:hover { border-color: var(--dim); background: color-mix(in oklab, var(--fg) 4%, transparent); }
+  .sub-card:focus-visible { outline: 2px solid var(--c-agent); outline-offset: 2px; }
+  .sub-card.running {
+    border-color: color-mix(in oklab, #81c995 52%, var(--line));
+    background: color-mix(in oklab, #81c995 5%, transparent);
+  }
+  .sub-card.running.guard-warn {
+    border-color: color-mix(in oklab, var(--c-warn) 58%, var(--line));
+    background: color-mix(in oklab, var(--c-warn) 6%, transparent);
+  }
+  .sub-card.running.guard-crit {
+    border-color: color-mix(in oklab, var(--c-crit) 62%, var(--line));
+    background: color-mix(in oklab, var(--c-crit) 7%, transparent);
+  }
+  .sub-card.selected {
+    border-color: var(--c-agent) !important;
+    background: color-mix(in oklab, var(--c-agent) 10%, transparent) !important;
+  }
+  .sub-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .sub-state { font-size: 11.5px; font-weight: 600; color: #81c995; white-space: nowrap; display: inline-flex; align-items: center; }
+  .sub-glyph { font-size: 12px; font-weight: 600; flex: none; line-height: 1; }
+  .sub-glyph.ok { color: #81c995; }
+  .sub-glyph.warn { color: var(--c-warn); }
+  .sub-glyph.crit { color: var(--c-crit); }
+  .sub-role { font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 145px; }
+  .sub-type { font-size: 11px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 1.4; white-space: nowrap; }
+  .sub-cap { margin-left: auto; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .sub-cap.warn { color: var(--c-warn); }
+  .sub-cap.crit { color: var(--c-crit); }
+
+  .sub-meter {
+    position: relative; height: 5px; border-radius: 999px;
+    background: color-mix(in oklab, var(--dim) 20%, transparent);
+    margin: 6px 0 5px;
+  }
+  .sub-fill { height: 100%; border-radius: 999px; background: #81c995; transition: width .22s ease; }
+  .sub-fill.warn { background: var(--c-warn); }
+  .sub-fill.crit { background: var(--c-crit); }
+  .sub-tick { position: absolute; top: -2px; bottom: -2px; width: 1.5px; border-radius: 1px; pointer-events: none; }
+  .sub-tick.warn { background: color-mix(in oklab, var(--c-warn) 78%, transparent); }
+  .sub-tick.crit { background: color-mix(in oklab, var(--c-crit) 82%, transparent); }
+
+  .sub-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--dim); margin-top: 3px;
+  }
+  .sub-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-left: auto; }
+  .sub-alert.warn { color: var(--c-warn); font-weight: 600; }
+  .sub-alert.crit { color: var(--c-crit); font-weight: 600; }
+  .sub-peak { color: var(--fg); font-weight: 500; white-space: nowrap; }
+  .sub-toggle { margin-top: 6px; width: 100%; text-align: center; font-size: 11.5px; padding: 3px 8px; }
+
+  .empty { margin: 48px 8px; text-align: center; color: var(--dim); }
+  footer { margin-top: 16px; font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  /* 4-Tab Governance Console (modern-web-guidance: tabs & forms) */
+  main { padding: 0 0 18px; }
+  .panel-inner { padding: 10px 14px 0; }
+  .console-nav-wrap {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--background, Canvas);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .console-tablist {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: stretch; overflow-x: auto;
+    scroll-snap-type: inline proximity; scroll-padding-inline: 12px;
+    scrollbar-width: none; padding: 0 8px; gap: 2px;
+  }
+  .ttm-nav-right {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 10px;
+  }
+  .ttm-lang-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    min-block-size: 22px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--c-agent) 38%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 8%, transparent);
+    color: var(--dim);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+  }
+  .ttm-lang-btn:hover {
+    border-color: var(--c-agent);
+    background: color-mix(in oklab, var(--c-agent) 16%, transparent);
+    color: var(--fg);
+  }
+  .ttm-lang-btn .lang-active {
+    color: var(--c-agent);
+    font-weight: 700;
+  }
+  .ttm-lang-btn .lang-sep {
+    opacity: 0.45;
+  }
+  .ttm-ui-version {
+    flex: none;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--c-agent) 40%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 12%, transparent);
+    color: var(--c-agent);
+    font-size: 10.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .console-tablist::-webkit-scrollbar { display: none; }
+  .console-tablist [role="tab"] {
+    flex: none; scroll-snap-align: start; position: relative;
+    border: 0; border-radius: 0; background: transparent;
+    padding: 8px 9px; min-block-size: 34px;
+    font-size: 12px; font-weight: 500; color: var(--dim);
+  }
+  .console-tablist [role="tab"]:hover { color: var(--fg); }
+  .console-tablist [role="tab"][aria-selected="true"] { color: var(--c-agent); }
+  .console-tablist [role="tab"][aria-selected="true"]::after {
+    content: ""; position: absolute; inset: auto 6px 0;
+    border-block-end: 2.5px solid var(--c-agent);
+  }
+  @media (forced-colors: active) {
+    .console-tablist [role="tab"][aria-selected="true"]::after {
+      border-block-end: 3px solid Highlight;
+    }
+    .ttm-lang-btn .lang-active {
+      color: Highlight;
+      text-decoration: underline;
+    }
+  }
+
+  .hub-toast {
+    margin: 8px 14px 0; padding: 6px 10px; border-radius: 7px;
+    font-size: 12px; line-height: 1.4; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid color-mix(in oklab, var(--c-agent) 45%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 10%, var(--background, Canvas));
+    color: var(--fg);
+  }
+  .hub-toast.ok {
+    border-color: color-mix(in oklab, #81c995 55%, var(--line));
+    background: color-mix(in oklab, #81c995 11%, var(--background, Canvas));
+  }
+  .hub-toast.warn {
+    border-color: color-mix(in oklab, var(--c-warn) 55%, var(--line));
+    background: color-mix(in oklab, var(--c-warn) 11%, var(--background, Canvas));
+  }
+  .hub-toast.err {
+    border-color: color-mix(in oklab, var(--c-crit) 55%, var(--line));
+    background: color-mix(in oklab, var(--c-crit) 11%, var(--background, Canvas));
+    color: var(--c-crit);
+  }
+
+  .ws-bar {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-bottom: 10px; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--fg) 3%, transparent);
+  }
+  .ws-bar[hidden] { display: none; }
+  .ws-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ws-bar label { font-size: 11.5px; font-weight: 600; color: var(--dim); }
+  .ws-bar-row { display: flex; align-items: center; gap: 6px; }
+
+  .hub-card {
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 11px;
+    margin-bottom: 10px; background: color-mix(in oklab, var(--fg) 2%, transparent);
+  }
+  .hub-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .hub-card-title { font-size: 12.5px; font-weight: 600; color: var(--fg); margin: 0; }
+  .mode-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+  }
+  .mode-badge.fed {
+    color: #81c995;
+    border-color: color-mix(in oklab, #81c995 50%, var(--line));
+    background: color-mix(in oklab, #81c995 10%, transparent);
+  }
+  .mode-badge.warn {
+    color: var(--c-warn);
+    border-color: color-mix(in oklab, var(--c-warn) 50%, var(--line));
+    background: color-mix(in oklab, var(--c-warn) 10%, transparent);
+  }
+  .mono-path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--dim); word-break: break-all; margin: 0 0 8px;
+  }
+
+  /* Accessible forms (modern-web-guidance: forms) */
+  .field { display: flex; flex-direction: column; gap: 3px; margin-block-end: 9px; }
+  .field label, .sub-label { font-size: 11.5px; font-weight: 500; color: var(--fg); }
+  .field-hint { font-size: 11px; color: var(--dim); }
+  .field-err { font-size: 11px; color: var(--c-crit); font-weight: 500; }
+  .hub-input, .hub-select, .hub-textarea {
+    font: inherit; font-size: 12.5px; line-height: 1.35; color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 4%, transparent);
+    border: 1px solid color-mix(in oklab, var(--dim) 48%, var(--line));
+    border-radius: 6px; padding: 5px 8px; width: 100%; min-block-size: 30px;
+  }
+  .hub-select { background-color: var(--background, Canvas); }
+  .hub-textarea { resize: vertical; min-block-size: 64px; }
+  .hub-input:focus-visible, .hub-select:focus-visible, .hub-textarea:focus-visible {
+    outline: 2px solid var(--c-agent); outline-offset: 1px; border-color: var(--c-agent);
+  }
+  .hub-input:user-invalid, .hub-textarea:user-invalid,
+  .hub-input[aria-invalid="true"], .hub-textarea[aria-invalid="true"] {
+    border-color: var(--c-crit);
+  }
+  .btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  button:disabled { opacity: .52; cursor: not-allowed; }
+  .btn-primary {
+    color: var(--fg); font-weight: 600;
+    border-color: color-mix(in oklab, var(--c-agent) 62%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 16%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-color: var(--c-agent);
+    background: color-mix(in oklab, var(--c-agent) 24%, transparent);
+  }
+  .btn-danger {
+    color: var(--c-crit);
+    border-color: color-mix(in oklab, var(--c-crit) 52%, var(--line));
+  }
+  .btn-danger.confirming {
+    font-weight: 600;
+    background: color-mix(in oklab, var(--c-crit) 16%, transparent);
+  }
+  .btn-xs { font-size: 11px; padding: 2px 6px; min-block-size: 22px; }
+
+  .pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 9px; }
+  .group-pill, .preset-pill {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 999px; color: var(--fg);
+    background: color-mix(in oklab, var(--fg) 5%, transparent);
+    white-space: normal; text-align: left; line-height: 1.35;
+  }
+  .group-pill:hover, .preset-pill:hover {
+    border-color: var(--c-agent);
+    background: color-mix(in oklab, var(--c-agent) 12%, transparent);
+  }
+
+  .ws-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+  .ws-item {
+    border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px;
+    background: color-mix(in oklab, var(--fg) 2%, transparent);
+  }
+  .ws-item.active-ws {
+    border-color: color-mix(in oklab, var(--c-agent) 55%, var(--line));
+    background: color-mix(in oklab, var(--c-agent) 6%, transparent);
+  }
+  .ws-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .ws-pick-btn {
+    border: 0; padding: 1px 2px; min-block-size: 20px; font-weight: 600; color: var(--fg);
+    text-align: left; white-space: normal; word-break: break-all;
+  }
+  .ws-pick-btn:hover { color: var(--c-agent); text-decoration: underline; }
+  .ws-inline-controls { display: grid; grid-template-columns: minmax(74px, 1fr) minmax(70px, 1fr) minmax(106px, 1.15fr) auto auto; gap: 5px; align-items: center; }
+  .ws-inline-controls select.hub-input { padding-inline: 5px; font-size: 11px; }
+  @media (max-width: 440px) {
+    .ws-inline-controls { grid-template-columns: 1fr 1fr; }
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  @media (max-width: 300px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-box {
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 7px;
+    background: color-mix(in oklab, var(--fg) 2.5%, transparent);
+  }
+  .kpi-val { font-size: 15px; font-weight: 600; color: var(--fg); line-height: 1.2; }
+  .kpi-lbl { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+  .term-wrap { margin-top: 8px; border-radius: 7px; border: 1px solid var(--line); overflow: hidden; }
+  .term-wrap.ok { border-color: color-mix(in oklab, #81c995 55%, var(--line)); }
+  .term-wrap.err { border-color: color-mix(in oklab, var(--c-crit) 55%, var(--line)); }
+  .term-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 4px 8px; font-size: 11.5px; font-weight: 600;
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+  }
+  .term-wrap.ok .term-head { color: #81c995; }
+  .term-wrap.err .term-head { color: var(--c-crit); }
+  .term-pre {
+    margin: 0; padding: 7px 8px; font-size: 11px; line-height: 1.38;
+    max-height: 190px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: color-mix(in oklab, var(--fg) 3%, transparent);
+  }
+
+  .hub-details {
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; margin: 8px 0 10px;
+    background: color-mix(in oklab, var(--fg) 2.5%, transparent);
+  }
+  .hub-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--fg); padding: 2px 0; }
+  .hub-details[open] summary { margin-bottom: 8px; }
+
+  .search-row { display: flex; gap: 6px; align-items: center; }
+  .hops-row { flex-wrap: wrap; }
+  .hops-row .hub-input { width: 72px; flex: 0 0 72px; }
+  .hops-row button { padding: 4px 8px; font-size: 11.5px; min-block-size: 30px; max-width: 100%; }
+  .wm-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .wm-slider { flex: 1 1 120px; min-width: 100px; accent-color: var(--c-agent); cursor: pointer; }
+  .wm-row button { padding: 4px 8px; font-size: 11.5px; min-block-size: 30px; }
+  .relay-wm-sub { font-size: 11px; color: var(--dim); margin-top: 3px; line-height: 1.35; }
+  .check-row { display: flex; align-items: center; gap: 6px; margin: 6px 0 8px; font-size: 12px; }
+  .check-row input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--c-agent); }
+
+  .mem-list { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+  .mem-card {
+    border: 1px solid var(--line); border-radius: 7px; padding: 8px 9px;
+    background: color-mix(in oklab, var(--fg) 2%, transparent);
+  }
+  .mem-card.superseded { opacity: .68; border-style: dashed; }
+  .mem-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .mem-id { font-weight: 600; font-size: 11.5px; color: var(--c-agent); }
+  .badge.semantic { color: var(--c-custom); border-color: color-mix(in oklab, var(--c-custom) 45%, transparent); }
+  .badge.episodic { color: var(--c-agent); border-color: color-mix(in oklab, var(--c-agent) 45%, transparent); }
+  .badge.dept { color: var(--dim); border-color: var(--line); }
+  .badge.superseded { color: var(--c-crit); border-color: color-mix(in oklab, var(--c-crit) 45%, transparent); }
+  .mem-title { font-weight: 600; font-size: 12.5px; color: var(--fg); margin: 2px 0 3px; word-break: break-word; }
+  .mem-sum { font-size: 12px; color: var(--dim); white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .mem-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .mem-tag { font-size: 10.5px; color: var(--dim); padding: 0 5px; border-radius: 4px; background: color-mix(in oklab, var(--fg) 6%, transparent); }
+
+  .pwd-row { display: flex; gap: 5px; align-items: center; }
+  .ping-banner {
+    margin-top: 8px; padding: 6px 9px; border-radius: 6px; font-size: 12px; line-height: 1.4;
+    border: 1px solid var(--line);
+  }
+  .ping-banner.ok {
+    color: #81c995;
+    border-color: color-mix(in oklab, #81c995 52%, var(--line));
+    background: color-mix(in oklab, #81c995 10%, transparent);
+  }
+  .ping-banner.warn {
+    color: var(--c-warn);
+    border-color: color-mix(in oklab, var(--c-warn) 55%, var(--line));
+    background: color-mix(in oklab, var(--c-warn) 10%, transparent);
+  }
+
+  .job-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .job-item {
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 11.5px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .job-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .job-title { font-weight: 500; color: var(--fg); word-break: break-word; }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1 class="visually-hidden">Context &amp; Memory Governance Console</h1>
+  <div class="console-nav-wrap">
+    <div id="console-tablist" class="console-tablist" role="tablist" aria-label="治理总控台标签导航">
+      <button type="button" role="tab" id="tab-context" data-tab="context" aria-selected="true" tabindex="0">📊 水位监控</button>
+      <button type="button" role="tab" id="tab-federation" data-tab="federation" aria-selected="false" tabindex="-1">🌐 跨部门联邦</button>
+      <button type="button" role="tab" id="tab-brains" data-tab="brains" aria-selected="false" tabindex="-1">🧠 左右脑中枢</button>
+      <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1">⚙️ 向量与设置</button>
+    </div>
+    <div class="ttm-nav-right">
+      <button type="button" class="ttm-lang-btn" id="ttm-lang-toggle" title="Switch UI Language / 切换界面语言" aria-label="Switch UI Language">🌐 EN | 中文</button>
+      <span class="ttm-ui-version" id="ttm-ui-version" title="Three-Tier Memory Panel UI Version">v3.1.5</span>
+    </div>
+  </div>
+  <div id="hub-toast" class="hub-toast" role="status" aria-live="polite" hidden></div>
+  <div id="panel-context" role="tabpanel" aria-labelledby="tab-context">
+    <div id="context-inner" class="panel-inner"><p class="empty">Loading…</p></div>
+  </div>
+  <div id="panel-hub" role="tabpanel" aria-labelledby="tab-federation" hidden>
+    <div class="panel-inner">
+      <div id="hub-ws-bar" class="ws-bar">
+        <div class="ws-bar-head">
+          <label id="hub-ws-label" for="hub-ws-select">🎯 当前管理工作区</label>
+          <button type="button" class="btn-xs" id="hub-refresh-btn" title="重新扫描当前目标工作区状态">↻ 刷新</button>
+        </div>
+        <div class="ws-bar-row">
+          <select id="hub-ws-select" name="target_workspace" class="hub-select"></select>
+        </div>
+      </div>
+      <div id="hub-body"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const POLL_MS = 2000;
+  const STORAGE_KEY = 'agy_context_scale_mode';
+  const TTM_LANG_STORAGE_KEY = 'ttm_ui_lang';
+
+  function detectInitialUiLang() {
+    try {
+      const saved = localStorage.getItem(TTM_LANG_STORAGE_KEY);
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch { /* ignore storage errors */ }
+    const navLang = (typeof navigator !== 'undefined' && (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]))) || '';
+    return String(navLang).toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  }
+  let currentUiLang = detectInitialUiLang();
+  function getUiLang() {
+    return currentUiLang === 'en' ? 'en' : 'zh';
+  }
+  function bi(zh, en) {
+    return getUiLang() === 'en' ? en : zh;
+  }
+
+  const CONSOLE_TABS = [
+    { id: 'context', label: '📊 水位监控', labelEn: '📊 Waterline' },
+    { id: 'federation', label: '🌐 跨部门联邦', labelEn: '🌐 Federation' },
+    { id: 'brains', label: '🧠 左右脑中枢', labelEn: '🧠 Dual-Brain' },
+    { id: 'settings', label: '⚙️ 向量与设置', labelEn: '⚙️ Vector & Settings' },
+  ];
+  const SEGMENT_COLORS = [
+    'var(--c-system)',
+    'var(--c-user)',
+    'var(--c-agent)',
+    'var(--c-compact)',
+    'var(--c-tool)',
+    'var(--c-custom)',
+  ];
+  const SEGMENT_NAMES = [
+    'System',
+    'User messages',
+    'Agent responses',
+    'Compacted summary',
+    'Tool calls',
+    'Customizations',
+  ];
+  const SEGMENT_NAMES_ZH = [
+    '系统提示与工具',
+    '用户消息',
+    '智能体回复',
+    '压缩摘要',
+    '工具调用',
+    '规则与自定义',
+  ];
+  const CATEGORY_NAMES_ZH = {
+    user: '用户消息',
+    agent: '智能体回复',
+    compacted_summary: '压缩摘要',
+    tool: '工具调用',
+    system_messages: '系统消息',
+    system_prompt: '系统提示词',
+    system_tools: '系统内置工具',
+    system_overhead: '系统开销',
+    knowledge: '知识库',
+    artifacts: '产出物',
+    skills: '技能定义',
+    rules: '规则约束',
+    workflows: '工作流',
+    mcp: 'MCP 工具',
+    memories: '记忆条目',
+    system_files: '系统文件',
+    customizations: '自定义配置',
+  };
+  const CONVERSATION = {
+    user: 'var(--c-user)',
+    agent: 'var(--c-agent)',
+    compacted_summary: 'var(--c-compact)',
+    tool: 'var(--c-tool)',
+    system_messages: 'var(--c-sysmsg)',
+  };
+  const SYSTEM = new Set(['system_prompt', 'system_tools', 'system_overhead']);
+  const params = new URLSearchParams(location.search);
+  const conversationId = (window.sidecar && window.sidecar.conversationId) || params.get('conversationId') || '';
+  const doFetch = (window.sidecar && window.sidecar.fetch)
+    ? window.sidecar.fetch.bind(window.sidecar)
+    : fetch;
+  async function doPost(path, payload) {
+    const res = await doFetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {}),
+    });
+    return res.json();
+  }
+  async function doHub(action, payload) {
+    const body = Object.assign({ action }, payload || {}, { lang: getUiLang() });
+    return doPost('/api/hub', body);
+  }
+  const main = document.getElementById('main');
+  const tablistEl = document.getElementById('console-tablist');
+  const langToggleBtn = document.getElementById('ttm-lang-toggle');
+  const toastEl = document.getElementById('hub-toast');
+  const panelContext = document.getElementById('panel-context');
+  const contextInner = document.getElementById('context-inner');
+  const panelHub = document.getElementById('panel-hub');
+  const hubWsBar = document.getElementById('hub-ws-bar');
+  const hubWsLabel = document.getElementById('hub-ws-label');
+  const hubWsSelect = document.getElementById('hub-ws-select');
+  const hubRefreshBtn = document.getElementById('hub-refresh-btn');
+  const hubBody = document.getElementById('hub-body');
+
+  let workspace = '';
+  let targetWorkspace = '';
+  let activeTab = 'context';
+  let userSwitchedTab = false;
+  let hasAutoSwitchedStandalone = false;
+  let report = null;
+  let lastReport = null;
+  let lastRenderedReport = null;
+  let lastContextError = '';
+  let lastJson = '';
+  let hubOverview = null;
+  let hubLoading = false;
+
+  function syncLangToggleDom() {
+    const isEn = getUiLang() === 'en';
+    if (document.documentElement) {
+      document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+    }
+    document.title = bi(
+      'NeuroDuo · 双脑记忆与上下文治理总控台',
+      'NeuroDuo · Dual-Brain Memory & Context Governance'
+    );
+    if (langToggleBtn) {
+      langToggleBtn.innerHTML = `🌐 <span class="${isEn ? 'lang-active' : ''}">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="${!isEn ? 'lang-active' : ''}">中文</span>`;
+      langToggleBtn.setAttribute('title', bi('切换界面语言 (中文 / English)', 'Switch UI Language (English / 中文)'));
+      langToggleBtn.setAttribute('aria-label', bi('切换界面语言，当前为中文', 'Switch UI Language, currently English'));
+    }
+    if (!lastRenderedReport && !lastContextError && contextInner) {
+      const emptyEl = contextInner.querySelector(':scope > p.empty');
+      if (emptyEl && (emptyEl.textContent === 'Loading…' || emptyEl.textContent === '加载中…')) {
+        emptyEl.textContent = bi('加载中…', 'Loading…');
+      }
+    }
+    syncTablistDom(false);
+    syncWsBarHeader();
+    syncWsSelector();
+  }
+
+  function setUiLang(nextLang, opts = {}) {
+    currentUiLang = String(nextLang || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    if (opts.persist !== false) {
+      try { localStorage.setItem(TTM_LANG_STORAGE_KEY, currentUiLang); } catch { /* ignore */ }
+    }
+    syncLangToggleDom();
+    if (opts.rerender !== false) {
+      if (lastRenderedReport) {
+        render(lastRenderedReport);
+      } else if (lastContextError && contextInner) {
+        contextInner.innerHTML = `<p class="empty">${esc(localizeContextMessage(lastContextError))}</p>`;
+      }
+      if (activeTab !== 'context' && hubOverview && typeof renderActiveHubTab === 'function') {
+        renderActiveHubTab();
+      }
+    }
+  }
+  let toastTimer = null;
+  let clearKeyArmed = false;
+  let clearKeyTimer = null;
+  let pingBannerState = null;
+  const leftTerminalMap = {};
+  const rbSearchState = { wsKey: '', query: '', includeSuperseded: false, nodes: null };
+  let selectedSubagentId = null;
+  let showAllSubagents = false;
+  let activeConversationId = conversationId;
+  let scaleMode = 'budget'; // 'budget' (256k usable arena) | 'native' (1M physical window)
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'budget' || saved === 'native') scaleMode = saved;
+  } catch { /* ignore storage errors */ }
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function fmtTok(n) {
+    if (n >= 1e6) { const v = n / 1e6; return Number.isInteger(v) ? `${v}M` : `${v.toFixed(1)}M`; }
+    if (n >= 1e3) return `${(n / 1e3).toFixed(1)}k`;
+    return String(n);
+  }
+
+  function hasBudgetCap(r) {
+    return Boolean(r && r.reserved_tokens > 0 && r.effective_limit_tokens > 0 && r.effective_limit_tokens < r.limit_tokens);
+  }
+
+  function isBudgetView(r) {
+    return hasBudgetCap(r) && scaleMode === 'budget';
+  }
+
+  function computeCells(segments, denom, reserved, usableFree, total) {
+    let counts = (segments || []).map((t) => (!t || !denom ? 0 : Math.max(1, Math.floor(t / denom * total))));
+    let used = counts.reduce((a, b) => a + b, 0);
+    if (used > total) {
+      counts = counts.map((c) => Math.floor(c * total / used));
+      used = counts.reduce((a, b) => a + b, 0);
+    }
+    const rem = total - used;
+    let resCells = 0;
+    if (reserved > 0 && denom > 0 && rem > 0) {
+      resCells = Math.max(1, Math.round(reserved / denom * total));
+      resCells = (usableFree > 0 && rem >= 2) ? Math.min(rem - 1, resCells) : Math.min(rem, resCells);
+    }
+    let freeCells = rem - resCells;
+    if (reserved === 0 && usableFree > 0 && freeCells === 0 && total > 0) {
+      const maxIdx = counts.indexOf(Math.max(...counts));
+      if (maxIdx >= 0 && counts[maxIdx] > 1) {
+        counts[maxIdx] -= 1;
+        freeCells = 1;
+      }
+    }
+    return [...counts, freeCells, resCells];
+  }
+
+  function grid(r) {
+    const budgetView = isBudgetView(r);
+    const denom = budgetView ? r.effective_limit_tokens : r.limit_tokens;
+    const counts = budgetView
+      ? computeCells(r.grid_segments, denom, 0, r.usable_free_tokens, 100)
+      : (Array.isArray(r.grid_cells) && r.grid_cells.length === 8
+          ? r.grid_cells
+          : computeCells(r.grid_segments, r.limit_tokens, r.reserved_tokens || 0, r.usable_free_tokens || 0, 100));
+
+    let dots = '';
+    for (let i = 0; i < 6; i++) {
+      const segTok = (r.grid_segments || [])[i] || 0;
+      const segPct = denom ? (segTok / denom * 100).toFixed(1) : '0.0';
+      const segName = bi(SEGMENT_NAMES_ZH[i] || SEGMENT_NAMES[i], SEGMENT_NAMES[i]);
+      const tip = `${segName}: ${fmtTok(segTok)} (${segPct}%)`;
+      dots += `<span class="dot" style="background:${SEGMENT_COLORS[i]}" title="${esc(tip)}"></span>`.repeat(counts[i] || 0);
+    }
+    const freeTok = hasBudgetCap(r) ? r.usable_free_tokens : r.free_tokens;
+    const freePct = denom ? (freeTok / denom * 100).toFixed(1) : '0.0';
+    const freeTip = hasBudgetCap(r)
+      ? bi(
+          `可用剩余空间（${fmtTok(r.effective_limit_tokens)} 上限内）：${fmtTok(freeTok)} (${freePct}%)`,
+          `Usable free space (before ${fmtTok(r.effective_limit_tokens)} cap): ${fmtTok(freeTok)} (${freePct}%)`
+        )
+      : bi(
+          `剩余空间：${fmtTok(freeTok)} (${freePct}%)`,
+          `Free space: ${fmtTok(freeTok)} (${freePct}%)`
+        );
+    dots += `<span class="dot free" title="${esc(freeTip)}"></span>`.repeat(counts[6] || 0);
+
+    if (counts[7] > 0) {
+      const resTip = bi(
+        `客户端上限锁定（>${fmtTok(r.effective_limit_tokens)}）：${fmtTok(r.reserved_tokens)}（占 ${fmtTok(r.limit_tokens)} 窗口的 ${r.reserved_pct.toFixed(1)}%，客户端保留未使用）`,
+        `Client cap locked (>${fmtTok(r.effective_limit_tokens)}): ${fmtTok(r.reserved_tokens)} (${r.reserved_pct.toFixed(1)}% of ${fmtTok(r.limit_tokens)} not used by client)`
+      );
+      dots += `<span class="dot reserved" title="${esc(resTip)}"></span>`.repeat(counts[7]);
+    }
+    return `<div class="grid" aria-hidden="true">${dots}</div>`;
+  }
+
+  function budgetSummary(r) {
+    if (!hasBudgetCap(r)) return '';
+    const bp = r.budget_used_pct || 0;
+    const tone = bp >= 90 ? ' crit' : (bp >= 75 ? ' warn' : '');
+    const state = bp >= 90
+      ? `<span class="budget-state">${bi('▲ 即将自动压缩', '▲ Auto-compact imminent')}</span>`
+      : (bp >= 75 ? `<span class="budget-state">${bi('⚠ 接近自动压缩线', '⚠ Near auto-compact')}</span>` : '');
+    if (isBudgetView(r)) {
+      return `<div class="budget-bar num${tone}">
+        <span>${bi(
+          `距离压缩剩余 <strong>${fmtTok(r.usable_free_tokens)}</strong> · 物理窗口 <strong>${fmtTok(r.limit_tokens)}</strong>（客户端锁定 ${fmtTok(r.reserved_tokens)}）`,
+          `<strong>${fmtTok(r.usable_free_tokens)}</strong> left before compact · Native <strong>${fmtTok(r.limit_tokens)}</strong> (${fmtTok(r.reserved_tokens)} client-locked)`
+        )}</span>
+        ${state}
+      </div>`;
+    }
+    return `<div class="budget-bar num${tone}">
+      <span>${bi(
+        `客户端上限 <strong>${fmtTok(r.effective_limit_tokens)}</strong> · 已占预算 <strong>${bp.toFixed(1)}%</strong> · 剩余 <strong>${fmtTok(r.usable_free_tokens)}</strong>`,
+        `Client cap <strong>${fmtTok(r.effective_limit_tokens)}</strong> · <strong>${bp.toFixed(1)}%</strong> of budget · <strong>${fmtTok(r.usable_free_tokens)}</strong> left`
+      )}</span>
+      ${state}
+    </div>`;
+  }
+
+  function normalizeUiWarnRatio(val) {
+    const n = Number(val);
+    if (val === undefined || val === null || val === '' || typeof val === 'boolean' || !Number.isFinite(n)) {
+      return 0.72;
+    }
+    return Math.round(Math.max(0.45, Math.min(0.85, n)) * 100) / 100;
+  }
+
+  function formatWatermarkSummary(ar) {
+    const pct = Math.round(normalizeUiWarnRatio(ar && ar.warn_ratio) * 100);
+    const adaptive = !ar || ar.adaptive_large_window !== false;
+    return adaptive
+      ? bi(`预警线 ${pct}% (大窗自适应 ≤62%)`, `Warn threshold ${pct}% (large-window adaptive ≤62%)`)
+      : bi(`预警线 ${pct}% (大窗自适应关闭)`, `Warn threshold ${pct}% (large-window adaptive off)`);
+  }
+
+  function getRelayModelTierLabel(tier) {
+    if (tier === 'pro') return bi('Pro 档位 (pro)', 'Pro Tier (pro)');
+    if (tier === 'flash') return bi('Flash 档位 (flash)', 'Flash Tier (flash)');
+    if (tier === 'flash_lite') return bi('Flash Lite 档位 (flash_lite)', 'Flash Lite Tier (flash_lite)');
+    return '';
+  }
+
+  function shortWsLabel(wsPath) {
+    const s = String(wsPath || '').trim().replace(/[\\/]+$/, '');
+    if (!s) return bi('当前工作区', 'Current workspace');
+    const parts = s.split(/[\\/]+/).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : s;
+  }
+
+  function formatRelayModelLabel(modelId, availableModels) {
+    const id = String(modelId || '').trim();
+    if (!id) return '';
+    const list = Array.isArray(availableModels) ? availableModels : [];
+    for (const m of list) {
+      if (m && m.id === id && m.displayName) {
+        return String(m.displayName);
+      }
+    }
+    const tierLabel = getRelayModelTierLabel(id);
+    if (tierLabel) return tierLabel;
+    return id;
+  }
+
+  function formatRelayModelPolicyBadge(ar) {
+    const mode = (ar && ar.relay_model_mode) || 'inherit';
+    const pin = (ar && ar.relay_model) || '';
+    const avail = (ar && ar.available_models) || [];
+    if (mode === 'pinned' && pin) {
+      return bi(
+        `🔒 模型锁定: ${formatRelayModelLabel(pin, avail)}`,
+        `🔒 Pinned model: ${formatRelayModelLabel(pin, avail)}`
+      );
+    }
+    if (mode === 'system') {
+      return bi('⚙️ 跟随反重力默认', '⚙️ Antigravity default');
+    }
+    return bi('🔄 自动继承前窗模型', '🔄 Inherit previous model');
+  }
+
+  function buildRelayModelOptionsHtml(ar, selectedModel) {
+    const avail = Array.isArray(ar && ar.available_models) ? ar.available_models : [];
+    const nameCounts = {};
+    for (const m of avail) {
+      if (!m || !m.id) continue;
+      const dn = String(m.displayName || m.id).trim();
+      nameCounts[dn] = (nameCounts[dn] || 0) + 1;
+    }
+    const knownIds = new Set();
+    const opts = [{ value: '', label: bi('-- 请选择要锁定的模型 --', '-- Select a model to pin --') }];
+    for (const m of avail) {
+      if (!m || !m.id || knownIds.has(m.id)) continue;
+      const dn = String(m.displayName || m.id).trim();
+      const label = (nameCounts[dn] > 1 && dn !== m.id) ? `${dn} [${m.id}]` : dn;
+      knownIds.add(m.id);
+      opts.push({ value: m.id, label });
+    }
+    for (const tier of ['pro', 'flash', 'flash_lite']) {
+      if (!knownIds.has(tier)) {
+        knownIds.add(tier);
+        opts.push({ value: tier, label: getRelayModelTierLabel(tier) });
+      }
+    }
+    opts.push({ value: '__custom__', label: bi('✏️ 手动输入自定义模型 ID...', '✏️ Enter custom model ID...') });
+
+    const cur = String(selectedModel || '').trim();
+    let selectVal = '';
+    let customVal = '';
+    if (cur) {
+      if (knownIds.has(cur)) {
+        selectVal = cur;
+      } else {
+        selectVal = '__custom__';
+        customVal = cur;
+      }
+    }
+    const optionsHtml = opts.map((o) =>
+      `<option value="${esc(o.value)}"${o.value === selectVal ? ' selected' : ''}>${esc(o.label)}</option>`
+    ).join('');
+    return { optionsHtml, selectVal, customVal };
+  }
+
+  function renderRelayModelMetaHtml(ar) {
+    const avail = (ar && ar.available_models) || [];
+    const parts = [];
+    if (ar && ar.last_resolved_model) {
+      const srcMap = {
+        pinned: bi('锁定', 'pinned'),
+        inherited: bi('继承', 'inherited'),
+        system: bi('系统默认', 'system default'),
+      };
+      const srcVal = srcMap[ar.last_model_source] || ar.last_model_source;
+      const srcTag = ar.last_model_source ? bi(`（来源: ${srcVal}）`, ` (source: ${srcVal})`) : '';
+      const lbl = formatRelayModelLabel(ar.last_resolved_model, avail);
+      const idSuffix = lbl !== ar.last_resolved_model ? ` [${ar.last_resolved_model}]` : '';
+      parts.push(`<div class="field-hint" style="margin:6px 0 0;line-height:1.42">${bi('最近接力实际传递模型: ', 'Last relay resolved model: ')}<code>${esc(lbl)}${esc(idSuffix)}</code>${esc(srcTag)}</div>`);
+    }
+    const pins = Array.isArray(ar && ar.workspace_model_pins) ? ar.workspace_model_pins : [];
+    if (pins.length) {
+      const rows = pins.map((p) => {
+        const wName = shortWsLabel(p.workspace);
+        const desc = p.relay_model_mode === 'pinned' && p.relay_model
+          ? `🔒 ${formatRelayModelLabel(p.relay_model, avail)} [${p.relay_model}]`
+          : bi('⚙️ 跟随反重力默认', '⚙️ Antigravity default');
+        return `<div class="job-item num" style="padding:4px 8px;margin-top:4px"><span title="${esc(p.workspace || '')}"><strong>${esc(wName)}</strong></span> <span class="dim">→</span> <span>${esc(desc)}</span></div>`;
+      }).join('');
+      parts.push(`<div class="sub-label" style="margin-top:6px">${bi('跨工作区已配置模型锁定概览：', 'Workspace model pin overrides:')}</div><div class="job-list">${rows}</div>`);
+    }
+    return parts.join('');
+  }
+
+  function relaySection(r) {
+    const ar = r && r.auto_relay;
+    if (!ar) return '';
+    const enabled = ar.enabled !== false;
+    const curHops = Number(ar.current_hops) || 0;
+    const maxHops = Number(ar.max_auto_hops) || 5;
+    const paused = Boolean(ar.paused_hop_limit);
+    const hopBadge = paused
+      ? `<span class="relay-hop paused num" title="${esc(bi('连续自动派生已达上限，手动发消息或点击重置可恢复', 'Auto-relay hop limit reached; send a message manually or click Reset to resume'))}">${bi(`⏸ 已达跳数上限 ${curHops}/${maxHops}`, `⏸ Hop limit ${curHops}/${maxHops}`)}</span>`
+      : `<span class="relay-hop num" title="${esc(bi('当前连续自动跨窗跳数 / 最大上限', 'Consecutive auto-relay hops / max limit'))}">Hop ${curHops}/${maxHops}</span>`;
+    const modelPolicyBadge = `<span class="relay-hop num" title="${esc(bi('当前工作区自动接力模型策略，可在「⚙️ 向量与设置」按工作区独立配置', 'Auto-relay model policy for this workspace; configure per workspace in "⚙️ Vector & Settings"'))}">${esc(formatRelayModelPolicyBadge(ar))}</span>`;
+    const resetBtn = (curHops > 0 || paused)
+      ? `<button type="button" class="relay-reset" id="relay-reset" title="${esc(bi('归零连续自动接力跳数计数', 'Reset consecutive auto-relay hop counter'))}">${bi('重置', 'Reset')}</button>`
+      : '';
+    const toggleLabel = enabled ? bi('开启', 'On') : bi('关闭', 'Off');
+    const wmSummary = formatWatermarkSummary(ar);
+
+    let banners = '';
+    if (ar.incoming_relay) {
+      const inc = ar.incoming_relay;
+      const srcShort = inc.sourceConversationId ? inc.sourceConversationId.slice(0, 8) : '';
+      const incModel = inc.model
+        ? bi(` · 模型: ${formatRelayModelLabel(inc.model, ar.available_models)}`, ` · Model: ${formatRelayModelLabel(inc.model, ar.available_models)}`)
+        : '';
+      banners += `<div class="relay-banner incoming num" title="${esc(bi(`前序会话 ID: ${inc.sourceConversationId || ''}`, `Source conversation ID: ${inc.sourceConversationId || ''}`))}">
+        <span>${bi(`🔗 无损接力自前序满仓会话 (#${Number(inc.hopIndex) || 1})`, `🔗 Lossless relay from prior full session (#${Number(inc.hopIndex) || 1})`)}${esc(incModel)}</span>
+        ${srcShort ? `<span class="dim">${esc(srcShort)}…</span>` : ''}
+      </div>`;
+    }
+    if (ar.outgoing_relay) {
+      const out = ar.outgoing_relay;
+      const hopN = Number(out.hopIndex) || 1;
+      const label = out.title || out.targetConversationId || bi('新会话', 'New Conversation');
+      const outModel = out.model
+        ? bi(` · 模型: ${formatRelayModelLabel(out.model, ar.available_models)}`, ` · Model: ${formatRelayModelLabel(out.model, ar.available_models)}`)
+        : '';
+      banners += `<div class="relay-banner outgoing">
+        <div class="relay-out-head">
+          <span class="relay-out-title">${bi(`🚀 已自动派生满血新窗接力 (#${hopN}): `, `🚀 Spawned fresh relay session (#${hopN}): `)}${esc(label)}</span>
+          <button type="button" class="relay-copy-btn" id="copy-relay-target">${bi('复制标题/ID', 'Copy Title/ID')}</button>
+        </div>
+        <div class="relay-out-hint">${bi('点击左侧会话栏顶部该标题窗口即可无缝切入', 'Click this session at the top of the left sidebar to resume seamlessly')}${out.targetConversationId ? ` · ID: ${esc(out.targetConversationId.slice(0, 8))}…` : ''}${esc(outModel)}</div>
+      </div>`;
+    } else if (ar.last_failed_job && ar.last_failed_job.error) {
+      banners += `<div class="relay-banner failed">${bi('⚠ 自动接力拉起失败: ', '⚠ Auto-relay spawn failed: ')}${esc(ar.last_failed_job.error)}</div>`;
+    }
+
+    return `<div class="relay-wrap">
+      <div class="relay-bar" style="flex-wrap:wrap;row-gap:4px">
+        <span class="relay-title">${bi('🔗 自动跨窗接力', '🔗 Auto-Relay')}</span>
+        ${hopBadge}
+        ${modelPolicyBadge}
+        ${resetBtn}
+        <button type="button" class="relay-pill${enabled ? ' on' : ''}" id="relay-toggle" aria-pressed="${enabled ? 'true' : 'false'}" title="${esc(bi('256k 满仓写妥 SESSION_RELAY.md 后自动开启满血新会话', 'Automatically spawn a fresh session after writing SESSION_RELAY.md near the 256k cap'))}">
+          <span class="relay-dot" aria-hidden="true"></span>${toggleLabel}
+        </button>
+      </div>
+      <div class="relay-wm-sub num" title="${esc(bi('自动与手动换窗预警同源生效，可在「⚙️ 向量与设置」调整弹性水位', 'Unified threshold for auto and manual relay warnings; adjust in "⚙️ Vector & Settings"'))}">${esc(wmSummary)}</div>
+      ${banners}
+    </div>`;
+  }
+
+  function formatCategoryName(c) {
+    if (!c) return '';
+    return bi(CATEGORY_NAMES_ZH[c.key] || c.name, c.name);
+  }
+
+  function categoryRow(c, denom, spacer) {
+    const color = CONVERSATION[c.key] || (SYSTEM.has(c.key) ? 'var(--c-system)' : 'var(--c-custom)');
+    const shape = CONVERSATION[c.key] ? '' : ' sq';
+    const cls = spacer ? ' class="spacer-before"' : '';
+    const share = denom ? (c.tokens / denom * 100).toFixed(1) : c.pct.toFixed(1);
+    return `<tr${cls}>`
+      + `<th scope="row"><span class="cat-cell"><span class="mark${shape}" style="background:${color}" aria-hidden="true"></span><span>${esc(formatCategoryName(c))}</span></span></th>`
+      + `<td class="tok num">${fmtTok(c.tokens)}</td>`
+      + `<td class="p num">${share}%</td>`
+      + `</tr>`;
+  }
+
+  function categories(r) {
+    const budgetView = isBudgetView(r);
+    const denom = budgetView ? r.effective_limit_tokens : r.limit_tokens;
+    const conv = r.categories.filter((c) => CONVERSATION[c.key]);
+    const rest = r.categories.filter((c) => !CONVERSATION[c.key]);
+    const rows = [];
+    conv.forEach((c) => rows.push(categoryRow(c, denom, false)));
+    rest.forEach((c, idx) => rows.push(categoryRow(c, denom, idx === 0 && conv.length > 0)));
+
+    if (hasBudgetCap(r)) {
+      const bStr = fmtTok(r.effective_limit_tokens);
+      const freeShare = denom ? (r.usable_free_tokens / denom * 100).toFixed(1) : '0.0';
+      rows.push(`<tr class="spacer-before">`
+        + `<th scope="row"><span class="cat-cell"><span class="mark free" aria-hidden="true"></span><span class="dim">${bi(`可用空间（${esc(bStr)} 上限内）`, `Free space (until ${esc(bStr)})`)}</span></span></th>`
+        + `<td class="tok num">${fmtTok(r.usable_free_tokens)}</td>`
+        + `<td class="p num">${freeShare}%</td>`
+        + `</tr>`);
+      if (!budgetView) {
+        rows.push(`<tr>`
+          + `<th scope="row"><span class="cat-cell"><span class="mark reserved" aria-hidden="true"></span><span class="dim">${bi(`客户端上限锁定（&gt;${esc(bStr)}）`, `Client cap locked (&gt;${esc(bStr)})`)}</span></span></th>`
+          + `<td class="tok num dim">${fmtTok(r.reserved_tokens)}</td>`
+          + `<td class="p num">${r.reserved_pct.toFixed(1)}%</td>`
+          + `</tr>`);
+      }
+    } else {
+      const freePct = r.limit_tokens ? (r.free_tokens / r.limit_tokens * 100).toFixed(1) : '0.0';
+      rows.push(`<tr class="spacer-before">`
+        + `<th scope="row"><span class="cat-cell"><span class="mark free" aria-hidden="true"></span><span class="dim">${bi('可用空间', 'Free space')}</span></span></th>`
+        + `<td class="tok num">${fmtTok(r.free_tokens)}</td>`
+        + `<td class="p num">${freePct}%</td>`
+        + `</tr>`);
+    }
+
+    const scaleHint = hasBudgetCap(r)
+      ? `<span class="hint">${bi(`占 ${fmtTok(denom)} 比例`, `% of ${fmtTok(denom)}`)}</span>`
+      : '';
+    const note = (!r.heading || r.heading === 'Token usage by category') ? '' : `<p class="note">${esc(r.heading)}</p>`;
+    const buffer = r.checkpoint_buffer
+      ? `<p class="note" style="margin-top:6px;margin-bottom:0">${bi(
+          `检查点缓冲：${fmtTok(r.checkpoint_buffer)} tokens（已归档至数据库，不占当前上下文）`,
+          `Checkpoint buffer: ${fmtTok(r.checkpoint_buffer)} tokens (archived in DB, not in context)`
+        )}</p>` : '';
+    return `<section><h2>${bi('Token 占用分布', 'Token usage')} ${scaleHint}</h2>${note}
+      <table class="usage-table">
+        <caption class="visually-hidden">${bi('Token 占用分类明细', 'Token usage breakdown')}</caption>
+        <thead class="visually-hidden">
+          <tr><th scope="col">${bi('分类', 'Category')}</th><th scope="col">Tokens</th><th scope="col">${bi('占比', 'Share')}</th></tr>
+        </thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>${buffer}</section>`;
+  }
+
+  function checkpoints(r) {
+    const ck = r.checkpoint_view;
+    if (!ck) return '';
+    const older = ck.historical
+      ? `<div class="dim" style="font-size:12px">${bi(
+          `另有 ${ck.historical} 个较早检查点已摘要归档，不占上下文`,
+          `${ck.historical} older checkpoint(s) summarized, not in context`
+        )}</div>` : '';
+    return `<section><h2>${bi('检查点', 'Checkpoints')} <span class="hint">${ck.count} · /rewind</span></h2>
+      <div class="ck-main"><span>${bi(`检查点 ${ck.active_number}`, `Checkpoint ${ck.active_number}`)}: ${esc(ck.active_text)}</span><span class="badge">${bi('在上下文中', 'in context')}</span></div>${older}</section>`;
+  }
+
+  function splitPath(path) {
+    const trimmed = path.replace(/\/$/, '');
+    const i = trimmed.lastIndexOf('/');
+    const name = trimmed.slice(i + 1) + (path.endsWith('/') ? '/' : '');
+    let dir = i > 0 ? trimmed.slice(0, i) : '';
+    if (conversationId) dir = dir.replace(new RegExp(`^.*/brain/${conversationId}`), bi('会话目录', 'conversation folder'));
+    return { name, dir };
+  }
+
+  function files(title, hint, items) {
+    if (!items || !items.length) return '';
+    const rows = items.map((f) => {
+      const { name, dir } = splitPath(f.path);
+      return `<li title="${esc(f.path)}"><span class="name">${esc(name)}<span class="dir">‎${esc(dir)}</span></span>`
+        + `<span class="tok num">${f.tokens > 0 ? fmtTok(f.tokens) : ''}</span></li>`;
+    }).join('');
+    return `<section><h2>${title} <span class="hint">${hint}</span></h2><ul class="files" role="list">${rows}</ul></section>`;
+  }
+
+  function scaleToggle(r) {
+    if (!hasBudgetCap(r)) return '';
+    const bLabel = fmtTok(r.effective_limit_tokens);
+    const nLabel = fmtTok(r.limit_tokens);
+    const bPressed = scaleMode === 'budget' ? 'true' : 'false';
+    const nPressed = scaleMode === 'native' ? 'true' : 'false';
+    return `<div class="seg-group" role="group" aria-label="${esc(bi('上下文刻度视角', 'Context scale'))}">
+      <button type="button" data-scale="budget" aria-pressed="${bPressed}" title="${esc(bi(`按 ${bLabel} 可用请求预算缩放图表与占比`, `Scale chart and percentages to the ${bLabel} usable request budget`))}">${esc(bLabel)}</button>
+      <button type="button" data-scale="native" aria-pressed="${nPressed}" title="${esc(bi(`按 ${nLabel} 模型物理窗口缩放图表与占比`, `Scale chart and percentages to the ${nLabel} physical model window`))}">${esc(nLabel)}</button>
+    </div>`;
+  }
+
+  function statusBadge(s) {
+    if (s.status === 'running') return `<span class="sub-state"><span class="pulse-dot" aria-hidden="true"></span>${bi('运行中', 'Running')}</span>`;
+    if (s.status === 'error') return `<span class="sub-glyph warn">${bi('⚠ 异常', '⚠ Error')}</span>`;
+    if (s.status === 'killed') return `<span class="sub-glyph crit">${bi('✕ 已终止', '✕ Killed')}</span>`;
+    return `<span class="sub-glyph ok">${bi('✓ 已完成', '✓ Done')}</span>`;
+  }
+
+  function drillBanner(s) {
+    const compactBadge = (s.checkpoint_count > 0 || s.compacted_summary_tokens > 0)
+      ? `<span class="badge">${bi(`◈ 已压缩 ×${Math.max(1, s.checkpoint_count || 0)}`, `◈ Compacted ×${Math.max(1, s.checkpoint_count || 0)}`)}</span>` : '';
+    const handoverBadge = s.partial_handover ? `<span class="badge handover">${bi('⚡ 分段交棒', '⚡ Handover')}</span>` : '';
+    return `<div class="drill-bar" role="region" aria-label="${esc(bi('子代理详情透视', 'Subagent inspection'))}">
+      <button id="back-main" type="button" title="${esc(bi('返回主对话窗口', 'Return to main conversation window'))}">${bi('← 主窗口', '← Main window')}</button>
+      <span class="drill-tag">${bi('子代理', 'Subagent')} · ${esc(s.type || 'self')}</span>
+      <span class="drill-role" title="${esc(s.role)}">${esc(s.role)}</span>
+      <span class="drill-badges">${statusBadge(s)}${compactBadge}${handoverBadge}</span>
+    </div>`;
+  }
+
+  function renderSubagentCard(s) {
+    const isRunning = s.status === 'running';
+    const isSelected = selectedSubagentId === s.id;
+    const cap = s.effective_limit_tokens || s.limit_tokens || 256000;
+    const bp = s.budget_used_pct || 0;
+    const zone = s.guard_zone || (bp >= 84 ? 'crit' : (bp >= 72 ? 'warn' : 'ok'));
+    const toneCls = zone === 'crit' ? ' crit' : (zone === 'warn' ? ' warn' : '');
+    const cardCls = [
+      'sub-card',
+      isRunning ? `running guard-${zone}` : 'history',
+      isSelected ? 'selected' : '',
+    ].filter(Boolean).join(' ');
+    const compacted = (s.checkpoint_count > 0 || s.compacted_summary_tokens > 0);
+    const compactBadge = compacted
+      ? `<span class="badge">${bi(`◈ 已压缩 ×${Math.max(1, s.checkpoint_count || 0)}`, `◈ Compacted ×${Math.max(1, s.checkpoint_count || 0)}`)}</span>` : '';
+    const handoverBadge = s.partial_handover ? `<span class="badge handover">${bi('⚡ 分段交棒', '⚡ Handover')}</span>` : '';
+    const showPeak = (s.peak_used_tokens || 0) > (s.used_tokens || 0) * 1.05 || compacted;
+    const peakTag = showPeak ? `<span class="sub-peak num">${bi(`峰值 ${fmtTok(s.peak_used_tokens)}`, `Peak ${fmtTok(s.peak_used_tokens)}`)}</span>` : '';
+
+    if (isRunning) {
+      const guardLabel = bp >= 84
+        ? `<span class="sub-alert crit">${bi('⛔ 扩读熔断', '⛔ Read guard')}</span>`
+        : (bp >= 72 ? `<span class="sub-alert warn">${bi('⚠ 水位预警', '⚠ Fuel warn')}</span>` : '');
+      const barWidth = Math.min(100, Math.max(0, bp)).toFixed(1);
+      return `<div class="${cardCls}" role="button" tabindex="0" data-subagent-id="${esc(s.id)}" aria-pressed="${isSelected ? 'true' : 'false'}" title="${esc(bi('点击透视完整 Token 占用明细', 'Click to inspect full token breakdown'))}">
+        <div class="sub-row">
+          <span class="sub-state"><span class="pulse-dot" aria-hidden="true"></span>${bi('运行中', 'Running')}</span>
+          <span class="sub-role">${esc(s.role)}</span>
+          <span class="sub-type">${esc(s.type || 'self')}</span>
+          <span class="sub-cap num${toneCls}">${fmtTok(s.used_tokens)} / ${fmtTok(cap)} (${bp.toFixed(1)}%)</span>
+        </div>
+        <div class="sub-meter" aria-hidden="true">
+          <div class="sub-fill${toneCls}" style="width:${barWidth}%"></div>
+          <span class="sub-tick warn" style="left:72%" title="${esc(bi('72% 水位预警线 (185k)', '72% Fuel warning (185k)'))}"></span>
+          <span class="sub-tick crit" style="left:84%" title="${esc(bi('84% 扩读熔断线 (215k)', '84% Read guard (215k)'))}"></span>
+        </div>
+        <div class="sub-meta num">
+          <span>${bi(`步数: ${s.step_count} · 读取: ${s.read_calls} · 编辑: ${s.edit_calls}`, `Steps: ${s.step_count} · Reads: ${s.read_calls} · Edits: ${s.edit_calls}`)}</span>
+          <span class="sub-badges">${guardLabel}${peakTag}${compactBadge}${handoverBadge}</span>
+        </div>
+      </div>`;
+    }
+
+    const glyph = s.status === 'error'
+      ? `<span class="sub-glyph warn" aria-label="${esc(bi('异常', 'Error'))}">⚠</span>`
+      : (s.status === 'killed'
+        ? `<span class="sub-glyph crit" aria-label="${esc(bi('已终止', 'Killed'))}">✕</span>`
+        : `<span class="sub-glyph ok" aria-label="${esc(bi('已完成', 'Completed'))}">✓</span>`);
+    return `<div class="${cardCls}" role="button" tabindex="0" data-subagent-id="${esc(s.id)}" aria-pressed="${isSelected ? 'true' : 'false'}" title="${esc(bi('点击透视完整 Token 占用明细', 'Click to inspect full token breakdown'))}">
+      <div class="sub-row">
+        ${glyph}
+        <span class="sub-role">${esc(s.role)}</span>
+        <span class="sub-type">${esc(s.type || 'self')}</span>
+        <span class="sub-cap num${toneCls}">${fmtTok(s.used_tokens)} / ${fmtTok(cap)} (${bp.toFixed(1)}%)</span>
+      </div>
+      <div class="sub-meta num">
+        <span>${bi(`读:${s.read_calls} 改:${s.edit_calls} · ${s.step_count} 步`, `R:${s.read_calls} E:${s.edit_calls} · ${s.step_count} steps`)}</span>
+        <span class="sub-badges">${peakTag}${compactBadge}${handoverBadge}</span>
+      </div>
+    </div>`;
+  }
+
+  function subagentsSection(r) {
+    const subs = Array.isArray(r.subagents) ? r.subagents : [];
+    if (!subs.length) return '';
+    const sum = r.subagent_summary || { total: subs.length, running: 0, completed: 0 };
+    const runningSubs = subs.filter((s) => s.status === 'running');
+    const finishedSubs = subs.filter((s) => s.status !== 'running');
+    const doneCount = finishedSubs.length;
+    const visibleFinished = showAllSubagents ? finishedSubs : finishedSubs.slice(0, 3);
+    if (!showAllSubagents && selectedSubagentId) {
+      const hiddenSelected = finishedSubs.slice(3).find((s) => s.id === selectedSubagentId);
+      if (hiddenSelected) visibleFinished.push(hiddenSelected);
+    }
+    const cards = [...runningSubs, ...visibleFinished].map(renderSubagentCard).join('');
+    const pulse = runningSubs.length > 0 ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
+    const hint = `${pulse}${bi(`${runningSubs.length} 运行中 · ${doneCount} 已完成`, `${runningSubs.length} running · ${doneCount} done`)}`;
+    const toggleBtn = finishedSubs.length > 3
+      ? `<button type="button" class="sub-toggle" id="toggle-subagents">${showAllSubagents ? bi('收起', 'Collapse') : bi(`展开全部 ${subs.length} 个子代理`, `Show all ${subs.length} subagents`)}</button>`
+      : '';
+    return `<section><h2>${bi('子代理监控', 'Subagents')} <span class="hint num">${hint}</span></h2><div class="sub-list">${cards}</div>${toggleBtn}</section>`;
+  }
+
+  function normalizeContextView(raw, fallbackUpdatedAt) {
+    const src = raw || {};
+    const modelStr = (src.model && typeof src.model === 'object')
+      ? (src.model.displayName || src.model.id || bi('独立浏览器模式', 'Standalone Browser Mode'))
+      : (src.model || bi('未知模型', 'Unknown'));
+    const limitTok = Number(src.limit_tokens ?? src.context_limit ?? 0);
+    const effLimit = Number(src.effective_limit_tokens ?? src.effective_limit ?? limitTok);
+    const usableFree = Number(src.usable_free_tokens ?? src.usable_free ?? 0);
+    const freeTok = Number(src.free_tokens ?? usableFree);
+    const usedTok = Number(src.used_tokens || 0);
+    const reservedTok = Number(src.reserved_tokens ?? Math.max(0, limitTok - effLimit));
+    const reservedPct = Number(src.reserved_pct ?? (limitTok > 0 ? (reservedTok / limitTok * 100) : 0));
+    const usedPct = Number(src.used_pct ?? (limitTok > 0 ? (usedTok / limitTok * 100) : 0));
+    const budgetUsedPct = Number(src.budget_used_pct ?? (effLimit > 0 ? (usedTok / effLimit * 100) : 0));
+    return {
+      ...src,
+      model: modelStr,
+      used_tokens: usedTok,
+      limit_tokens: limitTok,
+      effective_limit_tokens: effLimit,
+      usable_free_tokens: usableFree,
+      free_tokens: freeTok,
+      reserved_tokens: reservedTok,
+      reserved_pct: reservedPct,
+      used_pct: usedPct,
+      budget_used_pct: budgetUsedPct,
+      grid_segments: Array.isArray(src.grid_segments) ? src.grid_segments : [0, 0, 0, 0, 0, 0],
+      categories: Array.isArray(src.categories) ? src.categories : [],
+      updatedAt: src.updatedAt || fallbackUpdatedAt || Date.now(),
+    };
+  }
+
+  function render(r) {
+    if (!r) return;
+    lastRenderedReport = r;
+    const subs = Array.isArray(r.subagents) ? r.subagents : [];
+    const selectedSub = selectedSubagentId ? (subs.find((s) => s.id === selectedSubagentId) || null) : null;
+    if (selectedSubagentId && !selectedSub) selectedSubagentId = null;
+    const rawV = selectedSub ? { ...selectedSub.detail, updatedAt: r.updatedAt } : r;
+    const v = normalizeContextView(rawV, r.updatedAt);
+
+    const budgetView = isBudgetView(v);
+    const denom = budgetView ? v.effective_limit_tokens : v.limit_tokens;
+    const shownPct = budgetView ? v.budget_used_pct : v.used_pct;
+    const bp = v.budget_used_pct || 0;
+    const pctTone = budgetView && bp >= 90 ? ' crit' : (budgetView && bp >= 75 ? ' warn' : '');
+    const standaloneNote = r.standalone_browser
+      ? `<div class="relay-banner incoming" style="margin-bottom:8px">${bi(
+          '🌐 独立浏览器治理模式 · 实时会话 Token 点阵仅在 Antigravity 侧边栏内采集，请点击顶部标签管理联邦与左右脑',
+          '🌐 Standalone browser governance mode · Live session token telemetry is captured inside the Antigravity sidebar; use the top tabs to manage Federation & Dual-Brain'
+        )}</div>`
+      : '';
+
+    contextInner.innerHTML = `
+      ${standaloneNote}
+      ${selectedSub ? drillBanner(selectedSub) : ''}
+      <div class="top">
+        <div class="model"><span class="live on" aria-hidden="true"></span>${esc(v.model)}</div>
+        <div class="actions">
+          ${scaleToggle(v)}
+          <button id="copy" type="button">${bi('复制', 'Copy')}</button>
+        </div>
+      </div>
+      <div class="usage">
+        <span class="big num">${fmtTok(v.used_tokens)}</span>
+        <span class="of">/ ${denom ? fmtTok(denom) : bi('未知', 'Unknown')} tokens</span>
+        ${denom ? `<span class="pct num${pctTone}">${shownPct.toFixed(1)}%</span>` : ''}
+      </div>
+      ${budgetSummary(v)}
+      ${selectedSub ? '' : relaySection(r)}
+      ${grid(v)}
+      ${subagentsSection(r)}
+      ${categories(v)}
+      ${checkpoints(v)}
+      ${files(bi('知识库文件', 'Knowledge files'), '/rules', v.knowledge_files)}
+      ${files(bi('产出物文件', 'Artifact files'), '/artifact', v.artifact_files)}
+      ${files(bi('技能文件', 'Skill files'), '/skill', v.skill_files)}
+      ${files(bi('系统文件', 'System files'), bi('自动加载', 'auto-loaded'), v.system_files)}
+      <footer><span>${bi('相关指令: /artifact · /skill · /rewind', 'Related: /artifact · /skill · /rewind')}</span><span>${bi('更新于', 'Updated')} ${esc(new Date(v.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))}</span></footer>`;
+
+    const copyBtn = document.getElementById('copy');
+    if (copyBtn) copyBtn.addEventListener('click', copy);
+    const backBtn = document.getElementById('back-main');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        selectedSubagentId = null;
+        if (report) render(report);
+      });
+    }
+    const toggleBtn = document.getElementById('toggle-subagents');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        showAllSubagents = !showAllSubagents;
+        if (report) render(report);
+      });
+    }
+    contextInner.querySelectorAll('[data-subagent-id]').forEach((card) => {
+      const toggleCard = () => {
+        const id = card.getAttribute('data-subagent-id');
+        if (!id) return;
+        selectedSubagentId = selectedSubagentId === id ? null : id;
+        if (report) render(report);
+      };
+      card.addEventListener('click', toggleCard);
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          toggleCard();
+        }
+      });
+    });
+    contextInner.querySelectorAll('button[data-scale]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-scale');
+        if (next && next !== scaleMode) {
+          scaleMode = next;
+          try { localStorage.setItem(STORAGE_KEY, scaleMode); } catch { /* ignore */ }
+          if (report) render(report);
+        }
+      });
+    });
+    const relayToggleBtn = document.getElementById('relay-toggle');
+    if (relayToggleBtn) {
+      relayToggleBtn.addEventListener('click', async () => {
+        const curEnabled = !(report && report.auto_relay && report.auto_relay.enabled === false);
+        relayToggleBtn.disabled = true;
+        try {
+          const nextStatus = await doPost('/api/relay-config', {
+            action: 'toggle',
+            enabled: !curEnabled,
+            workspace,
+            conversationId: activeConversationId || conversationId,
+          });
+          if (report && nextStatus && nextStatus.ok) {
+            report = { ...report, auto_relay: nextStatus };
+            lastReport = report;
+            lastJson = JSON.stringify(report);
+            render(report);
+          } else {
+            relayToggleBtn.disabled = false;
+          }
+        } catch {
+          relayToggleBtn.disabled = false;
+        }
+      });
+    }
+    const relayResetBtn = document.getElementById('relay-reset');
+    if (relayResetBtn) {
+      relayResetBtn.addEventListener('click', async () => {
+        relayResetBtn.disabled = true;
+        try {
+          const nextStatus = await doPost('/api/relay-config', {
+            action: 'reset_hops',
+            workspace,
+            conversationId: activeConversationId || conversationId,
+          });
+          if (report && nextStatus && nextStatus.ok) {
+            report = { ...report, auto_relay: nextStatus };
+            lastReport = report;
+            lastJson = JSON.stringify(report);
+            render(report);
+          } else {
+            relayResetBtn.disabled = false;
+          }
+        } catch {
+          relayResetBtn.disabled = false;
+        }
+      });
+    }
+    const copyRelayBtn = document.getElementById('copy-relay-target');
+    if (copyRelayBtn) {
+      copyRelayBtn.addEventListener('click', async () => {
+        const out = report && report.auto_relay && report.auto_relay.outgoing_relay;
+        if (!out) return;
+        const copyText = out.title && out.targetConversationId
+          ? `${out.title} (${out.targetConversationId})`
+          : (out.title || out.targetConversationId || '');
+        if (!copyText) return;
+        await copyTextSafe(copyText);
+        copyRelayBtn.textContent = bi('已复制', 'Copied');
+        setTimeout(() => { copyRelayBtn.textContent = bi('复制标题/ID', 'Copy Title/ID'); }, 1500);
+      });
+    }
+  }
+
+  function localizeContextMessage(text) {
+    const raw = String(text || '');
+    if (raw === 'Open a conversation to see its context usage.') {
+      return bi('请打开一个对话以查看其上下文占用情况。', raw);
+    }
+    if (raw === 'This conversation has no saved data yet. Send a message first.') {
+      return bi('当前对话暂无已保存数据，请先发送一条消息。', raw);
+    }
+    if (raw.startsWith("Couldn't read this conversation: ")) {
+      const detail = raw.slice("Couldn't read this conversation: ".length);
+      return bi(`无法读取当前对话：${detail}`, raw);
+    }
+    return raw;
+  }
+
+  function showMessage(text) {
+    report = null;
+    lastRenderedReport = null;
+    lastJson = '';
+    lastContextError = text;
+    contextInner.innerHTML = `<p class="empty">${esc(localizeContextMessage(text))}</p>`;
+  }
+
+  async function copyTextSafe(text) {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+  }
+
+  async function copy(event) {
+    if (!report) return;
+    await copyTextSafe(report.text || JSON.stringify(report, null, 2));
+    const btn = event.currentTarget;
+    btn.textContent = bi('已复制', 'Copied');
+    setTimeout(() => { btn.textContent = bi('复制', 'Copy'); }, 1500);
+  }
+
+  /* =========================================================================
+   * 4-Tab Governance Console Controller (Federation / Brains / Settings)
+   * ========================================================================= */
+
+  function normWsKey(p) {
+    return String(p || '').replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+  }
+
+  function showToast(msg, tone = 'info', durationMs = 3600) {
+    if (!toastEl) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastEl.className = `hub-toast${tone && tone !== 'info' ? ` ${tone}` : ''}`;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (durationMs > 0) {
+      toastTimer = setTimeout(() => { toastEl.hidden = true; }, durationMs);
+    }
+  }
+
+  function syncTablistDom(focusActive = false) {
+    if (tablistEl) {
+      tablistEl.setAttribute('aria-label', bi('治理总控台标签导航', 'Governance console tabs'));
+    }
+    if (tablistEl.children.length !== CONSOLE_TABS.length) {
+      tablistEl.innerHTML = CONSOLE_TABS.map((t) => {
+        const sel = t.id === activeTab;
+        return `<button type="button" role="tab" id="tab-${esc(t.id)}" data-tab="${esc(t.id)}" aria-selected="${sel ? 'true' : 'false'}" tabindex="${sel ? '0' : '-1'}">${esc(bi(t.label, t.labelEn))}</button>`;
+      }).join('');
+    }
+    const tabById = new Map(CONSOLE_TABS.map((t) => [t.id, t]));
+    const buttons = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+    buttons.forEach((btn) => {
+      const tid = btn.getAttribute('data-tab');
+      const tabDef = tabById.get(tid);
+      if (tabDef) {
+        btn.textContent = bi(tabDef.label, tabDef.labelEn);
+      }
+      const isSel = tid === activeTab;
+      btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      btn.setAttribute('tabindex', isSel ? '0' : '-1');
+      if (isSel) {
+        try {
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        } catch {
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+        if (focusActive) btn.focus();
+      }
+    });
+  }
+
+  async function switchTab(nextId, opts = {}) {
+    if (!CONSOLE_TABS.some((t) => t.id === nextId)) return;
+    if (opts.userInitiated) userSwitchedTab = true;
+    activeTab = nextId;
+    syncTablistDom(Boolean(opts.focusTab));
+
+    if (activeTab === 'context') {
+      panelHub.hidden = true;
+      panelContext.hidden = false;
+      if (lastReport) {
+        render(lastReport);
+      } else if (lastContextError) {
+        contextInner.innerHTML = `<p class="empty">${esc(localizeContextMessage(lastContextError))}</p>`;
+      }
+      return;
+    }
+
+    panelContext.hidden = true;
+    panelHub.hidden = false;
+    panelHub.setAttribute('aria-labelledby', `tab-${activeTab}`);
+    syncWsBarHeader();
+
+    if (!hubOverview) {
+      await loadHubOverview(targetWorkspace || workspace);
+    } else {
+      syncWsSelector();
+      renderActiveHubTab();
+    }
+  }
+
+  tablistEl.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[role="tab"]');
+    if (!btn) return;
+    const tid = btn.getAttribute('data-tab');
+    if (tid && tid !== activeTab) {
+      switchTab(tid, { userInitiated: true, focusTab: false });
+    }
+  });
+
+  tablistEl.addEventListener('keydown', (ev) => {
+    const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    const curIdx = tabs.findIndex((b) => b.getAttribute('data-tab') === activeTab);
+    let nextIdx = -1;
+    if (ev.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length;
+    else if (ev.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+    else if (ev.key === 'Home') nextIdx = 0;
+    else if (ev.key === 'End') nextIdx = tabs.length - 1;
+    if (nextIdx >= 0) {
+      ev.preventDefault();
+      const nextTid = tabs[nextIdx].getAttribute('data-tab');
+      switchTab(nextTid, { userInitiated: true, focusTab: true });
+    }
+  });
+
+  function syncWsBarHeader() {
+    if (!hubWsBar) return;
+    hubWsBar.hidden = activeTab === 'context';
+    if (hubWsLabel) {
+      hubWsLabel.textContent = activeTab === 'settings'
+        ? bi('📂 补算向量 / 重置跳数的目标工作区', '📂 Target Workspace (Vector Backfill / Hop Reset)')
+        : bi('🎯 当前管理工作区', '🎯 Active Workspace');
+    }
+    if (hubRefreshBtn) {
+      hubRefreshBtn.textContent = bi('↻ 刷新', '↻ Refresh');
+      hubRefreshBtn.setAttribute('title', bi('重新扫描当前目标工作区状态', 'Rescan current target workspace state'));
+    }
+  }
+
+  function syncWsSelector() {
+    if (!hubOverview || !hubWsSelect) return;
+    const fed = hubOverview.federation || {};
+    const list = Array.isArray(fed.workspaces) ? [...fed.workspaces] : [];
+    const curActive = hubOverview.active_workspace || targetWorkspace || '';
+    if (curActive && !list.some((w) => normWsKey(w.path) === normWsKey(curActive))) {
+      const curMode = (fed.current_scope && fed.current_scope.mode) || 'local';
+      const curProj = (fed.current_scope && fed.current_scope.federation_project_id) || '';
+      list.unshift({
+        path: curActive,
+        name: curActive.split(/[\\/]/).filter(Boolean).pop() || curActive,
+        mode: curMode,
+        federation_project_id: curProj,
+        dept_id: (fed.current_scope && fed.current_scope.dept_id) || 'local',
+        has_left_brain: Boolean(hubOverview.left_brain && hubOverview.left_brain.initialized),
+        has_right_brain: Boolean(
+          ((curMode === 'federated' || curMode === 'federation') && curProj)
+          || (hubOverview.right_brain && hubOverview.right_brain.db_exists)
+        ),
+      });
+    }
+    const selKey = normWsKey(targetWorkspace || curActive);
+    hubWsSelect.innerHTML = list.map((w) => {
+      const isSel = normWsKey(w.path) === selKey;
+      const isFed = (w.mode === 'federated' || w.mode === 'federation') && Boolean(w.federation_project_id);
+      let statusTag;
+      if (isFed) {
+        statusTag = bi(
+          `🌐 联邦:${w.federation_project_id} · 部门:${w.dept_id || 'local'}`,
+          `🌐 Fed:${w.federation_project_id} · Dept:${w.dept_id || 'local'}`
+        );
+      } else if (w.has_left_brain || w.has_right_brain) {
+        statusTag = bi('🏠 单机 · ✅ 记忆已接入', '🏠 Standalone · ✅ Memory Ready');
+      } else {
+        statusTag = bi('🏠 单机 · 待初始化', '🏠 Standalone · Uninitialized');
+      }
+      return `<option value="${esc(w.path)}"${isSel ? ' selected' : ''}>${esc(w.name)} (${esc(statusTag)}) — ${esc(w.path)}</option>`;
+    }).join('');
+  }
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      setUiLang(getUiLang() === 'en' ? 'zh' : 'en');
+    });
+  }
+  syncLangToggleDom();
+
+  async function loadHubOverview(wsArg, opts = {}) {
+    if (hubLoading && !opts.force) return;
+    hubLoading = true;
+    if (!hubOverview && activeTab !== 'context') {
+      hubBody.innerHTML = `<p class="empty">${esc(bi('正在读取治理中枢状态…', 'Loading governance hub status…'))}</p>`;
+    }
+    if (hubRefreshBtn) hubRefreshBtn.disabled = true;
+    try {
+      const reqWs = wsArg !== undefined ? wsArg : (targetWorkspace || workspace || '');
+      const res = await doHub('overview', { workspace: reqWs });
+      if (!res || !res.ok) {
+        const errMsg = (res && res.error) || bi('加载治理中枢数据失败', 'Failed to load governance hub data');
+        showToast(`⚠️ ${errMsg}`, 'err');
+        if (!hubOverview && activeTab !== 'context') {
+          hubBody.innerHTML = `<p class="empty">${esc(errMsg)}</p>`;
+        }
+        return;
+      }
+      hubOverview = res;
+      if (res.active_workspace) {
+        targetWorkspace = res.active_workspace;
+      }
+      const curKey = normWsKey(targetWorkspace);
+      if (rbSearchState.wsKey !== curKey) {
+        rbSearchState.wsKey = curKey;
+        rbSearchState.query = '';
+        rbSearchState.includeSuperseded = false;
+        rbSearchState.nodes = null;
+      }
+      syncWsSelector();
+      if (activeTab !== 'context' && !opts.skipRender) {
+        renderActiveHubTab();
+      }
+    } catch (err) {
+      showToast(`⚠️ ${bi('网络或服务异常', 'Network or service error')}: ${err && err.message ? err.message : String(err)}`, 'err');
+    } finally {
+      hubLoading = false;
+      if (hubRefreshBtn) hubRefreshBtn.disabled = false;
+    }
+  }
+
+  hubWsSelect.addEventListener('change', () => {
+    const nextWs = hubWsSelect.value;
+    if (nextWs) {
+      targetWorkspace = nextWs;
+      loadHubOverview(nextWs, { force: true });
+    }
+  });
+
+  hubRefreshBtn.addEventListener('click', () => {
+    loadHubOverview(targetWorkspace || workspace, { force: true });
+  });
+
+  function fmtTimeShort(ts) {
+    if (!ts) return '—';
+    const d = typeof ts === 'number' ? new Date(ts < 1e11 ? ts * 1000 : ts) : new Date(ts);
+    if (Number.isNaN(d.getTime())) return String(ts);
+    const isEn = getUiLang() === 'en';
+    return d.toLocaleString(
+      isEn ? 'en-US' : [],
+      isEn
+        ? { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }
+        : { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }
+    );
+  }
+
+  function normalizeFedRole(role) {
+    const r = String(role || '').trim().toLowerCase();
+    if (r === 'hub' || r === 'spoke' || r === 'mesh') return r;
+    return 'mesh';
+  }
+
+  function inferDefaultFedRole(nameHint) {
+    const s = String(nameHint || '').toLowerCase();
+    return s.includes('ceo') ? 'hub' : 'spoke';
+  }
+
+  function formatFedRoleBadge(role) {
+    const r = normalizeFedRole(role);
+    if (r === 'hub') return bi('👑 总控大脑', '👑 Hub');
+    if (r === 'spoke') return bi('📡 单向上报', '📡 Spoke');
+    return bi('🔗 平级共享', '🔗 Mesh');
+  }
+
+  function formatFedRoleIcon(role) {
+    const r = normalizeFedRole(role);
+    if (r === 'hub') return '👑';
+    if (r === 'spoke') return '📡';
+    return '🔗';
+  }
+
+  function renderFederationTab(ov) {
+    const fed = ov.federation || {};
+    const scope = fed.current_scope || {};
+    const groups = Array.isArray(fed.groups) ? fed.groups : [];
+    const workspaces = Array.isArray(fed.workspaces) ? fed.workspaces : [];
+    const isFed = scope.mode === 'federated' && Boolean(scope.federation_project_id);
+    const curWsPath = scope.project_root || ov.active_workspace || targetWorkspace || '';
+    const curWsKey = normWsKey(curWsPath);
+    const curWsName = curWsPath.split(/[\\/]/).filter(Boolean).pop() || '';
+    const curDeptVal = scope.dept_id && scope.dept_id !== 'local' ? scope.dept_id : '';
+    const selectedCurRole = isFed
+      ? normalizeFedRole(scope.role)
+      : inferDefaultFedRole(`${curDeptVal} ${curWsName}`);
+
+    const modeBadgeHtml = isFed
+      ? `<span class="mode-badge fed">🌐 ${esc(scope.federation_project_id)} · ${esc(scope.dept_id || 'local')} · ${esc(formatFedRoleBadge(selectedCurRole))}</span>`
+      : `<span class="mode-badge">${bi('🏠 单仓独立模式', '🏠 Standalone Mode')}</span>`;
+
+    const groupPillsHtml = groups.length
+      ? `<div class="pill-list" role="group" aria-label="${esc(bi('已有项目群快捷填入', 'Quick-fill existing federation groups'))}">` + groups.map((g) => {
+        const memTotal = (Number(g.semantic_count) || 0) + (Number(g.episodic_count) || 0);
+        const deptRoles = (g && g.dept_roles && typeof g.dept_roles === 'object') ? g.dept_roles : {};
+        const deptsHtml = Array.isArray(g.depts) && g.depts.length
+          ? g.depts.map((d) => {
+              const r = normalizeFedRole(deptRoles[d]);
+              return `<span class="badge dept" title="${esc(d)} (${esc(formatFedRoleBadge(r))})">${esc(formatFedRoleIcon(r))} ${esc(d)}</span>`;
+            }).join(' ')
+          : `<span class="field-hint">${bi('未标部门', 'No dept')}</span>`;
+        const memCountTxt = bi(`记忆 ${memTotal} 条`, `${memTotal} ${memTotal === 1 ? 'memory' : 'memories'}`);
+        return `<button type="button" class="group-pill" data-fill-group="${esc(g.project_id)}" title="${esc(bi(`点击填入群暗号 ${g.project_id}`, `Click to fill group ID ${g.project_id}`))}">🌐 <strong>${esc(g.project_id)}</strong> · ${deptsHtml} · ${esc(memCountTxt)}</button>`;
+      }).join('') + `</div>`
+      : `<p class="field-hint" style="margin:2px 0 8px">${bi('暂无已创建的跨部门联邦群，在下方输入群暗号绑定即可自动创建。', 'No federation groups yet. Enter a Group ID below and bind to create one automatically.')}</p>`;
+
+    const wsRowsHtml = workspaces.map((w, idx) => {
+      const isCur = normWsKey(w.path) === curWsKey;
+      const wFed = w.mode === 'federated' && w.federation_project_id;
+      const deptVal = w.dept_id && w.dept_id !== 'local' ? w.dept_id : '';
+      const wRole = wFed
+        ? normalizeFedRole(w.role)
+        : inferDefaultFedRole(`${deptVal} ${w.name || ''}`);
+      const statusPill = wFed
+        ? `<span class="badge" title="${esc(formatFedRoleBadge(wRole))}">🌐 ${esc(w.federation_project_id)}/${esc(w.dept_id || 'local')} · ${esc(formatFedRoleBadge(wRole))}</span>`
+        : `<span class="badge dept">${bi('🏠 单机', '🏠 Standalone')}</span>`;
+      return `<div class="ws-item${isCur ? ' active-ws' : ''}" data-ws-row="${esc(w.path)}">
+        <div class="ws-item-top">
+          <button type="button" class="ws-pick-btn" data-pick-ws="${esc(w.path)}" title="${esc(bi(`点击设为当前检视工作区: ${w.path}`, `Click to inspect workspace: ${w.path}`))}">${isCur ? '🎯 ' : '📁 '}${esc(w.name)}${w.has_left_brain ? ' · 🧠' : ''}</button>
+          ${statusPill}
+        </div>
+        <div class="mono-path" style="margin-bottom:5px">${esc(w.path)}</div>
+        <div class="ws-inline-controls">
+          <div>
+            <label class="visually-hidden" for="ws-row-proj-${idx}">${esc(w.name)} ${bi('项目群暗号', 'Federation Group ID')}</label>
+            <input type="text" id="ws-row-proj-${idx}" name="row_proj_${idx}" class="hub-input" data-row-proj value="${esc(w.federation_project_id || '')}" placeholder="${esc(bi('项目群暗号', 'Group ID'))}" autocorrect="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div>
+            <label class="visually-hidden" for="ws-row-dept-${idx}">${esc(w.name)} ${bi('部门名片', 'Department ID')}</label>
+            <input type="text" id="ws-row-dept-${idx}" name="row_dept_${idx}" class="hub-input" data-row-dept value="${esc(deptVal)}" placeholder="${esc(bi('部门 (如 dev)', 'Dept (e.g. dev)'))}" autocorrect="off" autocapitalize="none" spellcheck="false">
+          </div>
+          <div>
+            <label class="visually-hidden" for="ws-row-role-${idx}">${esc(w.name)} ${bi('联邦角色', 'Federation Role')}</label>
+            <select id="ws-row-role-${idx}" name="row_role_${idx}" class="hub-input" data-ws-role title="${esc(bi('选择该工作区在联邦群中的读写权限角色', "Select this workspace's read/write topology role in the federation group"))}">
+              <option value="spoke"${wRole === 'spoke' ? ' selected' : ''}>${bi('📡 单向上报', '📡 Spoke')}</option>
+              <option value="hub"${wRole === 'hub' ? ' selected' : ''}>${bi('👑 总控大脑', '👑 Hub')}</option>
+              <option value="mesh"${wRole === 'mesh' ? ' selected' : ''}>${bi('🔗 平级共享', '🔗 Mesh')}</option>
+            </select>
+          </div>
+          <button type="button" class="btn-xs btn-primary" data-row-bind="${esc(w.path)}">${bi('保存绑定', 'Bind')}</button>
+          <button type="button" class="btn-xs" data-row-unbind="${esc(w.path)}">${bi('解绑', 'Unbind')}</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+      <div class="hub-card">
+        <div class="hub-card-head">
+          <h2 id="fed-card-title" class="hub-card-title">${bi('当前工作区快速绑定', 'Quick Bind Current Workspace')}</h2>
+          ${modeBadgeHtml}
+        </div>
+        <p class="mono-path">${esc(curWsPath)}</p>
+        <div class="sub-label">${bi('已有项目群一键点选：', 'Existing federation groups (click to fill):')}</div>
+        ${groupPillsHtml}
+        <form id="fed-bind-form" method="POST" action="/api/hub" aria-labelledby="fed-card-title" novalidate>
+          <div class="field">
+            <label for="fed-project-id">${bi('项目群暗号 (如 core-platform / research-lab)', 'Federation Group ID (e.g. core-platform / research-lab)')} <span aria-hidden="true">*</span></label>
+            <input type="text" id="fed-project-id" name="project_id" class="hub-input" required autocorrect="off" autocapitalize="none" spellcheck="false" value="${esc(scope.federation_project_id || '')}" placeholder="${esc(bi('输入跨部门共享群暗号，如 core-platform', 'Enter shared federation group ID, e.g. core-platform'))}" aria-describedby="fed-proj-err">
+            <span id="fed-proj-err" class="field-err" hidden>${bi('请输入项目群暗号（如 core-platform 或 research-lab）', 'Please enter a federation group ID (e.g. core-platform)')}</span>
+          </div>
+          <div class="field">
+            <label for="fed-dept-id">${bi('部门名片 (如 marketing / web / dev)', 'Department / Module ID (e.g. backend / web / research)')}</label>
+            <input type="text" id="fed-dept-id" name="dept_id" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" value="${esc(curDeptVal)}" placeholder="${esc(bi('标识当前工作区所属部门，如 marketing', "Identify this workspace's role or team, e.g. backend"))}">
+          </div>
+          <div class="field">
+            <label for="fedBindRole">${bi('联邦拓扑角色 (星型单向隔离 / 总控透视 / 平级共享)', 'Federation Topology Role (Star Isolation / Hub Oversight / Peer Mesh)')}</label>
+            <select id="fedBindRole" name="role" class="hub-input">
+              <option value="spoke"${selectedCurRole === 'spoke' ? ' selected' : ''}>${bi('📡 单向上报 · 隔离专精（推荐职能部门）', '📡 Spoke · Isolated Upward Reporting (Recommended for teams)')}</option>
+              <option value="hub"${selectedCurRole === 'hub' ? ' selected' : ''}>${bi('👑 总控大脑 · 全域透视（推荐 CEO）', '👑 Hub · Full Cross-Workspace Visibility (Coordinator)')}</option>
+              <option value="mesh"${selectedCurRole === 'mesh' ? ' selected' : ''}>${bi('🔗 平级双向共享', '🔗 Mesh · Bidirectional Peer Sharing')}</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="fed-bind-btn">${bi('🔗 绑定加入联邦', '🔗 Bind to Federation')}</button>
+            <button type="button" id="fed-unbind-btn">${bi('🔌 解绑退回单机', '🔌 Unbind (Standalone)')}</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hub-card">
+        <div class="hub-card-head">
+          <h2 id="ws-batch-title" class="hub-card-title">${bi('同级与受管工作区批量管理', 'Managed & Sibling Workspaces')} (${workspaces.length})</h2>
+          <span class="field-hint">${bi('点目录名可切换检视', 'Click name to inspect')}</span>
+        </div>
+        <div class="ws-list">${wsRowsHtml || `<p class="field-hint">${bi('暂未发现受管工作区', 'No managed workspaces discovered yet.')}</p>`}</div>
+        <form id="ws-add-form" method="POST" action="/api/hub" aria-labelledby="ws-add-label" novalidate>
+          <div class="field" style="margin-block-end:6px">
+            <label id="ws-add-label" for="ws-add-input">${bi('➕ 添加其他磁盘项目目录', '➕ Register Another Local Workspace')}</label>
+            <div class="search-row">
+              <input type="text" id="ws-add-input" name="workspace" class="hub-input" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(bi('输入项目绝对路径，如 D:\\Projects\\client-web', 'Absolute project path, e.g. /workspace/service-api or D:\\Projects\\service-api'))}" aria-describedby="ws-add-err">
+              <button type="submit" id="ws-add-btn">${bi('添加目录', 'Add Path')}</button>
+            </div>
+            <span id="ws-add-err" class="field-err" hidden>${bi('请填写有效的本地磁盘目录路径', 'Please enter a valid local directory path.')}</span>
+          </div>
+        </form>
+      </div>`;
+  }
+
+  function renderMemoryCardsHtml(nodes) {
+    if (!Array.isArray(nodes) || !nodes.length) {
+      return `<p class="field-hint" style="margin:8px 0 2px">${bi('暂无匹配的右脑记忆节点。', 'No matching associative memory nodes found.')}</p>`;
+    }
+    return nodes.map((n) => {
+      const idNum = Number(n.id) || 0;
+      const kind = n.node_kind || 'semantic';
+      const dept = n.dept_id || 'local';
+      const isSup = n.superseded_by !== null && n.superseded_by !== undefined && n.superseded_by !== '';
+      const evoBadge = isSup
+        ? `<span class="badge superseded">${bi('已淘汰', 'Superseded')} ➔ #${Number(n.superseded_by)}</span>`
+        : `<span class="badge">${bi('生效中', 'Active')}</span>`;
+      const supersedeBtn = !isSup
+        ? `<button type="button" class="btn-xs" style="margin-left:auto" data-supersede-id="${idNum}" title="${esc(bi(`创建新共识并标记替代 #${idNum}`, `Create a new consensus node superseding #${idNum}`))}">${bi('↻ 新决策替代此条', '↻ Supersede')}</button>`
+        : '';
+      const tags = Array.isArray(n.tags) && n.tags.length
+        ? `<div class="mem-tags">${n.tags.map((t) => `<span class="mem-tag">#${esc(t)}</span>`).join('')}</div>`
+        : '';
+      return `<article class="mem-card${isSup ? ' superseded' : ''}">
+        <div class="mem-head">
+          <span class="mem-id num">#${idNum}</span>
+          <span class="badge ${kind === 'semantic' ? 'semantic' : 'episodic'}">[${esc(kind)}]</span>
+          <span class="badge dept">[${esc(dept)}]</span>
+          ${evoBadge}
+          ${supersedeBtn}
+        </div>
+        <div class="mem-title">${esc(n.title || bi('(无标题)', '(Untitled)'))}</div>
+        <p class="mem-sum">${esc(n.summary || '')}</p>
+        ${tags}
+      </article>`;
+    }).join('');
+  }
+
+  function renderBrainsTab(ov) {
+    const lb = ov.left_brain || {};
+    const rb = ov.right_brain || {};
+    const rc = rb.counts || {};
+    const wsKey = normWsKey(ov.active_workspace || targetWorkspace);
+    const termState = leftTerminalMap[wsKey] || null;
+    const nodesToShow = Array.isArray(rbSearchState.nodes) ? rbSearchState.nodes : (rb.recent_nodes || []);
+
+    const lbStatusBadge = lb.initialized
+      ? `<span class="mode-badge fed">${bi('✅ 已就绪', '✅ Ready')} ${lb.version ? `· ${esc(lb.version)}` : ''}</span>`
+      : `<span class="mode-badge warn">${bi('⚠️ 未初始化', '⚠️ Not Initialized')}</span>`;
+
+    const initCallout = !lb.initialized
+      ? `<div class="relay-banner incoming" style="margin-bottom:8px">
+          <span>${bi('当前目录尚未部署三级记忆与海马体骨架', 'Three-tier memory & hippocampus scaffold not yet initialized in this workspace')}</span>
+          <button type="button" class="btn-primary" data-lb-action="left_init">${bi('🚀 一键初始化三级记忆', '🚀 Initialize 3-Tier Memory')}</button>
+        </div>`
+      : '';
+
+    const termHtml = termState
+      ? `<div class="term-wrap ${termState.ok ? 'ok' : 'err'}">
+          <div class="term-head">
+            <span>${esc(termState.title)}</span>
+            <button type="button" class="btn-xs" data-clear-term="1">${bi('收起', 'Dismiss')}</button>
+          </div>
+          <pre class="term-pre">${esc(termState.text || bi('(无输出)', '(No output)'))}</pre>
+        </div>`
+      : '';
+
+    return `
+      <div class="hub-card">
+        <div class="hub-card-head">
+          <h2 class="hub-card-title">${bi('🔵 左脑健康卡片 (确定性代码与铁律防线)', '🔵 Left Brain · Hippocampus (Deterministic Code & Rule Guards)')}</h2>
+          ${lbStatusBadge}
+        </div>
+        ${initCallout}
+        <div class="kpi-grid num">
+          <div class="kpi-box"><div class="kpi-val">${esc(lb.version || '—')}</div><div class="kpi-lbl">${bi('左脑版本', 'Engine Version')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(lb.rules_count) || 0}</div><div class="kpi-lbl">${bi('活跃/归档铁律', 'Active / Archived Rules')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(lb.neuron_count) || 0}</div><div class="kpi-lbl">${bi('核心神经元', 'Core Neurons')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(lb.guard_count) || 0}</div><div class="kpi-lbl">${bi('代码物理守卫', 'Code Guards')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(lb.symbol_count) || 0}</div><div class="kpi-lbl">${bi('海马体符号数', 'Indexed Symbols')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(lb.hippocampus_size_kb) || 0} KB</div><div class="kpi-lbl">${bi('海马体库体积', 'Hippocampus DB Size')}</div></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-lb-action="left_reindex">${bi('⚡ 重刷海马体索引', '⚡ Reindex Hippocampus')}</button>
+          <button type="button" data-lb-action="left_audit">${bi('🛡️ 运行双门禁体检', '🛡️ Run Dual-Gate Audit')}</button>
+          ${lb.initialized ? '' : `<button type="button" data-lb-action="left_init">${bi('🚀 一键初始化三级记忆', '🚀 Initialize 3-Tier Memory')}</button>`}
+        </div>
+        ${termHtml}
+      </div>
+
+      <div class="hub-card">
+        <div class="hub-card-head">
+          <h2 class="hub-card-title">${bi('🟣 右脑驾驶舱与记忆浏览器', '🟣 Right Brain · Associative Cortex & Memory Explorer')}</h2>
+          <button type="button" class="btn-primary btn-xs" id="rb-doc-reindex-btn">${bi('📄 重扫业务文稿', '📄 Reindex Docs')}</button>
+        </div>
+        <div class="kpi-grid num">
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.doc_sections) || 0}</div><div class="kpi-lbl">${bi('文稿章节', 'Doc Sections')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.doc_synapses) || 0}</div><div class="kpi-lbl">${bi('跨稿突触', 'Doc Synapses')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.semantic_nodes_active) || 0}</div><div class="kpi-lbl">${bi('高阶共识', 'Semantic Consensus')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.episodic_nodes_active) || 0}</div><div class="kpi-lbl">${bi('聊天情景卡', 'Episodic Cards')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.superseded_nodes) || 0}</div><div class="kpi-lbl">${bi('已淘汰废案', 'Superseded')}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${Number(rc.pending_embeddings) || 0}</div><div class="kpi-lbl">${bi('待补向量', 'Pending Vectors')}</div></div>
+        </div>
+
+        <details id="rb-create-details" class="hub-details">
+          <summary>${bi('✍️ 手动新增高阶语义共识', '✍️ Add Semantic Consensus Node')}</summary>
+          <form id="rb-create-form" method="POST" action="/api/hub" aria-labelledby="rb-create-heading" novalidate>
+            <span id="rb-create-heading" class="visually-hidden">${bi('手动新增高阶语义共识', 'Add Semantic Consensus Node')}</span>
+            <div class="field">
+              <label for="rb-title">${bi('共识标题', 'Consensus Title')} <span aria-hidden="true">*</span></label>
+              <input type="text" id="rb-title" name="title" class="hub-input" required placeholder="${esc(bi('如：统一采用 Stripe 订阅制计费接口', 'e.g. Standardize exponential backoff across RPC clients'))}" aria-describedby="rb-title-err">
+              <span id="rb-title-err" class="field-err" hidden>${bi('请填写高阶共识标题', 'Please enter a consensus title.')}</span>
+            </div>
+            <div class="field">
+              <label for="rb-summary">${bi('核心共识摘要', 'Core Summary')} <span aria-hidden="true">*</span></label>
+              <textarea id="rb-summary" name="summary" class="hub-textarea" rows="3" required placeholder="${esc(bi('提炼跨会话、跨部门长期生效的业务结论或架构契约…', 'Distill durable cross-session architectural decisions or team contracts…'))}" aria-describedby="rb-summary-err"></textarea>
+              <span id="rb-summary-err" class="field-err" hidden>${bi('请填写核心共识摘要内容', 'Please enter the core consensus summary.')}</span>
+            </div>
+            <div class="field">
+              <label for="rb-tags">${bi('标签 (逗号分隔)', 'Tags (comma-separated)')}</label>
+              <input type="text" id="rb-tags" name="tags" class="hub-input" placeholder="${esc(bi('如：pricing, api, release', 'e.g. architecture, api, release'))}">
+            </div>
+            <div class="field">
+              <label for="rb-supersedes">${bi('淘汰旧节点 ID (逗号分隔，可选)', 'Supersedes Node IDs (comma-separated, optional)')}</label>
+              <input type="text" id="rb-supersedes" name="supersedes_ids" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(bi('如：3, 8（旧决策将自动标为已淘汰废案）', 'e.g. 3, 8 (older decisions will be marked superseded)'))}">
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-primary" id="rb-create-btn">${bi('💾 写入右脑长期共识', '💾 Commit to Associative Memory')}</button>
+            </div>
+          </form>
+        </details>
+
+        <search>
+          <form id="rb-search-form" method="GET" action="/api/hub" aria-label="${esc(bi('右脑记忆检索', 'Search associative memory'))}">
+            <div class="field" style="margin-block-end:4px">
+              <label for="rb-search-q">${bi('右脑记忆检索与演进流', 'Associative Memory Search & Evolution Feed')}</label>
+              <div class="search-row">
+                <input type="search" id="rb-search-q" name="query" class="hub-input" value="${esc(rbSearchState.query)}" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(bi('输入关键词混合检索高阶共识与情景…', 'Hybrid search semantic consensus & episodic nodes…'))}">
+                <button type="submit" id="rb-search-btn">${bi('搜索', 'Search')}</button>
+              </div>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="rb-inc-sup" name="include_superseded"${rbSearchState.includeSuperseded ? ' checked' : ''}>
+              <label for="rb-inc-sup">${bi('含已淘汰废案', 'Include superseded')}</label>
+            </div>
+          </form>
+        </search>
+
+        <div id="rb-nodes-list" class="mem-list">${renderMemoryCardsHtml(nodesToShow)}</div>
+      </div>`;
+  }
+
+  function getEffectiveRelayObj() {
+    return (lastReport && lastReport.auto_relay) || {
+      enabled: true,
+      warn_ratio: 0.72,
+      adaptive_large_window: true,
+      current_hops: 0,
+      max_auto_hops: 5,
+      paused_hop_limit: false,
+      relay_model_mode: 'inherit',
+      relay_model: '',
+      last_resolved_model: '',
+      last_model_source: '',
+      available_models: [],
+      workspace_model_pins: [],
+      recent_jobs: [],
+    };
+  }
+
+  function renderRelayLiveStatusHtml(ar) {
+    const enabled = ar.enabled !== false;
+    const curHops = Number(ar.current_hops) || 0;
+    const maxHops = Number(ar.max_auto_hops) || 5;
+    const paused = Boolean(ar.paused_hop_limit);
+    const hopPill = paused
+      ? `<span class="relay-hop paused num">${esc(bi(`⏸ 已触发熔断 ${curHops}/${maxHops}`, `⏸ Hop Limit Reached ${curHops}/${maxHops}`))}</span>`
+      : `<span class="relay-hop num">${esc(bi(`当前连续跳数 Hop ${curHops}/${maxHops}`, `Consecutive Hops ${curHops}/${maxHops}`))}</span>`;
+    return `<div class="relay-bar" style="margin-bottom:8px;flex-wrap:wrap;row-gap:4px">
+      <span class="relay-title">${bi('总开关状态', 'Master Relay')}</span>
+      ${hopPill}
+      <span class="relay-hop num">${esc(formatWatermarkSummary(ar))}</span>
+      <span class="relay-hop num">${esc(formatRelayModelPolicyBadge(ar))}</span>
+      <button type="button" class="relay-pill${enabled ? ' on' : ''}" id="hub-relay-toggle" aria-pressed="${enabled ? 'true' : 'false'}">
+        <span class="relay-dot" aria-hidden="true"></span>${enabled ? bi('已开启', 'ON') : bi('已关闭', 'OFF')}
+      </button>
+    </div>`;
+  }
+
+  function renderRecentJobsHtml(ar) {
+    const jobs = Array.isArray(ar && ar.recent_jobs) ? ar.recent_jobs : [];
+    if (!jobs.length) {
+      return `<p class="field-hint" style="margin:6px 0 0">${bi('暂无自动接力跨窗历史记录。', 'No cross-window auto-relay jobs recorded yet.')}</p>`;
+    }
+    const fallbackMax = Number(ar && ar.max_auto_hops) || 5;
+    const avail = (ar && ar.available_models) || [];
+    return jobs.map((j) => {
+      const hopStr = `Hop #${Number(j.hopIndex) || 1}/${Number(j.maxHops) || fallbackMax}`;
+      const st = String(j.status || 'pending');
+      const stBadge = (st === 'spawned' || st === 'completed' || st === 'done')
+        ? `<span class="badge">✅ ${esc(st)}</span>`
+        : (st === 'failed'
+          ? `<span class="badge superseded">${bi('❌ 失败', '❌ failed')}</span>`
+          : `<span class="badge handover">⏳ ${esc(st)}</span>`);
+      const copyTarget = j.targetConversationId || j.title || '';
+      const copyBtn = copyTarget
+        ? `<button type="button" class="btn-xs" style="margin-left:auto" data-copy-relay-id="${esc(copyTarget)}">${bi('📋 复制新窗口 ID', '📋 Copy Target ID')}</button>`
+        : '';
+      const modelTag = j.model ? ` <span class="dim">[${bi('模型', 'Model')}: ${esc(formatRelayModelLabel(j.model, avail))}]</span>` : '';
+      const errLine = j.error ? `<div class="field-err">${bi('错误', 'Error')}: ${esc(j.error)}</div>` : '';
+      return `<div class="job-item num">
+        <div class="job-head">
+          <span class="dim">${esc(fmtTimeShort(j.createdAt))}</span>
+          <span class="relay-hop">${esc(hopStr)}</span>
+          ${stBadge}
+          ${copyBtn}
+        </div>
+        <div class="job-title">${esc(j.title || j.targetConversationId || 'Auto-Relay Session')}${modelTag}</div>
+        ${errLine}
+      </div>`;
+    }).join('');
+  }
+
+  function sanitizeEmbeddingFormForProvider(prov, modelEl, baseEl, keepAliveEl) {
+    const p = String(prov || '').trim().toLowerCase();
+    const curModel = modelEl ? String(modelEl.value || '').trim() : '';
+    const curBase = baseEl ? String(baseEl.value || '').trim() : '';
+    const curKeepAlive = keepAliveEl ? String(keepAliveEl.value || '').trim() : '';
+    const lowerModel = curModel.toLowerCase();
+    const lowerBase = curBase.toLowerCase();
+
+    const isLoopbackOrOllamaBase = (u) => (
+      u.includes(':11434') ||
+      /(?:^|\/\/)(?:127\.0\.0\.1|localhost|\[?::1\]?)(?::\d+)?(?:\/|$)/i.test(u)
+    );
+
+    if (p === 'gemini') {
+      if (
+        baseEl &&
+        (!curBase ||
+          isLoopbackOrOllamaBase(lowerBase) ||
+          lowerBase.includes('siliconflow') ||
+          lowerBase.includes('api.openai.com'))
+      ) {
+        baseEl.value = 'https://generativelanguage.googleapis.com/v1beta';
+      }
+      if (
+        modelEl &&
+        (!curModel ||
+          curModel.includes(':') ||
+          lowerModel.includes('bge-m3') ||
+          lowerModel.includes('nomic-embed') ||
+          lowerModel.includes('mxbai-embed') ||
+          lowerModel.includes('text-embedding-3') ||
+          lowerModel.includes('baai/'))
+      ) {
+        modelEl.value = 'gemini-embedding-001';
+      }
+      return;
+    }
+
+    if (p === 'ollama') {
+      if (
+        baseEl &&
+        (!curBase ||
+          lowerBase.includes('googleapis.com') ||
+          lowerBase.includes('siliconflow') ||
+          lowerBase.includes('api.openai.com'))
+      ) {
+        baseEl.value = 'http://127.0.0.1:11434';
+      }
+      if (
+        modelEl &&
+        (!curModel ||
+          lowerModel.includes('gemini-') ||
+          lowerModel.includes('baai/') ||
+          lowerModel.includes('text-embedding-'))
+      ) {
+        modelEl.value = 'qwen3-embedding:4b';
+      }
+      if (keepAliveEl && !curKeepAlive) {
+        keepAliveEl.value = '3m';
+      }
+      return;
+    }
+
+    if (p === 'openai') {
+      if (baseEl && (lowerBase.includes(':11434') || lowerBase.includes('googleapis.com'))) {
+        baseEl.value = '';
+      }
+      if (modelEl && (lowerModel.includes('gemini-') || curModel.includes(':'))) {
+        modelEl.value = '';
+      }
+      return;
+    }
+
+    if (p === 'auto') {
+      if (baseEl && lowerBase.includes(':11434')) {
+        baseEl.value = '';
+      }
+      if (
+        modelEl &&
+        (curModel.includes(':') ||
+          lowerModel.includes('qwen3-embedding') ||
+          lowerModel.includes('nomic-embed') ||
+          lowerModel.includes('mxbai-embed'))
+      ) {
+        modelEl.value = '';
+      }
+    }
+  }
+
+  function buildEmbedPingBannerState(res, secretToScrub = '') {
+    const _bi = (typeof bi === 'function') ? bi : ((z) => z);
+    const isEn = _bi('zh', 'en') === 'en';
+    const scrub = (s) => {
+      const str = String(s == null ? '' : s);
+      return secretToScrub ? str.split(secretToScrub).join('***') : str;
+    };
+    const r = (res && typeof res === 'object') ? res : {};
+    const provider = scrub(r.effective_provider || r.provider || '').trim();
+    const model = scrub(r.model || r.model_tag || '').trim();
+    const baseUrl = scrub(r.base_url || '').trim();
+    const dim = Number(r.dim) || 0;
+    const latencyMs = r.latency_ms != null && Number.isFinite(Number(r.latency_ms)) ? Number(r.latency_ms) : 0;
+    const httpStatus = Number(r.http_status) || 0;
+    const errorKind = scrub(r.error_kind || '').trim();
+
+    if (r.ok) {
+      const liveHint = r.live_form_used
+        ? _bi('（实时表单 · 未改动磁盘配置）', ' (live form · disk config unchanged)')
+        : '';
+      const rawOkMsg = scrub(r.message || '').trim();
+      const okZeroMsg = isEn
+        ? ((rawOkMsg && !/[\u4e00-\u9fff]/.test(rawOkMsg))
+          ? rawOkMsg
+          : ((provider === 'local_idf' || errorKind === 'local_only')
+            ? 'Local IDF mode ready (offline, zero network overhead)'
+            : 'Local IDF mode ready'))
+        : (rawOkMsg || _bi('本地词频模式已就绪', 'Local IDF mode ready'));
+      const okPassLabel = _bi('✅ 验活通过', '✅ Ping passed');
+      const title = dim > 0
+        ? `${okPassLabel}${liveHint}`
+        : `✅ ${okZeroMsg}`;
+      const toastParts = [
+        dim > 0 ? okPassLabel : `✅ ${okZeroMsg}`,
+        provider || 'auto',
+      ];
+      if (model) toastParts.push(model);
+      if (baseUrl) toastParts.push(baseUrl);
+      if (dim > 0) toastParts.push(`dim=${dim}`);
+      toastParts.push(`${latencyMs} ms`);
+      return {
+        ok: true,
+        title,
+        toastText: toastParts.join(' · '),
+        provider,
+        model,
+        baseUrl,
+        dim,
+        latencyMs,
+        httpStatus,
+        errorKind: '',
+      };
+    }
+
+    const kindHints = {
+      service_unreachable: _bi('本地服务未启动或端口不可达', 'Local service is not running or port is unreachable'),
+      auth_error: _bi('API Key 无效或无权限', 'Invalid API key or insufficient permissions'),
+      timeout: _bi('请求超时', 'Request timed out'),
+      model_not_found: _bi('模型不存在或尚未拉取', 'Model not found or not pulled locally yet'),
+      rate_limited: _bi('请求频率超限或配额不足', 'Rate limited or quota exceeded'),
+      local_only: _bi('当前处于纯本地词频模式（未启用远程向量）', 'Local IDF mode active (no remote embedding provider)'),
+    };
+    const rawMsg = scrub(r.message || r.error || '').replace(/^⚠️\s*/, '').trim();
+    const fallbackHint = kindHints[errorKind] || _bi('远程向量不可用', 'Remote embedding endpoint unavailable');
+    const reason = isEn
+      ? ((rawMsg && !/[\u4e00-\u9fff]/.test(rawMsg)) ? rawMsg : fallbackHint)
+      : (rawMsg || fallbackHint);
+    const tagPrefixParts = [];
+    if (httpStatus > 0) tagPrefixParts.push(`HTTP ${httpStatus}`);
+    if (errorKind) tagPrefixParts.push(errorKind);
+    const prefix = tagPrefixParts.length ? `[${tagPrefixParts.join(' · ')}] ` : '';
+    const title = `⚠️ ${prefix}${reason}`;
+    const toastParts = [title];
+    if (provider) toastParts.push(provider);
+    if (model) toastParts.push(model);
+    if (baseUrl) toastParts.push(baseUrl);
+    return {
+      ok: false,
+      title,
+      toastText: toastParts.join(' · '),
+      provider,
+      model,
+      baseUrl,
+      dim,
+      latencyMs,
+      httpStatus,
+      errorKind,
+    };
+  }
+
+  function renderPingBannerHtml(state) {
+    if (!state) return '';
+    const _bi = (typeof bi === 'function') ? bi : ((z) => z);
+    if (typeof state.text === 'string' && !state.title) {
+      return `<div class="ping-banner ${state.ok ? 'ok' : 'warn'}">${esc(state.text)}</div>`;
+    }
+    const metaParts = [];
+    if (!state.ok) {
+      if (state.httpStatus > 0) metaParts.push(`HTTP ${state.httpStatus}`);
+      if (state.errorKind) metaParts.push(state.errorKind);
+    }
+    if (state.provider) metaParts.push(`${_bi('驱动源', 'Provider')}: ${state.provider}`);
+    if (state.model) metaParts.push(`${_bi('模型', 'Model')}: ${state.model}`);
+    if (state.baseUrl) metaParts.push(`${_bi('地址', 'Endpoint')}: ${state.baseUrl}`);
+    if (state.ok) {
+      metaParts.push(`${_bi('维度', 'Dims')}: ${Number(state.dim) || 0}d`);
+    }
+    if (state.latencyMs != null) {
+      metaParts.push(`${_bi('耗时', 'Latency')}: ${state.latencyMs} ms`);
+    }
+    const metaHtml = metaParts.length
+      ? `<div class="dim" style="margin-top:3px;word-break:break-all">${esc(metaParts.join(' · '))}</div>`
+      : '';
+    return `<div class="ping-banner ${state.ok ? 'ok' : 'warn'}"><div>${esc(state.title || '')}</div>${metaHtml}</div>`;
+  }
+
+  function renderSettingsTab(ov) {
+    const emb = (ov && ov.embedding) || {};
+    const cfgProv = emb.configured_provider || emb.provider || 'auto';
+    const effProv = emb.effective_provider || 'local_idf';
+    const modelVal = emb.configured_model || emb.model || '';
+    const baseVal = emb.configured_base_url || emb.base_url || '';
+    const keepAliveVal = emb.configured_keep_alive || emb.keep_alive || '';
+    const autoBackfill = emb.auto_backfill !== false;
+    const keyPlaceholder = emb.has_key && emb.masked_key
+      ? bi(`已配置: ${emb.masked_key}（留空保存将保留原密钥）`, `Configured: ${emb.masked_key} (leave blank to keep existing key)`)
+      : bi('未配置密钥（输入 API Key 后点击保存；本地 Ollama 免密钥）', 'No key set (enter API key and save; local Ollama needs no key)');
+
+    const pingHtml = pingBannerState
+      ? renderPingBannerHtml(pingBannerState)
+      : '';
+
+    const ar = getEffectiveRelayObj();
+    const maxHops = Number(ar.max_auto_hops) || 5;
+    const warnPct = Math.round(normalizeUiWarnRatio(ar.warn_ratio) * 100);
+    const adaptiveLargeWin = ar.adaptive_large_window !== false;
+    const curWsPath = (ov && ov.active_workspace) || targetWorkspace || workspace || '';
+    const curWsName = shortWsLabel(curWsPath);
+    const curModelMode = ar.relay_model_mode || 'inherit';
+    const curPinnedModel = curModelMode === 'pinned' ? (ar.relay_model || '') : '';
+    const modelOpts = buildRelayModelOptionsHtml(ar, curPinnedModel);
+
+    return `
+      <div class="hub-card">
+        <div class="hub-card-head">
+          <h2 id="emb-card-title" class="hub-card-title">${bi('🟣 右脑向量模型配置（本机全局共用）', '🟣 Right-Brain Embedding Model (Global)')}</h2>
+          <span class="mode-badge${effProv !== 'local_idf' ? ' fed' : ''}">${bi('生效', 'Active')}: ${esc(effProv)}</span>
+        </div>
+        <p class="field-hint" style="margin:0 0 8px;line-height:1.45">${bi('仅用于右脑语义/聊天/文稿检索（左脑代码引擎无需向量）；一次保存，本机所有项目工作区自动共用。', 'Used only for right-brain semantic, episodic, and document retrieval (the left-brain code engine needs no embeddings). Saved once and shared across all local workspaces.')}</p>
+        <div class="sub-label">${bi('一键预设模板：', 'Quick Presets:')}</div>
+        <div class="pill-list" role="group" aria-label="${esc(bi('向量模型一键预设', 'Embedding model quick presets'))}">
+          <button type="button" class="preset-pill" data-emb-preset="ollama">${bi('🚀 本地显卡 Ollama 2560d', '🚀 Local GPU Ollama 2560d')}</button>
+          <button type="button" class="preset-pill" data-emb-preset="gemini">${bi('✨ Google AI Studio 免费 768d', '✨ Google AI Studio Free 768d')}</button>
+          <button type="button" class="preset-pill" data-emb-preset="siliconflow">${bi('⚡ 硅基流动免费 bge-m3 1024d', '⚡ SiliconFlow Free bge-m3 1024d')}</button>
+          <button type="button" class="preset-pill" data-emb-preset="local_idf">${bi('🏠 纯本地免配置 IDF', '🏠 Pure Local Zero-Config IDF')}</button>
+        </div>
+        <form id="emb-form" method="POST" action="/api/hub" aria-labelledby="emb-card-title" novalidate>
+          <div class="field">
+            <label for="emb-provider">${bi('驱动源 (Provider)', 'Provider')}</label>
+            <select id="emb-provider" name="provider" class="hub-select">
+              <option value="auto"${cfgProv === 'auto' ? ' selected' : ''}>${bi('auto — 自动探测 (优先云端/已配引擎，否则本地 IDF)', 'auto — Auto-detect (prefer configured provider, fallback to local IDF)')}</option>
+              <option value="gemini"${cfgProv === 'gemini' ? ' selected' : ''}>${bi('gemini — Google Gemini Embedding', 'gemini — Google Gemini Embedding')}</option>
+              <option value="openai"${cfgProv === 'openai' ? ' selected' : ''}>${bi('openai — OpenAI 兼容接口 (硅基流动 / DeepSeek / 通用 v1)', 'openai — OpenAI-Compatible API (SiliconFlow / generic v1)')}</option>
+              <option value="ollama"${cfgProv === 'ollama' ? ' selected' : ''}>${bi('ollama — 本地 Ollama GPU 向量引擎 (2560d 免密钥)', 'ollama — Local Ollama GPU Engine (2560d, no key required)')}</option>
+              <option value="local_idf"${cfgProv === 'local_idf' ? ' selected' : ''}>${bi('local_idf — 纯本地免配置词频锚点 (离线零网络开销)', 'local_idf — Pure Local IDF Fallback (offline, zero network overhead)')}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="emb-model">${bi('模型名称 (Model)', 'Model')}</label>
+            <input type="text" id="emb-model" name="model" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" value="${esc(modelVal)}" placeholder="${esc(bi('如 gemini-embedding-001 / qwen3-embedding:4b / BAAI/bge-m3', 'e.g. gemini-embedding-001 / qwen3-embedding:4b / BAAI/bge-m3'))}">
+          </div>
+          <div class="field">
+            <label for="emb-base-url">${bi('接口地址 (Base URL)', 'Base URL')}</label>
+            <input type="url" id="emb-base-url" name="base_url" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" value="${esc(baseVal)}" placeholder="${esc(bi('如 https://generativelanguage.googleapis.com/v1beta 或 http://127.0.0.1:11434', 'e.g. https://generativelanguage.googleapis.com/v1beta or http://127.0.0.1:11434'))}">
+          </div>
+          <div class="field">
+            <label for="emb-api-key">API Key</label>
+            <div class="pwd-row">
+              <input type="password" id="emb-api-key" name="api_key" class="hub-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(keyPlaceholder)}">
+              <button type="button" id="emb-toggle-key" aria-pressed="false" title="${esc(bi('显示或隐藏已输入的密钥文本', 'Show or hide API key'))}">👁</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="emb-keep-alive">${bi('显存驻留时长 (Keep Alive，可选)', 'VRAM Keep-Alive (optional)')}</label>
+            <input type="text" id="emb-keep-alive" name="keep_alive" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" value="${esc(keepAliveVal)}" placeholder="${esc(bi('3m（仅 Ollama 生效，闲置自动释放显存）', '3m (Ollama only; auto-unloads VRAM when idle)'))}">
+          </div>
+          <label class="check-row" for="emb-auto-backfill" style="align-items:flex-start;margin:6px 0 10px;line-height:1.42">
+            <input type="checkbox" id="emb-auto-backfill" name="auto_backfill"${autoBackfill ? ' checked' : ''} style="margin-top:2px">
+            <span>${bi('开启后台空闲自动静默补算向量（对话停机 15s 后自动攒批清零 + 每 5 分钟兜底巡检，零卡顿）', 'Enable silent background vector backfill (auto-batches after 15s idle + 5-min sweep, zero UI lag)')}</span>
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="emb-save-btn">${bi('💾 保存向量配置', '💾 Save Config')}</button>
+            <button type="button" id="emb-ping-btn">${bi('📡 真实联网 Ping 验活', '📡 Live Ping Test')}</button>
+            <button type="button" id="emb-backfill-btn">${bi('🔄 一键补算待处理向量', '🔄 Backfill Pending')}</button>
+            <button type="button" class="btn-danger${clearKeyArmed ? ' confirming' : ''}" id="emb-clear-key-btn">${clearKeyArmed ? bi('⚠️ 确认清空密钥？', '⚠️ Confirm Clear Key?') : bi('🗑️ 清空密钥', '🗑️ Clear Key')}</button>
+          </div>
+        </form>
+        <div id="emb-ping-slot">${pingHtml}</div>
+      </div>
+
+      <div class="hub-card" id="relay-settings-card">
+        <div class="hub-card-head">
+          <h2 id="relay-adv-title" class="hub-card-title">${bi('🔗 256k/512k 自动跨窗续航高级设置', '🔗 Auto-Relay Continuity Settings (256k / 512k)')}</h2>
+        </div>
+        <div id="hub-relay-live-slot">${renderRelayLiveStatusHtml(ar)}</div>
+        <form id="relay-hops-form" method="POST" action="/api/relay-config" aria-labelledby="relay-adv-title" novalidate>
+          <div class="field">
+            <label for="relay-max-hops">${bi('最大连续自动换窗跳数上限 (1~100)', 'Max Consecutive Auto-Relay Hops (1–100)')}</label>
+            <div class="search-row hops-row">
+              <input type="number" id="relay-max-hops" name="max_auto_hops" class="hub-input num" min="1" max="100" step="1" required value="${maxHops}" aria-describedby="relay-hops-err">
+              <button type="submit" class="btn-primary" id="relay-save-hops-btn">${bi('保存上限', 'Save Limit')}</button>
+              <button type="button" id="hub-relay-reset-btn">${bi('重置当前工作区跳数', 'Reset Workspace Hops')}</button>
+            </div>
+            <span id="relay-hops-err" class="field-err" hidden>${bi('请输入 1 至 100 之间的整数跳数上限', 'Please enter an integer hop limit between 1 and 100.')}</span>
+          </div>
+        </form>
+        <form id="relay-watermark-form" method="POST" action="/api/relay-config" aria-labelledby="relay-adv-title" novalidate style="margin-top:8px">
+          <div class="field">
+            <label for="setWarnRatioSlider">${bi('换窗与水位预警红线滑块 (45% ~ 85%)', 'Relay & Watermark Threshold (45% – 85%)')}</label>
+            <div class="wm-row">
+              <input type="range" id="setWarnRatioSlider" name="warn_ratio_pct" class="wm-slider" min="45" max="85" step="1" value="${warnPct}">
+              <span id="setWarnRatioBadge" class="mode-badge fed num">${warnPct}%</span>
+              <button type="submit" class="btn-primary" id="relay-save-wm-btn">${bi('保存水位', 'Save Watermark')}</button>
+            </div>
+          </div>
+          <label class="check-row" for="setAdaptiveLargeWin" style="align-items:flex-start;margin:6px 0 4px;line-height:1.42">
+            <input type="checkbox" id="setAdaptiveLargeWin" name="adaptive_large_window"${adaptiveLargeWin ? ' checked' : ''} style="margin-top:2px;flex-shrink:0">
+            <span>${bi('大窗口模型（<code>&gt;=450k</code>，如 <code>512k</code> Carbon / <code>840k</code> Opus）智能提前换窗：勾选时自动将大窗口有效触发水位压制在 <code>&lt;= 62%</code>（约 <code>~317k/512k</code>，避开 <code>&gt;300k</code> 长上下文降智区并留足收尾空间）', 'Adaptive early relay for large-window models (<code>&gt;=450k</code>, e.g. <code>512k</code> / <code>840k+</code>): caps effective trigger watermark at <code>&lt;= 62%</code> (~<code>317k/512k</code>) to avoid <code>&gt;300k</code> long-context degradation and reserve handover headroom')}</span>
+          </label>
+          <p class="field-hint" style="margin:2px 0 6px;line-height:1.42">${bi('💡 自动换窗与手动换窗预警同源生效，且全程受海马体按需切片与在途突触保护。', '💡 Shared by both automatic and manual relay alerts, continuously guarded by hippocampus slicing and in-flight synapse protection.')}</p>
+        </form>
+        <form id="relay-model-form" method="POST" action="/api/relay-config" aria-labelledby="relay-adv-title" novalidate style="margin-top:10px">
+          <div class="field">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+              <label for="relay-model-mode" style="margin:0">${bi('当前工作区接力模型策略（按工作区独立生效）', 'Workspace Relay Model Policy (Scoped Per Workspace)')}</label>
+              <span id="relay-model-ws-badge" class="mode-badge fed" title="${esc(curWsPath)}">📁 ${esc(curWsName)}</span>
+            </div>
+            <select id="relay-model-mode" name="relay_model_mode" class="hub-select">
+              <option value="inherit"${curModelMode === 'inherit' ? ' selected' : ''}>${bi('🔄 自动继承前窗模型（推荐·默认）', '🔄 Inherit Previous Window Model (Recommended · Default)')}</option>
+              <option value="pinned"${curModelMode === 'pinned' ? ' selected' : ''}>${bi('🔒 锁定当前工作区指定模型', '🔒 Pin Specific Model for This Workspace')}</option>
+              <option value="system"${curModelMode === 'system' ? ' selected' : ''}>${bi('⚙️ 跟随反重力系统默认', '⚙️ Follow Host System Default')}</option>
+            </select>
+          </div>
+          <div id="relay-model-picker-wrap" class="field" style="${curModelMode === 'pinned' ? '' : 'display:none'}">
+            <label for="relay-model-select">${bi('指定锁定模型', 'Pinned Model')}</label>
+            <select id="relay-model-select" name="relay_model_select" class="hub-select">
+              ${modelOpts.optionsHtml}
+            </select>
+            <input type="text" id="relay-model-custom" name="relay_model_custom" class="hub-input" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(bi('输入精确模型 ID，如 gemini-4-carbon-high', 'Enter exact model ID, e.g. gemini-2.5-pro'))}" value="${esc(modelOpts.customVal)}" style="margin-top:6px;${modelOpts.selectVal === '__custom__' ? '' : 'display:none'}">
+          </div>
+          <div class="btn-row" style="margin-top:6px">
+            <button type="submit" class="btn-primary" id="relay-save-model-btn">${bi('保存工作区模型', 'Save Workspace Model')}</button>
+          </div>
+          <div id="relay-model-err" class="form-err field-err" hidden></div>
+          <div id="relay-model-meta-slot">${renderRelayModelMetaHtml(ar)}</div>
+        </form>
+        <div class="sub-label" style="margin-top:6px">${bi('最近自动接力历史列表 (recent_jobs)：', 'Recent Auto-Relay History (recent_jobs):')}</div>
+        <div id="hub-relay-jobs-slot" class="job-list">${renderRecentJobsHtml(ar)}</div>
+      </div>`;
+  }
+
+  const HUB_TAB_RENDERERS = {
+    federation: renderFederationTab,
+    brains: renderBrainsTab,
+    settings: renderSettingsTab,
+  };
+
+  function renderActiveHubTab() {
+    if (!hubOverview || activeTab === 'context') return;
+    syncWsBarHeader();
+    const fn = HUB_TAB_RENDERERS[activeTab];
+    if (fn) {
+      clearKeyArmed = false;
+      hubBody.innerHTML = fn(hubOverview);
+    }
+  }
+
+  function syncSettingsRelayOnly() {
+    if (activeTab !== 'settings') return;
+    const ar = getEffectiveRelayObj();
+    const liveSlot = document.getElementById('hub-relay-live-slot');
+    if (liveSlot) liveSlot.innerHTML = renderRelayLiveStatusHtml(ar);
+    const jobsSlot = document.getElementById('hub-relay-jobs-slot');
+    if (jobsSlot) jobsSlot.innerHTML = renderRecentJobsHtml(ar);
+    const hopsInput = document.getElementById('relay-max-hops');
+    if (hopsInput && document.activeElement !== hopsInput && ar.max_auto_hops) {
+      hopsInput.value = String(ar.max_auto_hops);
+    }
+    const wmSlider = document.getElementById('setWarnRatioSlider');
+    const wmBadge = document.getElementById('setWarnRatioBadge');
+    if (wmSlider && document.activeElement !== wmSlider && wmSlider.dataset.dirty !== '1') {
+      const pct = Math.round(normalizeUiWarnRatio(ar.warn_ratio) * 100);
+      wmSlider.value = String(pct);
+      if (wmBadge) wmBadge.textContent = `${pct}%`;
+    }
+    const wmCheck = document.getElementById('setAdaptiveLargeWin');
+    if (wmCheck && document.activeElement !== wmCheck && wmCheck.dataset.dirty !== '1') {
+      wmCheck.checked = ar.adaptive_large_window !== false;
+    }
+    const modeSel = document.getElementById('relay-model-mode');
+    const pickerWrap = document.getElementById('relay-model-picker-wrap');
+    const modelSel = document.getElementById('relay-model-select');
+    const customInput = document.getElementById('relay-model-custom');
+    const modelMetaSlot = document.getElementById('relay-model-meta-slot');
+    if (modelMetaSlot) modelMetaSlot.innerHTML = renderRelayModelMetaHtml(ar);
+    const wsBadge = document.getElementById('relay-model-ws-badge');
+    if (wsBadge) {
+      const wsPathNow = (hubOverview && hubOverview.active_workspace) || targetWorkspace || workspace || '';
+      wsBadge.textContent = `📁 ${shortWsLabel(wsPathNow)}`;
+      wsBadge.title = wsPathNow;
+    }
+    const modelControlsBusy = (
+      (modeSel && (document.activeElement === modeSel || modeSel.dataset.dirty === '1'))
+      || (modelSel && (document.activeElement === modelSel || modelSel.dataset.dirty === '1'))
+      || (customInput && (document.activeElement === customInput || customInput.dataset.dirty === '1'))
+    );
+    if (modeSel && !modelControlsBusy) {
+      const nextMode = ar.relay_model_mode || 'inherit';
+      modeSel.value = nextMode;
+      if (pickerWrap) pickerWrap.style.display = nextMode === 'pinned' ? '' : 'none';
+      if (modelSel) {
+        const nextPin = nextMode === 'pinned' ? (ar.relay_model || '') : '';
+        const built = buildRelayModelOptionsHtml(ar, nextPin);
+        modelSel.innerHTML = built.optionsHtml;
+        modelSel.value = built.selectVal;
+        if (customInput) {
+          customInput.value = built.customVal;
+          customInput.style.display = built.selectVal === '__custom__' ? '' : 'none';
+        }
+      }
+    }
+  }
+
+  function setFieldError(inputEl, errId, hasError) {
+    if (!inputEl) return;
+    if (hasError) {
+      inputEl.setAttribute('aria-invalid', 'true');
+    } else {
+      inputEl.removeAttribute('aria-invalid');
+    }
+    if (errId) {
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.hidden = !hasError;
+    }
+  }
+
+  /* Clear field errors on input & validate edited required fields on blur (modern-web-guidance: forms) */
+  hubBody.addEventListener('input', (ev) => {
+    const el = ev.target;
+    if (!(el instanceof HTMLElement)) return;
+    if (el.hasAttribute('aria-invalid')) {
+      setFieldError(el, el.getAttribute('aria-describedby'), false);
+    }
+    if (el.id === 'setWarnRatioSlider' && el instanceof HTMLInputElement) {
+      el.dataset.dirty = '1';
+      const wmBadge = document.getElementById('setWarnRatioBadge');
+      if (wmBadge) wmBadge.textContent = `${el.value}%`;
+    }
+    if (el.id === 'relay-model-custom' && el instanceof HTMLInputElement) {
+      el.dataset.dirty = '1';
+      const errEl = document.getElementById('relay-model-err');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+  });
+
+  hubBody.addEventListener('focusout', (ev) => {
+    const el = ev.target;
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+    if (el.required && el.dataset.dirty === '1' && !el.value.trim()) {
+      setFieldError(el, el.getAttribute('aria-describedby'), true);
+    }
+  });
+
+  hubBody.addEventListener('change', async (ev) => {
+    const el = ev.target;
+    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+      el.dataset.dirty = '1';
+    }
+    if (el && el.id === 'relay-model-mode') {
+      const pickerWrap = document.getElementById('relay-model-picker-wrap');
+      if (pickerWrap) pickerWrap.style.display = el.value === 'pinned' ? '' : 'none';
+      const errEl = document.getElementById('relay-model-err');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+    if (el && el.id === 'relay-model-select') {
+      const customInput = document.getElementById('relay-model-custom');
+      if (customInput) {
+        const isCustom = el.value === '__custom__';
+        customInput.style.display = isCustom ? '' : 'none';
+        if (isCustom) customInput.focus();
+      }
+      const errEl = document.getElementById('relay-model-err');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+    if (el && el.id === 'rb-inc-sup') {
+      rbSearchState.includeSuperseded = Boolean(el.checked);
+      await executeMemorySearch();
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'emb-provider') {
+      sanitizeEmbeddingFormForProvider(
+        e.target.value,
+        document.getElementById('emb-model'),
+        document.getElementById('emb-base-url'),
+        document.getElementById('emb-keep-alive'),
+      );
+    }
+  });
+
+  async function executeMemorySearch() {
+    const qInput = document.getElementById('rb-search-q');
+    const supCheck = document.getElementById('rb-inc-sup');
+    const searchBtn = document.getElementById('rb-search-btn');
+    const query = qInput ? qInput.value.trim() : rbSearchState.query;
+    const includeSup = supCheck ? Boolean(supCheck.checked) : rbSearchState.includeSuperseded;
+    rbSearchState.query = query;
+    rbSearchState.includeSuperseded = includeSup;
+    if (searchBtn) searchBtn.disabled = true;
+    try {
+      const res = await doHub('memory_search', {
+        workspace: targetWorkspace || workspace,
+        query,
+        include_superseded: includeSup,
+      });
+      if (res && res.ok) {
+        rbSearchState.wsKey = normWsKey(targetWorkspace || workspace);
+        rbSearchState.nodes = Array.isArray(res.nodes) ? res.nodes : [];
+        const listEl = document.getElementById('rb-nodes-list');
+        if (listEl) listEl.innerHTML = renderMemoryCardsHtml(rbSearchState.nodes);
+      } else {
+        showToast(
+          bi(
+            `⚠️ 检索失败: ${(res && res.error) || '未知错误'}`,
+            `⚠️ Search failed: ${(res && res.error) || 'Unknown error'}`
+          ),
+          'err'
+        );
+      }
+    } catch (err) {
+      showToast(
+        bi(
+          `⚠️ 检索异常: ${err.message || String(err)}`,
+          `⚠️ Search error: ${err.message || String(err)}`
+        ),
+        'err'
+      );
+    } finally {
+      if (searchBtn) searchBtn.disabled = false;
+    }
+  }
+
+  hubBody.addEventListener('submit', async (ev) => {
+    const form = ev.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    ev.preventDefault();
+
+    if (form.id === 'fed-bind-form') {
+      const projInput = document.getElementById('fed-project-id');
+      const deptInput = document.getElementById('fed-dept-id');
+      const roleSelect = document.getElementById('fedBindRole');
+      const submitBtn = document.getElementById('fed-bind-btn');
+      const projVal = projInput ? projInput.value.trim() : '';
+      const roleVal = roleSelect ? roleSelect.value : undefined;
+      if (!projVal) {
+        setFieldError(projInput, 'fed-proj-err', true);
+        if (projInput) projInput.focus();
+        return;
+      }
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await doHub('federation_bind', {
+          workspace: targetWorkspace || workspace,
+          project_id: projVal,
+          dept_id: deptInput ? deptInput.value.trim() : '',
+          role: roleVal,
+        });
+        if (res && res.ok) {
+          const roleBadge = formatFedRoleBadge(roleVal || (res.scope && res.scope.role));
+          showToast(
+            bi(
+              `✅ 已绑定至联邦群 ${projVal} (${roleBadge})`,
+              `✅ Bound to federation group ${projVal} (${roleBadge})`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 绑定失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Bind failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'ws-add-form') {
+      const wsInput = document.getElementById('ws-add-input');
+      const addBtn = document.getElementById('ws-add-btn');
+      const rawPath = wsInput ? wsInput.value.trim() : '';
+      if (!rawPath) {
+        setFieldError(wsInput, 'ws-add-err', true);
+        if (wsInput) wsInput.focus();
+        return;
+      }
+      if (addBtn) addBtn.disabled = true;
+      try {
+        const res = await doHub('workspace_add', {
+          workspace: rawPath,
+          active_workspace: targetWorkspace || workspace,
+        });
+        if (res && res.ok) {
+          showToast(
+            bi(
+              `✅ 已纳入受管工作区: ${res.workspace || rawPath}`,
+              `✅ Added managed workspace: ${res.workspace || rawPath}`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || res.workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 添加目录失败: ${(res && res.error) || '路径无效'}`,
+              `⚠️ Failed to add workspace: ${(res && res.error) || 'Invalid path'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (addBtn) addBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'rb-create-form') {
+      const titleInput = document.getElementById('rb-title');
+      const sumInput = document.getElementById('rb-summary');
+      const tagsInput = document.getElementById('rb-tags');
+      const supInput = document.getElementById('rb-supersedes');
+      const createBtn = document.getElementById('rb-create-btn');
+      const titleVal = titleInput ? titleInput.value.trim() : '';
+      const sumVal = sumInput ? sumInput.value.trim() : '';
+      let firstInvalid = null;
+      if (!titleVal) {
+        setFieldError(titleInput, 'rb-title-err', true);
+        firstInvalid = firstInvalid || titleInput;
+      }
+      if (!sumVal) {
+        setFieldError(sumInput, 'rb-summary-err', true);
+        firstInvalid = firstInvalid || sumInput;
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      if (createBtn) createBtn.disabled = true;
+      try {
+        const res = await doHub('memory_create', {
+          workspace: targetWorkspace || workspace,
+          title: titleVal,
+          summary: sumVal,
+          tags: tagsInput ? tagsInput.value.trim() : '',
+          supersedes_ids: supInput ? supInput.value.trim() : '',
+        });
+        if (res && res.ok) {
+          const newId = res.node_id || res.id || '';
+          showToast(
+            bi(
+              `✅ 已写入高阶语义共识${newId ? ` #${newId}` : ''}`,
+              `✅ Semantic consensus saved${newId ? ` #${newId}` : ''}`
+            ),
+            'ok'
+          );
+          rbSearchState.nodes = null;
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 写入失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Write failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (createBtn) createBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'rb-search-form') {
+      await executeMemorySearch();
+      return;
+    }
+
+    if (form.id === 'emb-form') {
+      const provEl = document.getElementById('emb-provider');
+      const modelEl = document.getElementById('emb-model');
+      const baseEl = document.getElementById('emb-base-url');
+      const keyEl = document.getElementById('emb-api-key');
+      const keepAliveEl = document.getElementById('emb-keep-alive');
+      const autoBackfillEl = document.getElementById('emb-auto-backfill');
+      const saveBtn = document.getElementById('emb-save-btn');
+      if (saveBtn) saveBtn.disabled = true;
+      try {
+        const res = await doHub('embed_save', {
+          provider: provEl ? provEl.value : 'auto',
+          model: modelEl ? modelEl.value.trim() : '',
+          base_url: baseEl ? baseEl.value.trim() : '',
+          api_key: keyEl ? keyEl.value.trim() : '',
+          keep_alive: keepAliveEl ? keepAliveEl.value.trim() : '',
+          auto_backfill: autoBackfillEl ? autoBackfillEl.checked : true,
+        });
+        if (res && res.ok) {
+          if (hubOverview && res.embedding) hubOverview.embedding = res.embedding;
+          const bfState = res.embedding && res.embedding.auto_backfill === false
+            ? bi(' · 自动补算已关', ' · Auto-backfill OFF')
+            : bi(' · 自动补算已开', ' · Auto-backfill ON');
+          const effProvider = (res.embedding && res.embedding.effective_provider) || 'auto';
+          showToast(
+            bi(
+              `✅ 向量配置已保存 (当前生效: ${effProvider}${bfState})`,
+              `✅ Embedding config saved (Active: ${effProvider}${bfState})`
+            ),
+            'ok'
+          );
+          renderActiveHubTab();
+        } else {
+          showToast(
+            bi(
+              `⚠️ 保存失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Save failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'relay-hops-form') {
+      const hopsInput = document.getElementById('relay-max-hops');
+      const saveHopsBtn = document.getElementById('relay-save-hops-btn');
+      const numVal = Number(hopsInput ? hopsInput.value : NaN);
+      if (!Number.isInteger(numVal) || numVal < 1 || numVal > 100) {
+        setFieldError(hopsInput, 'relay-hops-err', true);
+        if (hopsInput) hopsInput.focus();
+        return;
+      }
+      if (saveHopsBtn) saveHopsBtn.disabled = true;
+      try {
+        const nextStatus = await doPost('/api/relay-config', {
+          action: 'set_max_hops',
+          max_auto_hops: numVal,
+          workspace: targetWorkspace || workspace,
+          conversationId: activeConversationId || conversationId,
+        });
+        if (nextStatus && nextStatus.ok) {
+          if (report) report = { ...report, auto_relay: nextStatus };
+          lastReport = report || { auto_relay: nextStatus };
+          syncSettingsRelayOnly();
+          showToast(
+            bi(
+              `✅ 最大连续自动换窗跳数上限已设为 ${nextStatus.max_auto_hops}`,
+              `✅ Max consecutive auto-relay hops set to ${nextStatus.max_auto_hops}`
+            ),
+            'ok'
+          );
+        } else {
+          showToast(
+            bi(
+              `⚠️ 保存上限失败: ${(nextStatus && nextStatus.error) || '未知错误'}`,
+              `⚠️ Failed to save hop limit: ${(nextStatus && nextStatus.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (saveHopsBtn) saveHopsBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'relay-watermark-form') {
+      const wmSlider = document.getElementById('setWarnRatioSlider');
+      const wmCheck = document.getElementById('setAdaptiveLargeWin');
+      const saveWmBtn = document.getElementById('relay-save-wm-btn');
+      const rawPct = Number(wmSlider ? wmSlider.value : 72);
+      const clampedPct = Number.isFinite(rawPct) ? Math.max(45, Math.min(85, Math.round(rawPct))) : 72;
+      const adaptiveVal = wmCheck ? Boolean(wmCheck.checked) : true;
+      if (saveWmBtn) saveWmBtn.disabled = true;
+      try {
+        const nextStatus = await doPost('/api/relay-config', {
+          action: 'set_watermark',
+          warn_ratio: Math.round(clampedPct) / 100,
+          adaptive_large_window: adaptiveVal,
+          workspace: targetWorkspace || workspace,
+          conversationId: activeConversationId || conversationId,
+        });
+        if (nextStatus && nextStatus.ok) {
+          if (wmSlider) delete wmSlider.dataset.dirty;
+          if (wmCheck) delete wmCheck.dataset.dirty;
+          if (report) report = { ...report, auto_relay: nextStatus };
+          lastReport = report || { auto_relay: nextStatus };
+          syncSettingsRelayOnly();
+          const savedPct = Math.round(normalizeUiWarnRatio(nextStatus.warn_ratio) * 100);
+          const savedAdp = nextStatus.adaptive_large_window !== false;
+          showToast(
+            bi(
+              `✅ 换窗预警水位已设为 ${savedPct}%（大窗自适应: ${savedAdp ? '开启 ≤62%' : '关闭'}）`,
+              `✅ Relay watermark set to ${savedPct}% (Large-window adaptive: ${savedAdp ? 'ON ≤62%' : 'OFF'})`
+            ),
+            'ok'
+          );
+        } else {
+          showToast(
+            bi(
+              `⚠️ 保存水位失败: ${(nextStatus && nextStatus.error) || '未知错误'}`,
+              `⚠️ Failed to save watermark: ${(nextStatus && nextStatus.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (saveWmBtn) saveWmBtn.disabled = false;
+      }
+      return;
+    }
+
+    if (form.id === 'relay-model-form') {
+      const modeSel = document.getElementById('relay-model-mode');
+      const modelSel = document.getElementById('relay-model-select');
+      const customInput = document.getElementById('relay-model-custom');
+      const errEl = document.getElementById('relay-model-err');
+      const saveModelBtn = document.getElementById('relay-save-model-btn');
+      const relay_model_mode = modeSel ? String(modeSel.value || 'inherit').trim() : 'inherit';
+      let relay_model = '';
+      if (relay_model_mode === 'pinned') {
+        const selVal = modelSel ? String(modelSel.value || '').trim() : '';
+        relay_model = selVal === '__custom__'
+          ? (customInput ? customInput.value.trim() : '')
+          : selVal;
+        if (!relay_model) {
+          if (errEl) {
+            errEl.textContent = bi(
+              '锁定模式必须选择或输入有效的模型 ID（如 gemini-4-carbon-high）',
+              'Pinned mode requires selecting or entering a valid model ID (e.g. gemini-2.5-pro)'
+            );
+            errEl.hidden = false;
+          }
+          if (selVal === '__custom__' && customInput) customInput.focus();
+          else if (modelSel) modelSel.focus();
+          return;
+        }
+        if (!/^[A-Za-z0-9._:/-]{1,128}$/.test(relay_model)) {
+          if (errEl) {
+            errEl.textContent = bi(
+              '模型 ID 仅允许字母、数字及 ._:/- 字符',
+              'Model ID may only contain letters, digits, and ._:/- characters'
+            );
+            errEl.hidden = false;
+          }
+          if (selVal === '__custom__' && customInput) customInput.focus();
+          return;
+        }
+      }
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+      const activeWs = targetWorkspace || workspace;
+      const activeCid = activeConversationId || conversationId;
+      if (saveModelBtn) saveModelBtn.disabled = true;
+      try {
+        const nextStatus = await doPost('/api/relay-config', {
+          action: 'set_model_policy',
+          workspace: activeWs,
+          conversation_id: activeCid,
+          conversationId: activeCid,
+          relay_model_mode,
+          relay_model,
+        });
+        if (nextStatus && nextStatus.ok) {
+          if (modeSel) delete modeSel.dataset.dirty;
+          if (modelSel) delete modelSel.dataset.dirty;
+          if (customInput) delete customInput.dataset.dirty;
+          if (report) report = { ...report, auto_relay: nextStatus };
+          lastReport = report || { auto_relay: nextStatus };
+          syncSettingsRelayOnly();
+          showToast(
+            bi(
+              `✅ 工作区「${shortWsLabel(activeWs)}」接力模型策略已保存：${formatRelayModelPolicyBadge(nextStatus)}`,
+              `✅ Workspace "${shortWsLabel(activeWs)}" relay model policy saved: ${formatRelayModelPolicyBadge(nextStatus)}`
+            ),
+            'ok'
+          );
+        } else {
+          const errMsg = (nextStatus && nextStatus.error) || bi('未知错误', 'Unknown error');
+          if (errEl) {
+            errEl.textContent = errMsg;
+            errEl.hidden = false;
+          }
+          showToast(
+            bi(
+              `⚠️ 保存工作区模型失败: ${errMsg}`,
+              `⚠️ Failed to save workspace model: ${errMsg}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        if (saveModelBtn) saveModelBtn.disabled = false;
+      }
+    }
+  });
+
+  hubBody.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+
+    /* Tab 2: Fill group ID pill */
+    if (btn.hasAttribute('data-fill-group')) {
+      const gid = btn.getAttribute('data-fill-group') || '';
+      const projInput = document.getElementById('fed-project-id');
+      const deptInput = document.getElementById('fed-dept-id');
+      if (projInput) {
+        projInput.value = gid;
+        setFieldError(projInput, 'fed-proj-err', false);
+      }
+      if (deptInput && !deptInput.value.trim()) deptInput.focus();
+      else if (projInput) projInput.focus();
+      return;
+    }
+
+    /* Tab 2: Unbind current workspace */
+    if (btn.id === 'fed-unbind-btn') {
+      btn.disabled = true;
+      try {
+        const res = await doHub('federation_unbind', { workspace: targetWorkspace || workspace });
+        if (res && res.ok) {
+          showToast(
+            bi('✅ 已解绑并退回单仓独立模式', '✅ Unbound; reverted to standalone workspace mode'),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 解绑失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Unbind failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 2: Pick row workspace as active targetWorkspace */
+    if (btn.hasAttribute('data-pick-ws')) {
+      const wsPath = btn.getAttribute('data-pick-ws');
+      if (wsPath) {
+        targetWorkspace = wsPath;
+        await loadHubOverview(wsPath, { force: true });
+      }
+      return;
+    }
+
+    /* Tab 2: Inline row bind */
+    if (btn.hasAttribute('data-row-bind')) {
+      const wsPath = btn.getAttribute('data-row-bind') || '';
+      const rowEl = btn.closest('[data-ws-row]');
+      const projInput = rowEl ? rowEl.querySelector('[data-row-proj]') : null;
+      const deptInput = rowEl ? rowEl.querySelector('[data-row-dept]') : null;
+      const roleSelect = rowEl ? rowEl.querySelector('[data-ws-role]') : null;
+      const projVal = projInput ? projInput.value.trim() : '';
+      const roleVal = roleSelect ? roleSelect.value : undefined;
+      if (!projVal) {
+        setFieldError(projInput, null, true);
+        if (projInput) projInput.focus();
+        showToast(
+          bi('⚠️ 请先在该行输入项目群暗号', '⚠️ Enter a federation group ID on this row first'),
+          'warn'
+        );
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await doHub('federation_bind', {
+          workspace: wsPath,
+          project_id: projVal,
+          dept_id: deptInput ? deptInput.value.trim() : '',
+          role: roleVal,
+        });
+        if (res && res.ok) {
+          const wsLeaf = wsPath.split(/[\\/]/).pop();
+          const rowRoleBadge = formatFedRoleBadge(roleVal || (res.scope && res.scope.role));
+          showToast(
+            bi(
+              `✅ 已更新绑定: ${wsLeaf} ➔ ${projVal} (${rowRoleBadge})`,
+              `✅ Updated binding: ${wsLeaf} ➔ ${projVal} (${rowRoleBadge})`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 绑定失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Bind failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 2: Inline row unbind */
+    if (btn.hasAttribute('data-row-unbind')) {
+      const wsPath = btn.getAttribute('data-row-unbind') || '';
+      btn.disabled = true;
+      try {
+        const res = await doHub('federation_unbind', { workspace: wsPath });
+        if (res && res.ok) {
+          const wsLeaf = wsPath.split(/[\\/]/).pop();
+          showToast(
+            bi(
+              `✅ 已解绑单机模式: ${wsLeaf}`,
+              `✅ Unbound to standalone mode: ${wsLeaf}`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 解绑失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Unbind failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 3: Left Brain actions (left_reindex / left_audit / left_init) */
+    if (btn.hasAttribute('data-lb-action')) {
+      const act = btn.getAttribute('data-lb-action');
+      const curWs = targetWorkspace || workspace;
+      const wsKey = normWsKey(curWs);
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = bi('⏳ 执行中…', '⏳ Running…');
+      try {
+        const res = await doHub(act, { workspace: curWs });
+        const ok = Boolean(res && res.ok);
+        const titleMap = {
+          left_audit: ok
+            ? bi('✅ 双门禁体检通过 (0 错误, 0 警告)', '✅ Dual-Gate Audit Passed (0 errors, 0 warnings)')
+            : bi('❌ 双门禁检出告警或错误', '❌ Dual-Gate Audit Reported Warnings or Errors'),
+          left_reindex: ok
+            ? bi('✅ 海马体索引刷新完成', '✅ Hippocampus Index Rebuilt')
+            : bi('❌ 海马体索引刷新异常', '❌ Hippocampus Index Rebuild Failed'),
+          left_init: ok
+            ? bi('✅ 三级记忆脚手架初始化完成', '✅ Three-Tier Memory Scaffold Initialized')
+            : bi('❌ 初始化执行异常', '❌ Initialization Failed'),
+        };
+        leftTerminalMap[wsKey] = {
+          ok,
+          title: titleMap[act] || act,
+          text: (res && (res.summary_text || res.error)) || '',
+        };
+        showToast(leftTerminalMap[wsKey].title, ok ? 'ok' : 'err');
+        await loadHubOverview(curWs, { force: true });
+      } catch (err) {
+        showToast(
+          bi(
+            `⚠️ 执行异常: ${err.message || String(err)}`,
+            `⚠️ Execution error: ${err.message || String(err)}`
+          ),
+          'err'
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-clear-term')) {
+      delete leftTerminalMap[normWsKey(targetWorkspace || workspace)];
+      renderActiveHubTab();
+      return;
+    }
+
+    /* Tab 3: Right Brain doc_reindex */
+    if (btn.id === 'rb-doc-reindex-btn') {
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = bi('⏳ 扫描中…', '⏳ Scanning…');
+      try {
+        const res = await doHub('doc_reindex', { workspace: targetWorkspace || workspace, force: true });
+        if (res && res.ok) {
+          const secCount = Number(res.sections_written) || 0;
+          showToast(
+            bi(
+              `✅ 文稿扫描完成：写入 ${secCount} 章节`,
+              `✅ Document scan complete: ${secCount} sections indexed`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 扫描失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Scan failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+      return;
+    }
+
+    /* Tab 3: Supersede memory node shortcut */
+    if (btn.hasAttribute('data-supersede-id')) {
+      const targetId = btn.getAttribute('data-supersede-id');
+      const detailsEl = document.getElementById('rb-create-details');
+      const supInput = document.getElementById('rb-supersedes');
+      const titleInput = document.getElementById('rb-title');
+      if (detailsEl) detailsEl.open = true;
+      if (supInput && targetId) {
+        const existing = supInput.value
+          .split(/[,\s]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (!existing.includes(targetId)) existing.push(targetId);
+        supInput.value = existing.join(', ');
+      }
+      if (detailsEl) detailsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (titleInput) titleInput.focus();
+      showToast(
+        bi(
+          `↻ 已填入待替代节点 #${targetId}，请填写新共识后点击写入`,
+          `↻ Added node #${targetId} to supersedes list; enter the new consensus and save`
+        ),
+        'info'
+      );
+      return;
+    }
+
+    /* Tab 4: Embedding preset pills */
+    if (btn.hasAttribute('data-emb-preset')) {
+      const preset = btn.getAttribute('data-emb-preset');
+      const provEl = document.getElementById('emb-provider');
+      const modelEl = document.getElementById('emb-model');
+      const baseEl = document.getElementById('emb-base-url');
+      const keyEl = document.getElementById('emb-api-key');
+      const keepAliveEl = document.getElementById('emb-keep-alive');
+      if (preset === 'ollama') {
+        if (provEl) provEl.value = 'ollama';
+        if (modelEl) modelEl.value = 'qwen3-embedding:4b';
+        if (baseEl) baseEl.value = 'http://127.0.0.1:11434';
+        if (keepAliveEl) keepAliveEl.value = '3m';
+      } else if (preset === 'gemini') {
+        if (provEl) provEl.value = 'gemini';
+        if (modelEl) modelEl.value = 'gemini-embedding-001';
+        if (baseEl) baseEl.value = 'https://generativelanguage.googleapis.com/v1beta';
+        if (keepAliveEl) keepAliveEl.value = '';
+        if (keyEl) keyEl.focus();
+      } else if (preset === 'siliconflow') {
+        if (provEl) provEl.value = 'openai';
+        if (baseEl) baseEl.value = 'https://api.siliconflow.cn/v1';
+        if (modelEl) modelEl.value = 'BAAI/bge-m3';
+        if (keepAliveEl) keepAliveEl.value = '';
+        if (keyEl) keyEl.focus();
+      } else if (preset === 'local_idf') {
+        if (provEl) provEl.value = 'local_idf';
+        if (modelEl) modelEl.value = '';
+        if (baseEl) baseEl.value = '';
+        if (keepAliveEl) keepAliveEl.value = '';
+      }
+      showToast(
+        bi(
+          '已填入预设参数，可直接「📡 真实联网 Ping 验活」测试或点击「💾 保存向量配置」生效',
+          'Preset applied. Run "📡 Live Ping Test" to verify or click "💾 Save Config" to apply'
+        ),
+        'info'
+      );
+      return;
+    }
+
+    /* Tab 4: Show/hide password toggle */
+    if (btn.id === 'emb-toggle-key') {
+      const keyEl = document.getElementById('emb-api-key');
+      if (keyEl) {
+        const show = keyEl.type === 'password';
+        keyEl.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      }
+      return;
+    }
+
+    /* Tab 4: Real network live-form embed_ping (never calls embed_save) */
+    if (btn.id === 'emb-ping-btn') {
+      const provEl = document.getElementById('emb-provider');
+      const modelEl = document.getElementById('emb-model');
+      const baseEl = document.getElementById('emb-base-url');
+      const keyEl = document.getElementById('emb-api-key');
+      const keepAliveEl = document.getElementById('emb-keep-alive');
+      const provider = provEl ? String(provEl.value || '').trim() : '';
+      const model = modelEl ? modelEl.value.trim() : '';
+      const base_url = baseEl ? baseEl.value.trim() : '';
+      const api_key = keyEl ? keyEl.value.trim() : '';
+      const keep_alive = keepAliveEl ? keepAliveEl.value.trim() : '';
+
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = bi('📡 测速中…', '📡 Pinging…');
+      try {
+        const res = await doHub('embed_ping', {
+          provider,
+          model,
+          base_url,
+          api_key,
+          keep_alive,
+        });
+        pingBannerState = buildEmbedPingBannerState(res, api_key);
+        showToast(pingBannerState.toastText, pingBannerState.ok ? 'ok' : 'warn');
+      } catch (err) {
+        const rawErr = (err && err.message) ? err.message : String(err || bi('请求异常', 'Request failed'));
+        const safeErr = api_key ? rawErr.split(api_key).join('***') : rawErr;
+        const errTitle = bi(
+          `⚠️ 验活请求异常: ${safeErr}`,
+          `⚠️ Live ping request failed: ${safeErr}`
+        );
+        pingBannerState = {
+          ok: false,
+          title: errTitle,
+          toastText: errTitle,
+          provider,
+          model,
+          baseUrl: base_url,
+          dim: 0,
+          latencyMs: null,
+          httpStatus: 0,
+          errorKind: 'client_error',
+        };
+        showToast(pingBannerState.toastText, 'warn');
+      } finally {
+        const slot = document.getElementById('emb-ping-slot');
+        if (slot && pingBannerState) {
+          slot.innerHTML = renderPingBannerHtml(pingBannerState);
+        }
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+      return;
+    }
+
+    /* Tab 4: Backfill pending embeddings */
+    if (btn.id === 'emb-backfill-btn') {
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = bi('🔄 补算中…', '🔄 Backfilling…');
+      try {
+        const res = await doHub('embed_backfill', { workspace: targetWorkspace || workspace });
+        if (res && res.ok) {
+          const updatedSec = Number(res.updated_sections) || 0;
+          const updatedNodes = Number(res.updated_nodes) || 0;
+          const remPending = Number(res.remaining_pending);
+          const remText = Number.isFinite(remPending)
+            ? bi(` · 剩余待补 ${remPending} 条`, ` · ${remPending} remaining`)
+            : '';
+          const activeProv = res.active_provider || '';
+          showToast(
+            bi(
+              `✅ 补算完成：章节 ${updatedSec} 节 · 记忆 ${updatedNodes} 条${remText} (${activeProv})`,
+              `✅ Backfill complete: ${updatedSec} sections · ${updatedNodes} nodes${remText} (${activeProv})`
+            ),
+            'ok'
+          );
+          await loadHubOverview(targetWorkspace || workspace, { force: true, skipRender: true });
+        } else {
+          showToast(
+            bi(
+              `⚠️ 补算失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Backfill failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+      return;
+    }
+
+    /* Tab 4: Two-step clear API key confirmation */
+    if (btn.id === 'emb-clear-key-btn') {
+      if (!clearKeyArmed) {
+        clearKeyArmed = true;
+        btn.classList.add('confirming');
+        btn.textContent = bi('⚠️ 确认清空密钥？', '⚠️ Confirm Clear Key?');
+        if (clearKeyTimer) clearTimeout(clearKeyTimer);
+        clearKeyTimer = setTimeout(() => {
+          clearKeyArmed = false;
+          if (btn.isConnected) {
+            btn.classList.remove('confirming');
+            btn.textContent = bi('🗑️ 清空密钥', '🗑️ Clear Key');
+          }
+        }, 4000);
+        return;
+      }
+      clearKeyArmed = false;
+      if (clearKeyTimer) clearTimeout(clearKeyTimer);
+      btn.disabled = true;
+      try {
+        const res = await doHub('embed_save', { clear_key: true });
+        if (res && res.ok) {
+          if (hubOverview && res.embedding) hubOverview.embedding = res.embedding;
+          pingBannerState = null;
+          showToast(
+            bi('🗑️ 已清空本地保存的云端向量密钥', '🗑️ Cleared locally saved cloud embedding API key'),
+            'ok'
+          );
+          renderActiveHubTab();
+        } else {
+          showToast(
+            bi(
+              `⚠️ 清空失败: ${(res && res.error) || '未知错误'}`,
+              `⚠️ Clear failed: ${(res && res.error) || 'Unknown error'}`
+            ),
+            'err'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 4: Auto-relay master toggle */
+    if (btn.id === 'hub-relay-toggle') {
+      const ar = getEffectiveRelayObj();
+      const curEnabled = ar.enabled !== false;
+      btn.disabled = true;
+      try {
+        const nextStatus = await doPost('/api/relay-config', {
+          action: 'toggle',
+          enabled: !curEnabled,
+          workspace: targetWorkspace || workspace,
+          conversationId: activeConversationId || conversationId,
+        });
+        if (nextStatus && nextStatus.ok) {
+          if (report) report = { ...report, auto_relay: nextStatus };
+          lastReport = report || { auto_relay: nextStatus };
+          syncSettingsRelayOnly();
+          const relayOn = nextStatus.enabled !== false;
+          showToast(
+            bi(
+              `🔗 自动跨窗接力已${relayOn ? '开启' : '关闭'}`,
+              `🔗 Auto-Relay Continuity ${relayOn ? 'enabled' : 'disabled'}`
+            ),
+            'ok'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 4: Reset workspace hops */
+    if (btn.id === 'hub-relay-reset-btn') {
+      btn.disabled = true;
+      try {
+        const nextStatus = await doPost('/api/relay-config', {
+          action: 'reset_hops',
+          workspace: targetWorkspace || workspace,
+          conversationId: activeConversationId || conversationId,
+        });
+        if (nextStatus && nextStatus.ok) {
+          if (report) report = { ...report, auto_relay: nextStatus };
+          lastReport = report || { auto_relay: nextStatus };
+          syncSettingsRelayOnly();
+          showToast(
+            bi('✅ 当前工作区连续跳数已归零', '✅ Workspace consecutive hop counter reset to 0'),
+            'ok'
+          );
+        }
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    /* Tab 4: Copy recent relay target ID */
+    if (btn.hasAttribute('data-copy-relay-id')) {
+      const txt = btn.getAttribute('data-copy-relay-id') || '';
+      await copyTextSafe(txt);
+      const prev = btn.textContent;
+      btn.textContent = bi('✅ 已复制', '✅ Copied');
+      setTimeout(() => { if (btn.isConnected) btn.textContent = prev; }, 1400);
+    }
+  });
+
+  async function refresh() {
+    if (document.hidden) return;
+    try {
+      const qs = new URLSearchParams({ conversationId, workspace });
+      const res = await doFetch(`/api/report?${qs}`);
+      const data = await res.json();
+      if (data && data.standalone_browser === true) {
+        if (!workspace && data.workspace) workspace = data.workspace;
+        if (!targetWorkspace && data.workspace) targetWorkspace = data.workspace;
+        if (!hasAutoSwitchedStandalone && !userSwitchedTab) {
+          hasAutoSwitchedStandalone = true;
+          report = data;
+          lastReport = data;
+          lastJson = JSON.stringify(data);
+          await switchTab('federation', { userInitiated: false });
+          return;
+        }
+      }
+      if (data.error === 'no-conversation') return showMessage('Open a conversation to see its context usage.');
+      if (data.error === 'no-database') return showMessage('This conversation has no saved data yet. Send a message first.');
+      if (data.error) return showMessage(`Couldn't read this conversation: ${data.message || data.error}`);
+      lastContextError = '';
+      if (data.conversation_id && data.conversation_id !== activeConversationId) {
+        activeConversationId = data.conversation_id;
+        selectedSubagentId = null;
+        showAllSubagents = false;
+      }
+      const json = JSON.stringify(data);
+      if (json === lastJson) return;
+      lastJson = json;
+      report = data;
+      lastReport = data;
+      if (activeTab === 'context') {
+        render(data);
+      } else if (activeTab === 'settings') {
+        syncSettingsRelayOnly();
+      }
+    } catch {
+      const dot = document.querySelector('.live');
+      if (dot) dot.classList.remove('on');
+    }
+  }
+
+  document.addEventListener('visibilitychange', refresh);
+
+  async function start() {
+    syncLangToggleDom();
+    if (window.sidecar && window.sidecar.getWorkspaceUris) {
+      const uris = await window.sidecar.getWorkspaceUris();
+      workspace = uris[0] || '';
+      window.sidecar.onWorkspaceChange((next) => {
+        const nextUri = next[0] || '';
+        if (nextUri !== workspace) {
+          workspace = nextUri;
+          targetWorkspace = '';
+          hubOverview = null;
+          lastJson = '';
+          refresh();
+          if (activeTab !== 'context') loadHubOverview(workspace, { force: true });
+        }
+      });
+    }
+    refresh();
+    setInterval(refresh, POLL_MS);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

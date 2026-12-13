@@ -1,0 +1,2787 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lossless 3-Tier Memory & Context Governance Hub Neuron Topology & Directed Synaptic Graph",
+  "version": "3.1.5",
+  "description": "研发母仓五大核心神经元脉络与有向突触不变量图谱 v3.1.5（覆盖升级 Sidecar 精准热重启 restart_resident_desktop_context_sidecar / POST /shutdown-for-upgrade + 作用域双源 PID 反查 + 单 PID main.mjs 指纹校验零误杀、WebView/独立总控台零缓存四响应头与 X-TTM-UI-Version 版本徽标、installer/payload/plugins/desktop-context 10 文件物理三源镜像 _sync_payload_desktop_context/_verify_desktop_context_three_source_sync + 缺载荷 Fail-Closed + _atomic_copy_file_with_verify/_verify_dashboard_html_markers 原子回读自检与 11 项 SSoT 单源版本对齐；面板 Tab 4 实时表单免保存即点即测 Ping 验活 embed_ping/EmbeddingAdapter.ping、🚀 本地显卡 Ollama 2560d 一键预设、前后端跨驱动源切换防串味纠偏 _is_ollama_default_base_url/_is_known_foreign_cloud_url/_is_foreign_model_for_provider/sanitizeEmbeddingFormForProvider 兼容 AQ.* 官方密钥与 main.mjs buildHubCliRequest --request-file 0o600 密钥安全中转；仿生右脑本机回环 HTTP 零代理直连 _LOOPBACK_HOSTS/_LOOPBACK_NO_PROXY_OPENER/_is_loopback_http_url、发行手册纯 LF 自动镜像校验 _sync_dist_readme/_verify_dist_readme_mirror；本地 GPU 向量底座 Ollama 显存自动释放 keep_alive=\"3m\"、冷加载超时宽限 15s/120s 与 <0.35s 本机回环预探针极速短路降级；仿生右脑万级全库向量直扫 20,000 基线、_batch_dot_blobs_with_query NumPy 连续矩阵批量点积加速与 4.5s 跨洋冷握手超时加固；跨行业通用五大支柱：全品类左脑 Markdown/JSON/YAML/SQL/Shell 文档/配置解析与章节守卫、右脑过程检查点折叠与零依赖双语/图谱同义词桥接、通用产出物指标与视觉基线门禁 artifact_guards、单卡一键原子结单分账引擎 memory_seal 与第 7 MCP 工具、星型联邦 hub_broadcast 置顶单向广播与 600B 开窗层；以及全场景自动跨窗接力根治、P1 左脑 FileAnalysisCache 21.5× 与 P2 右脑冷归档/覆盖索引 13.8× 提速、防前置短路/防旁路/漂移门禁、Sidecar 僵尸栅栏与按工作区模型锁定、L1~L3-B 四级编排、全局 PreToolUse(run_command) 防挂死与 180s 看门狗、四合一可视化治理总控台与 desktop-context 一体化打包安装）。",
+  "updated_at": "2026-12-11",
+  "ssot_version_files": [
+    {
+      "file": "tools/sync_and_pack.py",
+      "pattern": "^VERSION\\s*=\\s*['\"]v?([0-9.]+)['\"]"
+    },
+    {
+      "file": "README.md",
+      "pattern": "^#\\s+Lossless 3-Tier Memory & Context Governance Hub \\(`v?([0-9.]+)`\\)"
+    },
+    {
+      "file": "installer/README.md",
+      "pattern": "^#\\s+Three-Tier Memory v?([0-9.]+)\\s+\\+"
+    },
+    {
+      "file": "dist/README.md",
+      "pattern": "^#\\s+Three-Tier Memory v?([0-9.]+)\\s+\\+"
+    },
+    {
+      "file": "installer/payload/skills/three-tier-memory/SKILL.md",
+      "pattern": "^#\\s+工业级三级记忆中枢 \\+ 仿生神经路由体系 \\(v?([0-9.]+)\\)"
+    },
+    {
+      "file": "installer/install.py",
+      "pattern": "^INSTALLER_VERSION\\s*=\\s*['\"]v?([0-9.]+)['\"]"
+    },
+    {
+      "file": "plugins/desktop-context/plugin.json",
+      "pattern": "\"version\"\\s*:\\s*\"([0-9.]+)\""
+    },
+    {
+      "file": "plugins/desktop-context/sidecars/context/package.json",
+      "pattern": "\"version\"\\s*:\\s*\"([0-9.]+)\""
+    },
+    {
+      "file": "plugins/desktop-context/sidecars/context/main.mjs",
+      "pattern": "'X-TTM-UI-Version':\\s*'([0-9.]+)'"
+    },
+    {
+      "file": "plugins/desktop-context/sidecars/context/index.html",
+      "pattern": "id=\"ttm-ui-version\"[^>]*>v?([0-9.]+)<"
+    },
+    {
+      "file": "tools/memory_dashboard.py",
+      "pattern": "\"X-TTM-UI-Version\",\\s*\"([0-9.]+)\""
+    }
+  ],
+  "artifact_guards": [
+    {
+      "kind": "json_metric",
+      "path": "docs/PROJECT_NEURONS.json",
+      "optional_if_missing": false,
+      "rule": "Rule 26",
+      "description": "自举产出物门禁：校验母仓神经图谱顶层版本与 JSON Schema 契约不漂移 (Rule 26)",
+      "checks": [
+        {
+          "path": "version",
+          "op": "eq",
+          "value": "3.1.5",
+          "description": "图谱 version 必须对齐 v3.1.5"
+        },
+        {
+          "path": "$schema",
+          "op": "eq",
+          "value": "https://json-schema.org/draft/2020-12/schema",
+          "description": "JSON Schema 声明保持 Draft 2020-12"
+        }
+      ]
+    },
+    {
+      "kind": "json_metric",
+      "path": "plugins/desktop-context/plugin.json",
+      "optional_if_missing": false,
+      "rule": "Rule 26",
+      "description": "自举产出物门禁：校验内嵌侧边栏插件清单名称恒定为 desktop-context (Rule 26)",
+      "checks": [
+        {
+          "path": "name",
+          "op": "eq",
+          "value": "desktop-context",
+          "description": "插件标识必须为 desktop-context"
+        }
+      ]
+    },
+    {
+      "kind": "file_check",
+      "path": "dist/three-tier-memory-v3.0-universal-bundle.zip",
+      "min_bytes": 100000,
+      "optional_if_missing": true,
+      "rule": "Rule 26",
+      "description": "自举产出物门禁：校验跨平台通用发行包压缩体积健康 (>= 100 KB) 防空包或残包发布 (Rule 26)"
+    }
+  ],
+  "test_registry": {
+    "anti_regression_guards": {
+      "cmd": "{python} -m unittest tools.tests.test_anti_regression_guards -q",
+      "run_on_precommit": true,
+      "timeout_sec": 60
+    },
+    "v3013_anti_bypass_asset_hygiene": {
+      "cmd": "{python} -m unittest tools.tests.test_v3013_anti_bypass_asset_hygiene -q",
+      "run_on_precommit": true,
+      "timeout_sec": 90
+    },
+    "anti_short_circuit": {
+      "cmd": "{python} -m unittest tools.tests.test_anti_short_circuit -q",
+      "run_on_precommit": true,
+      "timeout_sec": 60
+    },
+    "wakeup_target_and_drift": {
+      "cmd": "{python} -m unittest tools.tests.test_wakeup_target_and_drift -q",
+      "run_on_precommit": true,
+      "timeout_sec": 60
+    },
+    "neuron_audit_perf_cache": {
+      "cmd": "{python} -m unittest tools.tests.test_neuron_audit_perf_cache -q",
+      "run_on_precommit": true,
+      "timeout_sec": 60
+    },
+    "v310_universal_five_pillars": {
+      "cmd": "{python} -m unittest tools.tests.test_v310_universal_five_pillars -q",
+      "run_on_precommit": true,
+      "timeout_sec": 90
+    }
+  },
+  "neurons": {
+    "NEURON_CORE_MEMORY_ENGINE": {
+      "name": "三级记忆滑动窗口、全域作用域守卫与一键脚手架核心引擎",
+      "description": "掌管 Tier-1 热记忆滑动窗口、Tier-2 45KB UTF-8 字节墙与声明式资产防污染门禁 (verify_memory_health.py / memory_audit.py)、全域词法/缩进作用域、防旁路守卫、债务审计、动态回归联动 (neuron_audit.py / pre-commit) 与跨 IDE 脚手架生成器 (scaffold_memory.py)。",
+      "source_files": [
+        "installer/payload/skills/three-tier-memory/scripts/verify_memory_health.py",
+        "tools/memory_audit.py",
+        "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+        "tools/neuron_audit.py",
+        "tools/githooks/pre-commit",
+        "installer/payload/skills/three-tier-memory/templates/pre-commit.template",
+        "installer/payload/skills/three-tier-memory/scripts/scaffold_memory.py",
+        "tools/neural_indexer.py",
+        "tools/memory_seal.py",
+        "installer/payload/skills/three-tier-memory/scripts/seal_memory.py"
+      ],
+      "anchor_symbols": [
+        "verify_health",
+        "check_unsynced_memory_drift",
+        "read_file_snapshot",
+        "audit_asset_hygiene_guards",
+        "_parse_forbidden_patterns",
+        "_guard_is_anti_bypass",
+        "_mask_string_literals_preserve_lines",
+        "validate_graph",
+        "cmd_preflight",
+        "analyze_guard_debt",
+        "cmd_guard_debt",
+        "run_collected_tests",
+        "cmd_run_tests",
+        "compile_symbol_boundary_regex",
+        "FileAnalysisCache",
+        "_match_symbol_boundary_fast",
+        "detect_unsealed_sensitized_neurons",
+        "find_sensitized_incoming_synaptic_edges",
+        "INDEXABLE_STRUCTURED_DOC_EXTS",
+        "_parse_markdown_heading_spans",
+        "evaluate_artifact_guards",
+        "_probe_image_dimensions",
+        "seal_memory_card",
+        "scaffold",
+        "write_antigravity_l0_rule"
+      ],
+      "keywords": [
+        "滑动窗口",
+        "字节墙",
+        "45KB",
+        "单源对账",
+        "资产防污染",
+        "asset_hygiene_guards",
+        "artifact_guards",
+        "memory_seal",
+        "seal_memory",
+        "INDEXABLE_STRUCTURED_DOC_EXTS",
+        "forbidden_patterns",
+        "max_matches",
+        "must_be_guarded_by",
+        "anti_short_circuit",
+        "strict_drift",
+        "记忆漂移预警",
+        "FileAnalysisCache",
+        "_match_symbol_boundary_fast",
+        "prestripped_active",
+        "auto-tests",
+        "作用域解析",
+        "注释剥离",
+        "在途致敏",
+        "入边共振",
+        "脚手架",
+        "memory_audit",
+        "neuron_audit"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "热记忆滑动窗口、45KB 字节墙双控与跨文档 SSoT 对账防线",
+          "associated_rules": [
+            "Rule 1",
+            "Rule 7"
+          ],
+          "invariants": [
+            "1. 单次 read_file 硬上限锁定 READ_WINDOW_HARD_BYTES = 46080 (45.0 KB)，活跃冷主档超 42.0 KB 预警即执行半纪元分卷；",
+            "2. 热记忆 PROJECT_HANDOVER.md 维持 <= 340 行 & <= 44.0 KB，并通过 ssot_version_files 自动核验入口源码版本号单源闭合。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/verify_memory_health.py",
+              "pattern": "READ_WINDOW_HARD_BYTES\\s*=\\s*46080",
+              "description": "守护 45.0 KB (46,080 B) 单次 read_file 硬上限字节墙常量不退化 (Rule 1)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/verify_memory_health.py",
+              "scope": "verify_health",
+              "pattern": "ssot_version_files",
+              "forbidden_pattern": "READ_WINDOW_HARD_BYTES\\s*=\\s*(?:0|[5-9]\\d{4}|\\d{6,})",
+              "description": "守护跨文档与入口源码单源版本号 SSoT 自动对账链路并禁止在校验逻辑内篡改 45KB 字节墙上限 (Rule 1, Rule 7)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/scaffold_memory.py",
+              "scope": "write_antigravity_l0_rule",
+              "pattern": "trigger:\\s*always_on",
+              "description": "守护脚手架生成的 L0 脑干规则具备 always_on 免疫自动压缩属性 (Rule 6, Rule 7)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "全域词法/缩进作用域提取、状态机注释剥离物理门禁与在途致敏入边突触扫描",
+          "associated_rules": [
+            "Rule 2",
+            "Rule 15"
+          ],
+          "invariants": [
+            "1. 注释剥离状态机必须保护字符串内 // 与 Python 三引号，并在块注释 */ 闭合后继续扫描同行剩余有效代码；",
+            "2. cmd_preflight 必须先执行 validate_graph 全图谱与真实作用域正则校验；",
+            "3. detect_unsealed_sensitized_neurons 必须零阻塞扫描自上次封版后的未封版改动映射在途致敏神经元，并由 find_sensitized_incoming_synaptic_edges 执行 Dirty_Upstream ➔ Active 入边反向突触检索 (Rule 15)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "pattern": "def\\s+compile_symbol_boundary_regex\\b",
+              "description": "守护精确标识符词法边界匹配构造器防止子串误报 (Rule 2)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "scope": "cmd_preflight",
+              "pattern": "validate_graph",
+              "description": "守护 Git 提交预检强制触发全图谱与真实函数作用域物理守卫校验 (Rule 2)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "ANTI_REGRESSION_GUARD_GATE",
+          "associated_rules": [
+            "Rule 19"
+          ],
+          "test_archetype": "anti_regression_guards",
+          "invariants": [
+            "1. analyze_guard_debt 与 cmd_guard_debt 必须支持全量规则直守统计、裸奔无域识别与基于 scope+forbidden_pattern 的反模式负向准入审计（支持显式 guard_exemption 豁免）；",
+            "2. run_collected_tests 与 cmd_run_tests 在执行 test_commands / test_registry 时必须显式传入 stdin=subprocess.DEVNULL 与合理 timeout 上限，严禁退化为 stdin=None 引发 non-TTY 死锁；",
+            "3. 未传递 --strict-antipattern 或 --run-tests 时必须保持 v3.0.x 100% 向后兼容。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "run_collected_tests",
+              "pattern": "stdin=subprocess\\.DEVNULL",
+              "forbidden_pattern": "stdin\\s*=\\s*None",
+              "description": "守护动态行为门禁测试子进程强制关闭 stdin 且严禁退化为 stdin=None 引发 non-TTY 死锁 (Rule 19)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "run_collected_tests",
+              "pattern": "timeout=eff_timeout",
+              "description": "守护动态行为门禁测试子进程强制设置 timeout 超时熔断 (Rule 19)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "analyze_guard_debt",
+              "pattern": "guard_exemption",
+              "description": "守护物理守卫债务审计支持反模式负向准入校验与显式 guard_exemption 豁免机制 (Rule 19)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "scope": "run_collected_tests",
+              "pattern": "stdin=subprocess\\.DEVNULL",
+              "forbidden_pattern": "stdin\\s*=\\s*None",
+              "description": "守护 payload 侧 neuron_audit.py 动态测试子进程同步强制关闭 stdin (Rule 19)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "ANTI_BYPASS_ASSET_HYGIENE_PRECOMMIT",
+          "associated_rules": [
+            "Rule 20"
+          ],
+          "test_archetype": "v3013_anti_bypass_asset_hygiene",
+          "invariants": [
+            "1. audit_asset_hygiene_guards 必须统一经由 read_file_snapshot(..., staged=staged) 读取暂存区/工作区快照（并精确识别 git rm --cached 暂存删除态），严禁直调 open() 或 Path.read_text() 旁路读盘；",
+            "2. neuron_audit.py validate_graph 与 _guard_is_anti_bypass 必须支持 forbidden_patterns、max_matches 与 must_be_guarded_by 三类防旁路原语并纳入 --guard-debt --strict-antipattern 审计，且 run_collected_tests 中每处 subprocess.run 必须受 stdin=subprocess.DEVNULL 邻域守卫约束；",
+            "3. tools/githooks/pre-commit 默认执行 --preflight --staged --auto-tests 联动 run_on_precommit: true 回归测试，并保留带告警的 MEMORY_SKIP_PRECOMMIT_TESTS=1 应急逃生阀，同时保持 v3.0.x 100% 向后兼容。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/memory_audit.py",
+              "scope": "audit_asset_hygiene_guards",
+              "pattern": "read_file_snapshot",
+              "forbidden_patterns": [
+                "\\bopen\\s*\\(",
+                "Path\\s*\\([^)]*\\)\\.read_text"
+              ],
+              "description": "守护声明式资产防污染门禁统一经 read_file_snapshot 读取暂存区/工作区一致快照，严禁直调 open() 或 Path.read_text() 旁路读盘 (Rule 20)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/verify_memory_health.py",
+              "scope": "audit_asset_hygiene_guards",
+              "pattern": "read_file_snapshot",
+              "forbidden_patterns": [
+                "\\bopen\\s*\\(",
+                "Path\\s*\\([^)]*\\)\\.read_text"
+              ],
+              "description": "守护 payload 侧 verify_memory_health.py 资产防污染门禁同步经 read_file_snapshot 读取且严禁 open() 旁路 (Rule 20)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "validate_graph",
+              "pattern": "must_be_guarded_by",
+              "forbidden_patterns": [
+                "subprocess\\.run\\s*\\(",
+                "os\\.system\\s*\\("
+              ],
+              "description": "守护 validate_graph 实装 must_be_guarded_by / max_matches / forbidden_patterns 防旁路校验且严禁在静态校验内直调外部子进程 (Rule 20)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "_guard_is_anti_bypass",
+              "pattern": "max_matches",
+              "must_be_guarded_by": {
+                "target_pattern": "forbidden_patterns",
+                "guard_pattern": "must_be_guarded_by",
+                "before_lines": 0,
+                "after_lines": 4
+              },
+              "description": "守护 _guard_is_anti_bypass 同步纳管 forbidden_patterns / max_matches / must_be_guarded_by 三类防旁路守卫进入债务统计 (Rule 20)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "run_collected_tests",
+              "pattern": "subprocess\\.run\\s*\\(",
+              "max_matches": 1,
+              "must_be_guarded_by": {
+                "target_pattern": "subprocess\\.run\\s*\\(",
+                "guard_pattern": "stdin\\s*=\\s*subprocess\\.DEVNULL",
+                "before_lines": 0,
+                "after_lines": 6
+              },
+              "description": "守护 run_collected_tests 仅存在单一受控 subprocess.run 调用且每处调用后 6 行窗口内必须显式绑定 stdin=subprocess.DEVNULL 防 non-TTY 死锁 (Rule 19, Rule 20)"
+            },
+            {
+              "file": "tools/githooks/pre-commit",
+              "pattern": "--preflight\\s+--staged\\s+--auto-tests",
+              "must_be_guarded_by": {
+                "target_pattern": "--preflight\\s+--staged\\s+--auto-tests",
+                "guard_pattern": "MEMORY_SKIP_PRECOMMIT_TESTS",
+                "before_lines": 6,
+                "after_lines": 2
+              },
+              "description": "守护 pre-commit 默认执行 --preflight --staged --auto-tests 动态回归联动并在前 6 行保留 MEMORY_SKIP_PRECOMMIT_TESTS=1 应急逃生阀 (Rule 20)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "ANTI_SHORT_CIRCUIT_TARGET_EXPANSION_AND_DRIFT_GATE",
+          "associated_rules": [
+            "Rule 21"
+          ],
+          "test_archetype": [
+            "anti_short_circuit",
+            "wakeup_target_and_drift"
+          ],
+          "invariants": [
+            "1. neuron_audit.py 的 validate_graph 与 _guard_is_anti_bypass 必须支持 anti_short_circuit 防前置短路物理守卫（基于 _mask_string_literals_preserve_lines 去字符串保行号、allowed_jump_patterns 行重叠白名单与 max_jumps_before 上限并纳入 --guard-debt --strict-antipattern 审计），且静态校验严禁直调外部子进程；",
+            "2. memory_audit.py (verify_memory_health.py) 必须提供 check_unsynced_memory_drift 记忆漂移检测（全部 git 子进程强制绑定 stdin=subprocess.DEVNULL 与 timeout= 防 non-TTY 挂死），连续 > 3 个提交修改 PROJECT_NEURONS.json 未同步记忆主档即在 verify_health 输出记忆漂移预警并支持 --strict-drift 严格阻断。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "validate_graph",
+              "pattern": "_mask_string_literals_preserve_lines[\\s\\S]+?anti_short_circuit",
+              "forbidden_pattern": "subprocess\\.(?:run|Popen|call)\\s*\\(",
+              "description": "守护 validate_graph 实装 _mask_string_literals_preserve_lines 保行去串与 anti_short_circuit 防前置短路校验，且严禁在静态图谱校验内直调外部子进程 (Rule 21)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "_guard_is_anti_bypass",
+              "pattern": "anti_short_circuit",
+              "forbidden_pattern": "\\breturn\\s+False\\b",
+              "description": "守护 _guard_is_anti_bypass 将 anti_short_circuit 纳管为防旁路物理守卫计入债务与反模式审计，禁止硬编码 return False 绕过 (Rule 21)"
+            },
+            {
+              "file": "tools/memory_audit.py",
+              "scope": "check_unsynced_memory_drift",
+              "pattern": "docs/PROJECT_NEURONS\\.json[\\s\\S]+?drift_commits\\s*>\\s*threshold",
+              "must_be_guarded_by": {
+                "target_pattern": "subprocess\\.run\\s*\\(",
+                "guard_pattern": "stdin\\s*=\\s*subprocess\\.DEVNULL[\\s\\S]*?timeout\\s*=",
+                "before_lines": 0,
+                "after_lines": 8
+              },
+              "description": "守护 check_unsynced_memory_drift 连续未归档神经守卫漂移检测，并强制每处 subprocess.run 后 8 行窗口内绑定 stdin=subprocess.DEVNULL 与 timeout= 防 non-TTY 挂死 (Rule 21)"
+            },
+            {
+              "file": "tools/memory_audit.py",
+              "scope": "verify_health",
+              "pattern": "check_unsynced_memory_drift[\\s\\S]+?记忆漂移预警[\\s\\S]+?if\\s+strict_drift:",
+              "description": "守护 verify_health 联动 check_unsynced_memory_drift 输出记忆漂移预警并支持 --strict-drift 严格门禁阻断 (Rule 21)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "PERF_CACHE_AND_O1_ANCHOR_MATCH",
+          "associated_rules": [
+            "Rule 24"
+          ],
+          "test_archetype": "neuron_audit_perf_cache",
+          "invariants": [
+            "1. FileAnalysisCache 必须在单次进程与 cmd_preflight ➔ validate_graph 链路间共享（惰性剥离注释与符号解析、O(1) span_index 查表、预编译正则池与状态机快路径），消除巨石工程重复扫盘与 re._cache 逐出；",
+            "2. validate_graph 对 anchor_symbols 必须采用 _match_symbol_boundary_fast 两阶段 O(1) 等价符号边界检索（token 集预筛 + C 级 str.find 精确左右边界），保留 _mask_string_literals_preserve_lines 显式传参契约，严禁退回循环直调 compile_symbol_boundary_regex 或外调 subprocess；",
+            "3. parse_code_symbols 对 .html/.htm（is_html=True）必须阻断复用 prestripped_active（防跳过 <script> 遮罩引发漏报），仅对 .py/BRACE_EXTS/.rb 透传 prestripped_active。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "validate_graph",
+              "pattern": "FileAnalysisCache[\\s\\S]+?_mask_string_literals_preserve_lines[\\s\\S]+?_match_symbol_boundary_fast",
+              "forbidden_patterns": [
+                "compile_symbol_boundary_regex\\s*\\(",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "守护 validate_graph 接入 FileAnalysisCache、保留 _mask_string_literals_preserve_lines 传参并采用 _match_symbol_boundary_fast 两阶段 O(1) 锚点检索，严禁退回循环直调 compile_symbol_boundary_regex 或调用外部子进程 (Rule 24)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "scope": "validate_graph",
+              "pattern": "FileAnalysisCache[\\s\\S]+?_mask_string_literals_preserve_lines[\\s\\S]+?_match_symbol_boundary_fast",
+              "forbidden_patterns": [
+                "compile_symbol_boundary_regex\\s*\\(",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "守护 payload 镜像 neuron_audit.py 的 validate_graph 同步保留 FileAnalysisCache 与 _match_symbol_boundary_fast 且禁退回 compile_symbol_boundary_regex / subprocess (Rule 24)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "parse_code_symbols",
+              "pattern": "prestripped_active[\\s\\S]+?\"\\.html\",\\s*\"\\.htm\"[\\s\\S]+?_parse_brace_symbols\\(content,\\s*is_html=True\\)",
+              "forbidden_patterns": [
+                "is_html\\s*=\\s*True[^)\\n]*prestripped_active",
+                "prestripped_active[^)\\n]*is_html\\s*=\\s*True"
+              ],
+              "description": "守护 parse_code_symbols 保留 prestripped_active 复用透传，并物理阻断对 .html/.htm (is_html=True) 传入 prestripped_active 防跳过 <script> 剥离 (Rule 24)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "cmd_preflight",
+              "pattern": "file_cache\\s*=\\s*FileAnalysisCache\\([\\s\\S]+?validate_graph\\([\\s\\S]+?file_cache\\s*=\\s*file_cache",
+              "forbidden_pattern": "file_cache\\s*=\\s*None",
+              "description": "守护 cmd_preflight 创建并向 validate_graph 传入共享 FileAnalysisCache 实例，禁止退化为 file_cache=None 引发双重解析 (Rule 24)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "UNIVERSAL_FIVE_PILLARS_DOC_PARSE_ARTIFACTS_AND_SEAL",
+          "associated_rules": [
+            "Rule 26"
+          ],
+          "test_archetype": "v310_universal_five_pillars",
+          "invariants": [
+            "1. 支柱一：neuron_audit.py (_parse_markdown_heading_spans / parse_code_symbols) 必须支持围栏感知 Markdown/JSON/YAML/SQL/Shell 全品类符号解析与章节作用域守卫；neural_indexer.py 必须维护 INDEXABLE_STRUCTURED_DOC_EXTS 并经 EXCLUDED_DOC_REL_PREFIXES 永久排除冷分卷与 docs/chat_archive/；",
+            "2. 支柱三：neuron_audit.py evaluate_artifact_guards 必须支持 json_metric / file_check / image_check、零依赖 _probe_image_dimensions 与缺少 Pillow 时 pillow_unavailable_skipped 优雅降级；",
+            "3. 支柱四：tools/memory_seal.py 与 payload 镜像 seal_memory.py 的 seal_memory_card 必须保留 BYTE_WALL_EXCEEDED 42KB 预检、失败全量 rolled_back 事务回滚，且 _run_subprocess 强传 stdin=subprocess.DEVNULL 与 timeout，严禁 stdin=None 或 shell=True。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "_parse_markdown_heading_spans",
+              "pattern": "_strip_markdown_html_comments[\\s\\S]+?fence_char[\\s\\S]+?_MD_FENCE_CLOSE_RE",
+              "forbidden_patterns": [
+                "subprocess\\.(?:run|Popen|call)\\s*\\(",
+                "urllib\\.request"
+              ],
+              "description": "支柱一：守护 _parse_markdown_heading_spans 保持 HTML 注释剥离与代码围栏感知状态机，禁外部子进程或网络调用 (Rule 26)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "parse_code_symbols",
+              "pattern": "_parse_markdown_heading_spans[\\s\\S]+?_parse_json_top_keys[\\s\\S]+?_parse_yaml_toml_top_keys[\\s\\S]+?_parse_shell_ps_symbols[\\s\\S]+?_parse_sql_symbols",
+              "forbidden_patterns": [
+                "is_html\\s*=\\s*True[^)\\n]*prestripped_active",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱一：守护 parse_code_symbols 完整分派 Markdown/JSON/YAML/TOML/Shell/PS1/SQL 全品类解析器且禁破坏 HTML 剥离与调用外部子进程 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "scope": "parse_code_symbols",
+              "pattern": "_parse_markdown_heading_spans[\\s\\S]+?_parse_json_top_keys[\\s\\S]+?_parse_yaml_toml_top_keys[\\s\\S]+?_parse_shell_ps_symbols[\\s\\S]+?_parse_sql_symbols",
+              "forbidden_patterns": [
+                "is_html\\s*=\\s*True[^)\\n]*prestripped_active",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱一：守护 payload 镜像 neuron_audit.py 的 parse_code_symbols 同步保持全品类文档/配置解析分发 (Rule 26)"
+            },
+            {
+              "file": "tools/neural_indexer.py",
+              "pattern": "INDEXABLE_STRUCTURED_DOC_EXTS\\s*=\\s*\\{[\\s\\S]+?\"\\.md\"[\\s\\S]+?\"\\.yaml\"[\\s\\S]+?\"\\.sql\"[\\s\\S]+?EXCLUDED_DOC_REL_PREFIXES\\s*=\\s*\\([\\s\\S]+?\"docs/chat_archive/\"",
+              "description": "支柱一：守护 neural_indexer.py 定义 INDEXABLE_STRUCTURED_DOC_EXTS 全品类扩展并在 EXCLUDED_DOC_REL_PREFIXES 永久排除冷档与 docs/chat_archive/ (Rule 26)"
+            },
+            {
+              "file": "tools/neural_indexer.py",
+              "scope": "_is_excluded_index_path",
+              "pattern": "EXCLUDED_DOC_FILENAMES[\\s\\S]+?EXCLUDED_DOC_REL_PREFIXES",
+              "forbidden_patterns": [
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱一：守护 _is_excluded_index_path 强制校验 EXCLUDED_DOC_FILENAMES 与 EXCLUDED_DOC_REL_PREFIXES 排除冷档与 chat_archive (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_indexer.py",
+              "scope": "_is_excluded_index_path",
+              "pattern": "EXCLUDED_DOC_FILENAMES[\\s\\S]+?EXCLUDED_DOC_REL_PREFIXES",
+              "forbidden_patterns": [
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱一：守护 payload 镜像 neural_indexer.py 的 _is_excluded_index_path 同步排除冷归档与 chat_archive (Rule 26)"
+            },
+            {
+              "file": "tools/neuron_audit.py",
+              "scope": "evaluate_artifact_guards",
+              "pattern": "json_metric[\\s\\S]+?file_check[\\s\\S]+?image_check[\\s\\S]+?_probe_image_dimensions[\\s\\S]+?pillow_unavailable_skipped",
+              "forbidden_patterns": [
+                "subprocess\\.(?:run|Popen|call)\\s*\\(",
+                "urllib\\.request"
+              ],
+              "description": "支柱三：守护 evaluate_artifact_guards 保留 json_metric/file_check/image_check、零依赖 _probe_image_dimensions 与无 Pillow 优雅降级 pillow_unavailable_skipped (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neuron_audit.py",
+              "scope": "evaluate_artifact_guards",
+              "pattern": "json_metric[\\s\\S]+?file_check[\\s\\S]+?image_check[\\s\\S]+?_probe_image_dimensions[\\s\\S]+?pillow_unavailable_skipped",
+              "forbidden_patterns": [
+                "subprocess\\.(?:run|Popen|call)\\s*\\(",
+                "urllib\\.request"
+              ],
+              "description": "支柱三：守护 payload 镜像 neuron_audit.py 的 evaluate_artifact_guards 同步保留产出物与图像基线优雅降级契约 (Rule 26)"
+            },
+            {
+              "file": "tools/memory_seal.py",
+              "scope": "seal_memory_card",
+              "pattern": "BYTE_WALL_EXCEEDED[\\s\\S]+?_rollback[\\s\\S]+?rolled_back",
+              "forbidden_patterns": [
+                "stdin\\s*=\\s*None",
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 tools/memory_seal.py seal_memory_card 保留 42KB BYTE_WALL_EXCEEDED 预检与失败事务全量 _rollback/rolled_back 且禁不安全子进程参数 (Rule 26)"
+            },
+            {
+              "file": "tools/memory_seal.py",
+              "scope": "_run_subprocess",
+              "pattern": "stdin\\s*=\\s*subprocess\\.DEVNULL[\\s\\S]+?timeout\\s*=",
+              "forbidden_patterns": [
+                "stdin\\s*=\\s*None",
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 tools/memory_seal.py _run_subprocess 强制传 stdin=subprocess.DEVNULL 与 timeout 且禁 stdin=None/shell=True 防挂死 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/seal_memory.py",
+              "scope": "seal_memory_card",
+              "pattern": "BYTE_WALL_EXCEEDED[\\s\\S]+?_rollback[\\s\\S]+?rolled_back",
+              "forbidden_patterns": [
+                "stdin\\s*=\\s*None",
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 payload 镜像 seal_memory.py 的 seal_memory_card 同步保留 42KB 预检与全量事务回滚 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/seal_memory.py",
+              "scope": "_run_subprocess",
+              "pattern": "stdin\\s*=\\s*subprocess\\.DEVNULL[\\s\\S]+?timeout\\s*=",
+              "forbidden_patterns": [
+                "stdin\\s*=\\s*None",
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 payload 镜像 seal_memory.py 的 _run_subprocess 同步强传 stdin=subprocess.DEVNULL 与 timeout (Rule 26)"
+            }
+          ]
+        }
+      ]
+    },
+    "NEURON_HIPPOCAMPUS_THALAMUS_ROUTER": {
+      "name": "海马体 SQLite FTS5 全量编译索引、丘脑突触扩散与胼胝体混合路由器",
+      "description": "掌管 .memory_cache/hippocampus.db 毫秒级代码与文档/配置符号行号及冷库 byte_offset 倒排索引构建 (neural_indexer.py)、丘脑侧抑制 + 1 跳有向出边与在途致敏上游入边双向突触扩散、离线同义词桥接与胼胝体右脑 Fail-Open 自适应融合路由 (neural_router.py) 与本地零依赖 Stdio MCP 7 工具服务 (neural_mcp_server.py，含 memory_seal)。",
+      "source_files": [
+        "installer/payload/skills/three-tier-memory/scripts/neural_indexer.py",
+        "tools/neural_indexer.py",
+        "installer/payload/skills/three-tier-memory/scripts/neural_router.py",
+        "tools/neural_router.py",
+        "installer/payload/skills/three-tier-memory/scripts/neural_mcp_server.py",
+        "tools/neural_mcp_server.py"
+      ],
+      "anchor_symbols": [
+        "build_hippocampus_index",
+        "parse_cold_archive_slices",
+        "_evaluate_syn_target_match",
+        "_expand_offline_synonyms_safe",
+        "neural_wakeup",
+        "locate_symbols",
+        "slice_rules",
+        "_read_cold_byte_slice",
+        "_load_right_brain_safe",
+        "_wakeup_right_brain_fusion",
+        "handle_request"
+      ],
+      "keywords": [
+        "海马体",
+        "丘脑",
+        "胼胝体",
+        "突触共振",
+        "coupled_neurons",
+        "target_matched",
+        "hippocampus",
+        "FTS5",
+        "byte_offset",
+        "neural_wakeup",
+        "locate_symbols",
+        "slice_rules",
+        "right_brain_recall",
+        "right_brain_memorize",
+        "right_brain_status",
+        "MCP"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "海马体 byte_offset O(1) 冷库直切、丘脑在途双向突触共振与胼胝体 Fail-Open 动态配额融合契约",
+          "associated_rules": [
+            "Rule 3",
+            "Rule 6",
+            "Rule 7",
+            "Rule 13",
+            "Rule 15"
+          ],
+          "invariants": [
+            "1. neural_indexer.py 必须同时记录符号精确 start_line..end_line 与冷归档规则精确 UTF-8 byte_offset / byte_len；",
+            "2. neural_router.py 通过文件流 seek(byte_offset) 执行 O(1) 毫秒级直切，并通过 _load_right_brain_safe / _wakeup_right_brain_fusion 执行胼胝体 Fail-Open 惰性桥接，按代码/文稿主导自适应分配 < 6 KB 联合微胶囊配额，异常回退时左脑 100% 零受扰；",
+            "3. neural_mcp_server.py 通过标准 JSON-RPC Stdio 暴露左脑 3 工具 (neural_wakeup/locate_symbols/slice_rules) 与右脑 3 工具 (right_brain_recall/right_brain_memorize/right_brain_status)；",
+            "4. neural_wakeup 必须融合 detect_unsealed_sensitized_neurons 与 find_sensitized_incoming_synaptic_edges 激活在途致敏上游入边突触传导，并将主核与耦合神经元列表 coupled_neurons 经胼胝体透传至右脑联合唤醒微胶囊 (Rule 15)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_indexer.py",
+              "scope": "build_hippocampus_index",
+              "pattern": "byte_offset",
+              "description": "守护海马体索引入库冷归档规则精确 UTF-8 字节偏移量 (Rule 3)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_router.py",
+              "scope": "_read_cold_byte_slice",
+              "pattern": "seek\\(",
+              "description": "守护丘脑路由器基于 byte_offset 的 O(1) 文件流毫秒直切实现 (Rule 3)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_router.py",
+              "pattern": "synaptic_edges",
+              "description": "守护丘脑唤醒 1 跳有向突触电位扩散链路不丢失 (Rule 3, Rule 6)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_router.py",
+              "scope": "_load_right_brain_safe",
+              "pattern": "import\\s+right_brain[\\s\\S]*except\\s+Exception",
+              "description": "守护胼胝体 Fail-Open 惰性导入右脑模块确保异常回退时左脑 100% 零受扰契约 (Rule 13)"
+            },
+            {
+              "file": "tools/neural_router.py",
+              "scope": "neural_wakeup",
+              "pattern": "find_sensitized_incoming_synaptic_edges[\\s\\S]+?coupled_neurons=coupled_neuron_ids",
+              "description": "守护在途致敏上游入边突触传导与胼胝体耦合神经元透传契约 (Rule 15)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_mcp_server.py",
+              "scope": "handle_request",
+              "pattern": "neural_wakeup",
+              "description": "守护本地 Stdio MCP Server 暴露 neural_wakeup 核心工具分发契约 (Rule 3)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "TARGET_MATCHED_FULL_GUARD_EXPANSION",
+          "associated_rules": [
+            "Rule 21"
+          ],
+          "test_archetype": "wakeup_target_and_drift",
+          "invariants": [
+            "1. neural_router.py 必须通过 _evaluate_syn_target_match 精确匹配 --target 指向的突触与守卫集合并记录至 target_matched_by_nid；",
+            "2. neural_wakeup 对 target_matched 精确命中突触必须置顶并取消单核 Top-1/Top-2 折叠与 guards[:1] 截断全量展开命中守卫（仅受 --max-tokens 兜底，无 --target 保持节流）。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neural_router.py",
+              "scope": "neural_wakeup",
+              "pattern": "target_matched_by_nid[\\s\\S]+?if\\s+nid_tm:[\\s\\S]+?\\*\\(target_matched\\)\\*[\\s\\S]+?chosen_guards[\\s\\S]+?sorted\\(m_gids\\)",
+              "forbidden_patterns": [
+                "matched_items\\[:[12]\\]",
+                "chosen_guards\\s*=\\s*guards\\[:1\\]"
+              ],
+              "description": "守护 neural_wakeup 对 --target 精确命中标记 target_matched 并全量展开命中守卫，禁止退化为 matched_items[:1/:2] 折叠或 chosen_guards = guards[:1] 截断 (Rule 21)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "OFFLINE_SYNONYMS_LINKAGE_AND_MCP_SEAL_TOOL",
+          "associated_rules": [
+            "Rule 26"
+          ],
+          "test_archetype": "v310_universal_five_pillars",
+          "invariants": [
+            "1. 支柱二：neural_router.py 必须经 _expand_offline_synonyms_safe 安全桥接右脑零依赖同义词扩展，严禁外部网络请求或子进程；",
+            "2. 支柱四：neural_mcp_server.py (母仓与 payload 镜像) 必须在 build_tools_schema 暴露第 7 工具 memory_seal，实现零第三方依赖 Stdio MCP 单卡原子结单。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/neural_router.py",
+              "scope": "_expand_offline_synonyms_safe",
+              "pattern": "expand_offline_synonyms",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱二：守护 neural_router.py _expand_offline_synonyms_safe 离线安全联动 expand_offline_synonyms 且禁网络/子进程 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_router.py",
+              "scope": "_expand_offline_synonyms_safe",
+              "pattern": "expand_offline_synonyms",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱二：守护 payload 镜像 neural_router.py 的 _expand_offline_synonyms_safe 同步保持零依赖离线桥接 (Rule 26)"
+            },
+            {
+              "file": "tools/neural_mcp_server.py",
+              "scope": "build_tools_schema",
+              "pattern": "\"name\":\\s*\"memory_seal\"",
+              "forbidden_patterns": [
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 tools/neural_mcp_server.py build_tools_schema 注册第 7 MCP 工具 memory_seal (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/neural_mcp_server.py",
+              "scope": "build_tools_schema",
+              "pattern": "\"name\":\\s*\"memory_seal\"",
+              "forbidden_patterns": [
+                "shell\\s*=\\s*True"
+              ],
+              "description": "支柱四：守护 payload 镜像 neural_mcp_server.py build_tools_schema 同步注册第 7 MCP 工具 memory_seal (Rule 26)"
+            }
+          ]
+        }
+      ]
+    },
+    "NEURON_UNIVERSAL_INSTALLER_SYNC": {
+      "name": "7 端通用一键安装器、256k 硬件水位熔断 Hook、母仓双向同步打包与子进程防挂死总控",
+      "description": "掌管 7 大主流智能体幂等无损部署与卸载、desktop-context 侧边栏监视器默认一体化一键打包自动安装与 --no-context-monitor 显式跳过开关 (installer/install.py)、256k 硬件级水位传感器、弹性水位解算、自动/手动四态同源双脑保鲜、全局 PreToolUse(run_command) 防挂死拦截与 180s 看门狗覆写守护进程 (context_guard_hook.py)、跨平台防挂死启动器 (install_windows.ps1) 以及母仓与本机 ~/.gemini/config 就地差分同步、确定性打包及隔离冒烟校验工具 (tools/sync_and_pack.py)。",
+      "source_files": [
+        "installer/install.py",
+        "installer/install_windows.ps1",
+        "installer/payload/rules/context-routing.md",
+        "installer/payload/skills/auto-swarm/SKILL.md",
+        "tools/sync_and_pack.py",
+        "tools/context_guard_hook.py",
+        "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py"
+      ],
+      "anchor_symbols": [
+        "GRANULARITY_LINE",
+        "SYNC_SOP_LINE",
+        "BEGIN_MARKER",
+        "upsert_marked_block",
+        "resolve_context_monitor_payload_dir",
+        "_atomic_copy_file_with_verify",
+        "_verify_dashboard_html_markers",
+        "_find_listening_pid_on_loopback_port",
+        "restart_resident_desktop_context_sidecar",
+        "install_context_monitor_plugin",
+        "install_agent",
+        "run_init_project",
+        "pull_live_to_hub",
+        "push_hub_to_live",
+        "_sync_payload_desktop_context",
+        "_verify_desktop_context_three_source_sync",
+        "pack_universal_bundle",
+        "verify_universal_bundle",
+        "compute_context_state",
+        "checkpoint_newer_than_generation",
+        "resolve_effective_thresholds",
+        "_refresh_hippocampus_incremental_safe",
+        "_capture_relay_checkpoint_safe",
+        "_poke_sidecar_backfill",
+        "handle_session_start",
+        "handle_pre_invocation",
+        "handle_pre_tool_use",
+        "inspect_run_command_for_hang_risk",
+        "handle_run_command_pre_tool_use",
+        "handle_stop",
+        "_clean_ws_path",
+        "_log_hook_error",
+        "_detect_fallback_synth_mode",
+        "_synthesize_fallback_relay_file",
+        "_extract_hub_broadcast_layer",
+        "build_antigravity_hook_entry",
+        "upsert_antigravity_hooks",
+        "remove_antigravity_hooks",
+        "_upsert_live_antigravity_hooks"
+      ],
+      "keywords": [
+        "安装包",
+        "通用安装",
+        "install.py",
+        "desktop-context",
+        "--no-context-monitor",
+        "一体化打包",
+        "三源镜像",
+        "热重启",
+        "shutdown-for-upgrade",
+        "Fail-Closed",
+        "SHA-256",
+        "sync_and_pack",
+        "context_guard_hook",
+        "hooks.json",
+        "run_command",
+        "NotificationTimeoutSeconds",
+        "防挂死",
+        "看门狗",
+        "PARTIAL_HANDOVER",
+        "SESSION_RELAY",
+        "Stop",
+        "relay_state",
+        "warn_ratio",
+        "双脑保鲜",
+        "poke-relay",
+        "poke-backfill",
+        "trajectory_metadata_blob",
+        "STANDBY_READY",
+        "_clean_ws_path",
+        "_synthesize_fallback_relay_file",
+        "auto_synthesized_cids",
+        "relay_hook.log",
+        "打包",
+        "pull-live",
+        "push-live",
+        "DEVNULL",
+        "PowerShell",
+        "7端",
+        "颗粒度",
+        "分包规则",
+        "L3-A",
+        "L3-B",
+        "run_workflow",
+        "auto-swarm"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "7 端幂等标记块合并、desktop-context 一体化自动安装、算术行号硬预算与 PARTIAL_HANDOVER 规则单源注入及隐私清零守护",
+          "associated_rules": [
+            "Rule 4",
+            "Rule 6",
+            "Rule 7",
+            "Rule 9",
+            "Rule 16"
+          ],
+          "invariants": [
+            "1. 共享规则文档必须通过 BEGIN_MARKER / END_MARKER 幂等替换或卸载剥离，严禁暴力覆盖用户原有手写配置；",
+            "2. 7 端全局防压缩规则共享单源常量 GRANULARITY_LINE（主窗 <=4 次/600 行、Orchestrator 接管、算术行号预算与 PARTIAL_HANDOVER 熔断）与 SYNC_SOP_LINE（五步封版 SOP）；",
+            "3. 全仓严禁硬编码个人用户名路径，统一使用 os.path.expanduser(\"~\") 动态解析；",
+            "4. install_agent 必须通过 resolve_context_monitor_payload_dir 与 install_context_monitor_plugin 为 Antigravity 默认一体化安装 desktop-context 上下文监视器（其余 6 端同步分发离线总控台资产），并保留 --no-context-monitor 显式跳过开关 (Rule 16)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/install.py",
+              "pattern": "BEGIN_MARKER\\s*=\\s*\"<!-- BEGIN: THREE-TIER-MEMORY-CONTEXT-ROUTING -->\"",
+              "description": "守护 7 端共享配置文件幂等合并起止锚点常量 (Rule 4)"
+            },
+            {
+              "file": "installer/install.py",
+              "pattern": "GRANULARITY_LINE\\s*=",
+              "description": "守护 >3,000 行巨石单文件施工颗粒度上限与行号重校准全局单源常量 (Rule 6)"
+            },
+            {
+              "file": "installer/install.py",
+              "pattern": "GRANULARITY_LINE\\s*=\\s*\\([\\s\\S]+?PARTIAL_HANDOVER",
+              "description": "守护 7 端全局规则单源常量 GRANULARITY_LINE 内嵌算术行号硬预算与 PARTIAL_HANDOVER 熔断契约 (Rule 9)"
+            },
+            {
+              "file": "installer/install.py",
+              "pattern": "SYNC_SOP_LINE\\s*=",
+              "description": "守护「同步记忆系统 / 封版归档」五步原子闭环全局单源常量 (Rule 7)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "install_agent",
+              "pattern": "if\\s+not\\s+no_context_monitor:[\\s\\S]+?install_context_monitor_plugin\\(plugin_dir,\\s*home_dir\\)[\\s\\S]+?--no-context-monitor",
+              "description": "守护 desktop-context 上下文监视器默认一体化自动安装与 --no-context-monitor 显式跳过开关契约 (Rule 16)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "get_live_gemini_paths",
+              "pattern": "os\\.path\\.join\\(home_dir,\\s*\"\\.gemini\",\\s*\"config\"\\)",
+              "forbidden_pattern": "C:\\\\\\\\Users\\\\\\\\|/Users/|/home/",
+              "description": "守护母仓双向同步路径解析器动态寻址且严禁硬编码个人绝对路径 (Rule 4)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "pattern": "expanduser\\(\"~\"\\)",
+              "description": "守护母仓双向同步脚本动态解析用户目录、严守隐私清零红线 (Rule 4)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "跨平台启动器编码/切片防退化、Unix 权限归一化与子进程 DEVNULL 防挂死防线",
+          "associated_rules": [
+            "Rule 5"
+          ],
+          "invariants": [
+            "1. install_windows.ps1 严禁使用单元素数组切片 @PrefixArgs Splatting 防止 '-B' 被拆为 '-' 'B' 导致 python 读 stdin 永久阻塞；",
+            "2. pack_universal_bundle 必须强制 .sh 与 pre-commit* 纯 LF 行尾及 0o100755 权限；",
+            "3. 所有自动化 subprocess.run 必须显式指定 stdin=subprocess.DEVNULL 与 timeout。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/install_windows.ps1",
+              "pattern": "\\$PythonExe\\s+-B\\s+\\$ScriptPath",
+              "forbidden_pattern": "@PrefixArgs",
+              "description": "守护 PowerShell 启动器显式 -B 传参并禁止回退 @PrefixArgs 切片退化缺陷 (Rule 5)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "run_init_project",
+              "pattern": "subprocess\\.DEVNULL",
+              "description": "守护安装器项目脚手架子进程显式关闭 stdin 防挂死 (Rule 5)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "pack_universal_bundle",
+              "pattern": "0o100755",
+              "description": "守护通用 zip 发行包内 Unix 脚本纯 LF 与 0o100755 可执行权限位 (Rule 5)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "verify_universal_bundle",
+              "pattern": "stdin=subprocess\\.DEVNULL,\\s*timeout=30",
+              "description": "守护 7 端与启动器隔离沙箱冒烟测试子进程 DEVNULL + timeout 防挂死契约 (Rule 5)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "256k 硬件水位传感器熔断守护 (context_guard_hook.py)、弹性水位解算、四态同源双脑保鲜、Stop 自动入队跨窗接力、非阻塞睡眠补算轻推与全局 PreToolUse(run_command) 防挂死看门狗防线",
+          "associated_rules": [
+            "Rule 9",
+            "Rule 10",
+            "Rule 12",
+            "Rule 15",
+            "Rule 17",
+            "Rule 18"
+          ],
+          "invariants": [
+            "1. context_guard_hook.py 在 compute_context_state 中必须通过 checkpoint_newer_than_generation 识别新压缩步并重置活跃水位，严防自动压缩后永久误锁死；",
+            "2. handle_pre_tool_use 必须对核心记忆/接力文件豁免 (is_exempt_read_path)，在 84%~90% 仅放行 <=60 行极窄切片，>=90% 返回 deny 硬熔断并按子代理 (PARTIAL_HANDOVER) / 主窗 (SESSION_RELAY.md) 分流；",
+            "3. install.py 与 sync_and_pack.py 通过唯一键名 three-tier-memory-context-guard 幂等维护 ~/.gemini/config/hooks.json（含 SessionStart / PreInvocation / PreToolUse[read_file, run_command] / Stop）且卸载零残留；",
+            "4. handle_stop 必须执行子代理豁免、terminationReason 白名单（拦截 USER_CANCELED）与文件指纹幂等去重后原子入队 relay_state.json 并唤醒 /poke-relay，且 handle_pre_invocation 在非接力人类发言时自动归零 current_hops；",
+            "5. resolve_effective_thresholds 必须同源解算 relay_state.json 45%~85% 弹性水位并在 >=450k 大窗口收敛 <=62%，且 handle_stop 必须在检查自动接力开关前同源执行 _refresh_hippocampus_incremental_safe 左脑增量重刷与 _capture_relay_checkpoint_safe 右脑检查点沉淀，确保自动/手动四态换窗双脑零失步 (Rule 15)；",
+            "6. handle_stop 完成情景对话增量摄取后，必须调用 _poke_sidecar_backfill 以 <= 0.35s 短超时非阻塞轻推 Sidecar /poke-backfill，零延迟触发后台 15s 空闲睡眠整理向量补算 (Rule 17)；",
+            "7. handle_run_command_pre_tool_use 必须调用 inspect_run_command_for_hang_risk 在 PreToolUse(run_command) 阶段拦截裸 stdin 阻塞及高挂死风险指令，对非 IsDaemon 且缺失有效 NotificationTimeoutSeconds 的普通命令通过 overwrite 自动注入默认 180s 看门狗，且所有放行/守护/已显式设超时/Fail-Open 路径必须显式返回 {\"decision\": \"allow\"}（严禁返回空 {} 触发 Antigravity 空理由硬拦截）；install.py (build_antigravity_hook_entry) 与 sync_and_pack.py (_upsert_live_antigravity_hooks) 必须同步在 hooks.json 的 PreToolUse 挂载 matcher: run_command (Rule 18)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "compute_context_state",
+              "pattern": "checkpoint_newer_than_generation\\(steps,\\s*chat_start\\)",
+              "description": "守护 context_guard_hook 压缩后活跃水位自动重置不变量防止会话永久误锁死 (Rule 10)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "handle_pre_tool_use",
+              "pattern": "is_exempt_read_path\\(target_path\\)[\\s\\S]+?\"decision\":\\s*\"deny\"",
+              "description": "守护 PreToolUse 豁免文件放行与高水位 deny 物理熔断阀门契约 (Rule 10)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "handle_run_command_pre_tool_use",
+              "pattern": "\"decision\":\\s*\"deny\"[\\s\\S]+?if\\s+is_daemon:[\\s\\S]+?\"overwrite\":\\s*\\{[\\s\\S]+?\"NotificationTimeoutSeconds\":\\s*DEFAULT_RUN_COMMAND_TIMEOUT_SECONDS[\\s\\S]+?except\\s+Exception:[\\s\\S]+?return\\s*\\{\"decision\":\\s*\"allow\"\\}",
+              "description": "守护 PreToolUse(run_command) 风险拦截、IsDaemon 豁免、NotificationTimeoutSeconds 默认 180 自动 overwrite 与显式 decision=allow Fail-Open 契约 (Rule 18)"
+            },
+            {
+              "file": "installer/install.py",
+              "pattern": "ANTIGRAVITY_HOOK_KEY\\s*=\\s*\"three-tier-memory-context-guard\"",
+              "description": "守护全局 hooks.json 幂等挂载与零残留剥离的唯一命名空间键名契约 (Rule 10)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "upsert_antigravity_hooks",
+              "pattern": "data\\[ANTIGRAVITY_HOOK_KEY\\]\\s*=\\s*build_antigravity_hook_entry",
+              "description": "守护 hooks.json 保留用户自定义钩子的幂等写入逻辑 (Rule 10)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "build_antigravity_hook_entry",
+              "pattern": "\"PreToolUse\":\\s*\\[[\\s\\S]+?\"matcher\":\\s*\"run_command\"[\\s\\S]+?--event\\s+PreToolUse",
+              "description": "守护 7 端通用安装器在 PreToolUse 中挂载 matcher: run_command 防挂死守卫契约 (Rule 18)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "_upsert_live_antigravity_hooks",
+              "pattern": "\"PreToolUse\":\\s*\\[[\\s\\S]+?\"matcher\":\\s*\"run_command\"[\\s\\S]+?--event\\s+PreToolUse",
+              "description": "守护本机 --push-live 在 hooks.json 的 PreToolUse 中同步挂载 matcher: run_command 防挂死守卫契约 (Rule 18)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "handle_stop",
+              "pattern": "\"NO_TOOL_CALL\"[\\s\\S]+?fingerprint\\s+in\\s+dispatched",
+              "description": "守护 Stop Hook 过滤 USER_CANCELED 白名单与文件指纹幂等防误拉新窗契约 (Rule 12)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "handle_stop",
+              "pattern": "_refresh_hippocampus_incremental_safe\\(workspaces_list\\)[\\s\\S]+?_capture_relay_checkpoint_safe\\([\\s\\S]+?relay_state\\.get\\(\"enabled\"",
+              "description": "守护自动/手动四态同源停机左脑增量保鲜与右脑检查点沉淀契约 (Rule 15)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "build_antigravity_hook_entry",
+              "pattern": "\"Stop\":\\s*\\[[\\s\\S]+?--event\\s+Stop",
+              "description": "守护 hooks.json 幂等注册 Stop 生命周期处理器契约 (Rule 12)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "FOUR_TIER_ORCHESTRATION_DISPATCH_AND_TELEMETRY",
+          "associated_rules": [
+            "Rule 23",
+            "Rule 24"
+          ],
+          "invariants": [
+            "1. 全局调度路由规则 installer/payload/rules/context-routing.md 与伴生技能 installer/payload/skills/auto-swarm/SKILL.md 必须维持 L1/L2/L3-A(run_workflow)/L3-B(auto-swarm) 四级无冲突编排架构与同工作区写互斥红线，并由 install.py 与 sync_and_pack.py 伴生同步分发；",
+            "2. plugins/desktop-context/sidecars/context/context_report.py 必须在 CHILD_TOOL_TYPES 与 discover_subagents_from_steps 中扩展识别 run_workflow 与 swarm 遥测，并过滤 models/title 元信息调用防幽灵节点污染；",
+            "3. tools/sync_and_pack.py 的 IGNORE_DIR_NAMES 必须永久包含 \"chat_archive\"，防止离线原始聊天流水账随母仓同步或发行包打包泄露污染 (Rule 23, Rule 24)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/rules/context-routing.md",
+              "pattern": "L1[\\s\\S]+?L2[\\s\\S]+?L3-A[\\s\\S]+?run_workflow[\\s\\S]+?L3-B[\\s\\S]+?auto-swarm",
+              "description": "守护全局调度路由规则 context-routing.md 保持 L1/L2/L3-A(run_workflow)/L3-B(auto-swarm) 四级无冲突编排架构 (Rule 23)"
+            },
+            {
+              "file": "installer/payload/skills/auto-swarm/SKILL.md",
+              "pattern": "name:\\s*auto-swarm[\\s\\S]+?workspace:\"share\"[\\s\\S]+?Hard Mutex",
+              "description": "守护 auto-swarm 伴生技能锁定 L3-B 触发条件、workspace:share 隔离红线与同工作区写互斥铁律 (Rule 23)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "pattern": "CHILD_TOOL_TYPES\\s*=\\s*\\{[\\s\\S]+?\"run_workflow\":\\s*\"workflow\"[\\s\\S]+?\"swarm\":\\s*\"swarm\"",
+              "description": "守护 context_report.py CHILD_TOOL_TYPES 注册 run_workflow 与 swarm 四级编排遥测映射 (Rule 23)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "discover_subagents_from_steps",
+              "pattern": "elif\\s+tool_name\\s+in\\s+CHILD_TOOL_TYPES:[\\s\\S]+?tool_name\\s*==\\s*\"run_workflow\"[\\s\\S]+?swarm_action\\s+not\\s+in\\s+\\(\"models\",\\s*\"title\"\\)",
+              "must_be_guarded_by": {
+                "target_pattern": "CHILD_TOOL_TYPES\\[",
+                "guard_pattern": "swarm_action",
+                "before_lines": 0,
+                "after_lines": 4
+              },
+              "description": "守护 discover_subagents_from_steps 纳管 run_workflow/swarm 遥测并在读取 CHILD_TOOL_TYPES 后 4 行内经 swarm_action 过滤 models/title 防幽灵节点污染 (Rule 23)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "pattern": "IGNORE_DIR_NAMES[\\s\\S]+?\"chat_archive\"",
+              "description": "守护 tools/sync_and_pack.py 在 IGNORE_DIR_NAMES 中永久排除 chat_archive 原始聊天流水账防止打包与同步污染 (Rule 23, Rule 24)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "NATIVE_SUBAGENT_DETECT_LINKED_FUSE_AND_STOP_FALLBACK",
+          "associated_rules": [
+            "Rule 25"
+          ],
+          "invariants": [
+            "1. inspect_db 与 compute_context_state 必须优先解码 .db 原生表 trajectory_metadata_blob（field 5 parentConversationId / field 8 subagentSpec / field 17 nestingDepth）精准识别子代理，彻底消除纯系统消息或无人工 USER_INPUT 自动化主窗被误判为子代理而短路豁免的顽疾，无表/空表旧库安全回退 user_steps == 0；",
+            "2. resolve_effective_thresholds 在 eff_warn < WARN_RATIO 时必须采用分段联动公式 eff_soft = min(SOFT_FUSE_RATIO, round(eff_warn + 0.08, 2)) 与 eff_hard = min(HARD_FUSE_RATIO, round(eff_soft + 0.08, 2))（512k/1M 默认 62%→70%→78%），彻底消灭 62%→84% 真空带；",
+            "3. 全链路工作区路径必须经 _clean_ws_path 清洗 file:// URI（含 Windows 盘符、%20 编码与 UNC），关键 Fail-Open 异常经 _log_hook_error 滚动写入 relay_hook.log；",
+            "4. handle_pre_invocation 必须永久废除「若跨阶段任务无法单轮收尾」豁免语并在 >= eff_soft 时发出自动兜底强提示；handle_stop 必须经 7 重门禁（非子代理/无 explicit_opt_out/超 eff_soft/enabled/有效 cid 与工作区/auto_synthesized_cids 与 jobs 防循环锁/next_hop <= max_hops）调用 _synthesize_fallback_relay_file 自动合成 <= 3,800 B 薄交接单（保守默认 STANDBY_READY），并由 handle_session_start 注入严禁重做待命提醒 (Rule 25)。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "inspect_db",
+              "pattern": "trajectory_metadata_blob[\\s\\S]+?compute_context_state\\(steps,\\s*gen,\\s*traj_meta=traj_meta\\)",
+              "description": "守护 inspect_db 优先读取原生 trajectory_metadata_blob 并透传 traj_meta 至 compute_context_state (Rule 25)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "inspect_db",
+              "pattern": "trajectory_metadata_blob[\\s\\S]+?compute_context_state\\(steps,\\s*gen,\\s*traj_meta=traj_meta\\)",
+              "description": "守护 payload 镜像 inspect_db 优先读取原生 trajectory_metadata_blob 并透传 traj_meta 至 compute_context_state (Rule 25)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "compute_context_state",
+              "pattern": "if\\s+traj_meta\\s+is\\s+not\\s+None\\s+and\\s+bool\\(traj_meta\\.fields\\):[\\s\\S]+?traj_meta\\.str\\(5\\)[\\s\\S]+?traj_meta\\.bytes\\(8\\)[\\s\\S]+?traj_meta\\.int\\(17\\)",
+              "description": "守护 compute_context_state 按原生 traj_meta f5/f8/f17 判定子代理防止自动化主窗误杀短路 (Rule 25)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "compute_context_state",
+              "pattern": "if\\s+traj_meta\\s+is\\s+not\\s+None\\s+and\\s+bool\\(traj_meta\\.fields\\):[\\s\\S]+?traj_meta\\.str\\(5\\)[\\s\\S]+?traj_meta\\.bytes\\(8\\)[\\s\\S]+?traj_meta\\.int\\(17\\)",
+              "description": "守护 payload 镜像 compute_context_state 按原生 traj_meta f5/f8/f17 判定子代理防止自动化主窗误杀短路 (Rule 25)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "resolve_effective_thresholds",
+              "pattern": "if\\s+eff_warn\\s*<\\s*WARN_RATIO:[\\s\\S]+?eff_soft\\s*=\\s*min\\(SOFT_FUSE_RATIO,\\s*round\\(eff_warn\\s*\\+\\s*0\\.08,\\s*2\\)\\)[\\s\\S]+?eff_hard\\s*=\\s*min\\(HARD_FUSE_RATIO,\\s*round\\(eff_soft\\s*\\+\\s*0\\.08,\\s*2\\)\\)",
+              "description": "守护 resolve_effective_thresholds 大窗分段联动收紧软/硬熔断线 (62%->70%->78%) 消灭真空带 (Rule 25)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "resolve_effective_thresholds",
+              "pattern": "if\\s+eff_warn\\s*<\\s*WARN_RATIO:[\\s\\S]+?eff_soft\\s*=\\s*min\\(SOFT_FUSE_RATIO,\\s*round\\(eff_warn\\s*\\+\\s*0\\.08,\\s*2\\)\\)[\\s\\S]+?eff_hard\\s*=\\s*min\\(HARD_FUSE_RATIO,\\s*round\\(eff_soft\\s*\\+\\s*0\\.08,\\s*2\\)\\)",
+              "description": "守护 payload 镜像 resolve_effective_thresholds 大窗分段联动收紧软/硬熔断线 (62%->70%->78%) 消灭真空带 (Rule 25)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "handle_pre_invocation",
+              "pattern": "eff_warn,\\s*eff_soft,\\s*_\\s*=\\s*resolve_effective_thresholds[\\s\\S]+?over_soft[\\s\\S]+?自动兜底合成薄交接单",
+              "forbidden_pattern": "若跨阶段任务无法单轮收尾",
+              "description": "守护 handle_pre_invocation 永久禁回退「若跨阶段任务无法单轮收尾」豁免语并在 >= eff_soft 时保留自动兜底强提示 (Rule 25)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "handle_pre_invocation",
+              "pattern": "eff_warn,\\s*eff_soft,\\s*_\\s*=\\s*resolve_effective_thresholds[\\s\\S]+?over_soft[\\s\\S]+?自动兜底合成薄交接单",
+              "forbidden_pattern": "若跨阶段任务无法单轮收尾",
+              "description": "守护 payload 镜像 handle_pre_invocation 永久禁回退「若跨阶段任务无法单轮收尾」豁免语并在 >= eff_soft 时保留自动兜底强提示 (Rule 25)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "handle_stop",
+              "pattern": "explicit_opt_out[\\s\\S]+?auto_synthesized_cids[\\s\\S]+?_synthesize_fallback_relay_file[\\s\\S]+?STANDBY_READY",
+              "forbidden_pattern": "synth_mode\\s*=\\s*['\"]IN_PROGRESS['\"]",
+              "description": "守护 handle_stop 7 重门禁兜底合成薄交接单、explicit_opt_out、auto_synthesized_cids 与保守 STANDBY_READY 契约且禁硬编码 IN_PROGRESS (Rule 25)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "handle_stop",
+              "pattern": "explicit_opt_out[\\s\\S]+?auto_synthesized_cids[\\s\\S]+?_synthesize_fallback_relay_file[\\s\\S]+?STANDBY_READY",
+              "forbidden_pattern": "synth_mode\\s*=\\s*['\"]IN_PROGRESS['\"]",
+              "description": "守护 payload 镜像 handle_stop 7 重门禁兜底合成薄交接单、explicit_opt_out、auto_synthesized_cids 与保守 STANDBY_READY 契约且禁硬编码 IN_PROGRESS (Rule 25)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "handle_session_start",
+              "pattern": "_clean_ws_path\\(ws\\)[\\s\\S]+?AUTO_SYNTHESIZED:\\s*STANDBY_READY",
+              "description": "守护 handle_session_start 经 _clean_ws_path 清洗 file:// 工作区路径并识别 AUTO_SYNTHESIZED: STANDBY_READY 注入待命防重做提醒 (Rule 25)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "SEAL_SYNC_MAP_AND_HUB_BROADCAST_HOOK_LAYER",
+          "associated_rules": [
+            "Rule 26"
+          ],
+          "test_archetype": "v310_universal_five_pillars",
+          "invariants": [
+            "1. 支柱四：tools/sync_and_pack.py 必须在 HUB_PAYLOAD_ENGINE_MAP 中维持 \"seal_memory.py\": \"memory_seal.py\" 双端同源映射；",
+            "2. 支柱五：context_guard_hook.py (母仓与 payload 镜像) 的 _extract_hub_broadcast_layer 必须对非联邦仓库 0 开销早退并将开窗置顶广播硬裁至 max_bytes=600 字节内，严禁外部网络或子进程调用。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/sync_and_pack.py",
+              "pattern": "\"seal_memory\\.py\":\\s*\"memory_seal\\.py\"",
+              "description": "支柱四：守护 tools/sync_and_pack.py 维持 \"seal_memory.py\": \"memory_seal.py\" 双端同源同步映射 (Rule 26)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "_extract_hub_broadcast_layer",
+              "pattern": "max_bytes:\\s*int\\s*=\\s*600[\\s\\S]+?if\\s+not\\s+scope\\.get\\(\"federated\"\\):[\\s\\S]+?return\\s+\"\"[\\s\\S]+?hub_broadcast",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱五：守护 tools/context_guard_hook.py _extract_hub_broadcast_layer 保持非联邦 0 开销早退与 600 字节硬裁，禁外部网络与子进程 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "_extract_hub_broadcast_layer",
+              "pattern": "max_bytes:\\s*int\\s*=\\s*600[\\s\\S]+?if\\s+not\\s+scope\\.get\\(\"federated\"\\):[\\s\\S]+?return\\s+\"\"[\\s\\S]+?hub_broadcast",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱五：守护 payload 镜像 context_guard_hook.py _extract_hub_broadcast_layer 同步保持非联邦 0 开销早退与 600 字节硬裁 (Rule 26)"
+            }
+          ]
+        }
+      ]
+    },
+    "NEURON_DESKTOP_CONTEXT_SIDECAR": {
+      "name": "desktop-context 侧边栏 256k 主/子窗口预算硬锁监控、双标尺与 agentapi 跨窗自动接力引擎",
+      "description": "掌管 Antigravity 会话 protobuf 轨迹实时解析、客户端 256k 请求预算硬锁水位计算、◈ 压缩摘要提取、子代理实时容量与压缩前历史峰值遥测 (context_report.py)、子库 .db-wal 穿透缓存与 15s 空闲睡眠整理后台向量补算守夜 (main.mjs)、官方 agentapi 同工作区海马体护航式 O(1) 跨窗自动接力、/poke-backfill 回环鉴权轻推与 Node 24 keep-alive 释放、跳数熔断与 45%~85% 弹性换窗水位滑块 (relay_engine.mjs / sidecar.json) 以及 [256.0k | 1.0M] 双标尺与一键下钻可视化面板 (index.html)。",
+      "source_files": [
+        "plugins/desktop-context/sidecars/context/context_report.py",
+        "plugins/desktop-context/sidecars/context/main.mjs",
+        "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+        "plugins/desktop-context/sidecars/context/sidecar.json",
+        "plugins/desktop-context/sidecars/context/index.html"
+      ],
+      "anchor_symbols": [
+        "collect_stats",
+        "render_stats",
+        "request_budget",
+        "context_limit",
+        "compaction_tokens",
+        "checkpoint_summary_tokens",
+        "discover_subagents_from_steps",
+        "collect_subagent_telemetry",
+        "render_subagents",
+        "_read_trajectory_metadata",
+        "load_trajectory",
+        "buildCacheKey",
+        "detectRelayStandbyMode",
+        "buildAutoRelayPrompt",
+        "normalizeWarnRatio",
+        "isCurrentEndpointOwner",
+        "resolveRelaySpawnModel",
+        "detectConversationModel",
+        "sanitizeRelayModelId",
+        "discoverLiveLsEndpoint",
+        "collectRelaySpawnHooks",
+        "emitRelaySpawnedExtensions",
+        "processSingleJob",
+        "processRelayQueue",
+        "startRelayDaemon",
+        "handleSuperseded",
+        "startAutoBackfillDaemon",
+        "buildHubCliRequest",
+        "sanitizeEmbeddingFormForProvider",
+        "buildEmbedPingBannerState",
+        "scaleToggle",
+        "budgetSummary",
+        "subagentsSection",
+        "renderSubagentCard",
+        "relaySection"
+      ],
+      "keywords": [
+        "desktop-context",
+        "256k",
+        "1.0M",
+        "压缩监控",
+        "侧边栏",
+        "compacted_summary",
+        "effective_limit",
+        "scaleToggle",
+        "子代理监控",
+        "subagents",
+        "peak_used_tokens",
+        "agentapi",
+        "自动接力",
+        "水位滑块",
+        "trajectory_metadata_blob",
+        "STANDBY_READY",
+        "detectRelayStandbyMode",
+        "emitRelaySpawnedExtensions",
+        "last_relay_event.json",
+        "relay_events.jsonl",
+        "AGY_RELAY_ON_SPAWN_HOOK",
+        "shutdown-for-upgrade",
+        "no-store",
+        "X-TTM-UI-Version",
+        "ttm-ui-version",
+        "热重启",
+        "on_relay_spawned",
+        "buildAutoRelayPrompt",
+        "normalizeWarnRatio",
+        "isCurrentEndpointOwner",
+        "resolveRelaySpawnModel",
+        "set_model_policy",
+        "relay-model-form",
+        "startAutoBackfillDaemon",
+        "poke-backfill",
+        "睡眠整理",
+        "new-conversation",
+        "ANTIGRAVITY_PROJECT_ID",
+        "allows_user_interactions",
+        "buildHubCliRequest",
+        "sanitizeEmbeddingFormForProvider",
+        "embed_ping",
+        "data-emb-preset",
+        "--request-file"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "客户端 256k 预算硬锁水位、◈ 压缩摘要徽章与双标尺切换守护",
+          "associated_rules": [
+            "Rule 8"
+          ],
+          "invariants": [
+            "1. collect_stats 必须结合 request_budget (cwm.int(4)) 与物理 context_limit 精确解算 effective_limit、usable_free 与 reserved 客户端硬锁空间；",
+            "2. 自动压缩产生的检查点摘要必须独立计入 compacted_summary (◈ 徽章)，且侧边栏前端保留 budget / native 双标尺实时切换。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "collect_stats",
+              "pattern": "st\\[\"effective_limit\"\\]\\s*=\\s*eff_limit",
+              "description": "守护客户端真实可用请求预算上限 effective_limit 解算不变量 (Rule 8)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "render_stats",
+              "pattern": "Client cap locked",
+              "description": "守护 >256k 客户端硬锁不可用区显式报告行不丢失 (Rule 8)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "pattern": "\\(\"◈\",\\s*\"Compacted summary\",\\s*\"compacted_summary\"",
+              "description": "守护 ◈ Compacted summary 独立压缩摘要徽章分类定义 (Rule 8)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/index.html",
+              "pattern": "data-scale=\"budget\"",
+              "description": "守护侧边栏前端 [256.0k | 1.0M] 双标尺切换控件契约 (Rule 8)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "子代理实时窗口容量监控、压缩前历史最高水位留存、完工清场防误标与 WAL 穿透下钻守护",
+          "associated_rules": [
+            "Rule 11"
+          ],
+          "invariants": [
+            "1. discover_subagents_from_steps 必须严格限定 TypeName+Prompt 参数判据防 run_command/read_file 历史日志幽灵污染，并仅在回传正文头部或状态字段显式声明时点亮 PARTIAL_HANDOVER；",
+            "2. collect_subagent_telemetry 必须遍历全量 gen_metadata 快照留存压缩前真实历史最高水位 peak_used_tokens，且终态判定必须优先检查 last_reply_step > last_dispatch_step 为 completed（优先于 killed_step > last_dispatch_step），防止主脑收工 manage_subagents(Action='kill_all') 清场将已完结子代理误标为 killed；",
+            "3. main.mjs 的 buildCacheKey 必须纳入子代理 .db/.db-wal 文件戳以消除父窗休眠期缓存盲区。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "discover_subagents_from_steps",
+              "pattern": "\"TypeName\"\\s+in\\s+kv\\s+and\\s+\"Prompt\"\\s+in\\s+kv",
+              "description": "守护父库子代理发现严格限定 TypeName+Prompt 判据防历史日志幽灵误匹配 (Rule 11)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "collect_subagent_telemetry",
+              "pattern": "\"peak_used_tokens\":\\s*peak_used",
+              "description": "守护子代理压缩前真实历史最高水位 peak_used_tokens 留存不变量 (Rule 11)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "collect_subagent_telemetry",
+              "pattern": "info\\[\"last_reply_step\"\\]\\s*>\\s*info\\[\"last_dispatch_step\"\\]",
+              "description": "守护子代理完结交卷判定优先于 killed_step 防收工 kill_all 清场误标契约 (Rule 11)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/main.mjs",
+              "scope": "buildCacheKey",
+              "pattern": "\\$\\{id\\}\\.db-wal",
+              "description": "守护 Sidecar 缓存键拼接全部子代理 .db-wal 文件戳穿透父窗休眠盲区契约 (Rule 11)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "Sidecar 官方 agentapi 同工作区 projectId 跨窗全自动海马体护航接力、CONSOLE_TABS 四标签总控台、弹性跳数与水位滑块及 15s 睡眠补算守夜守护",
+          "associated_rules": [
+            "Rule 12",
+            "Rule 14",
+            "Rule 15",
+            "Rule 17"
+          ],
+          "invariants": [
+            "1. sidecar.json 必须声明 allows_user_interactions: true 赋予 Sidecar 跨窗派生完整交互权限；",
+            "2. relay_engine.mjs 在 processRelayQueue 单实例锁与 processSingleJob 中必须先提取源会话 projectId，再注入 ANTIGRAVITY_PROJECT_ID 调用 agentapi new-conversation 拉起同工作区 0 Token 新窗（Windows 直调 language_server.exe 绕过 .bat 多行转义污染）；",
+            "3. applyRelayConfigAction (set_max_hops) 必须支持 1 ~ 100 弹性跳数上限夹逼且单次异常直接标记 failed 严禁死循环重试，index.html 由 CONSOLE_TABS 声明式驱动四标签总控台并在非监控页隔离 2s 轮询重绘防表单失焦；",
+            "4. buildAutoRelayPrompt 必须强制引导新窗口读取 <= 4 KB 薄交接单并首轮携带靶标调用 neural_wakeup 执行 O(1) 海马体切片与双向突触共振（严禁开机盲读全本 PROJECT_HANDOVER.md），且 normalizeWarnRatio 同步守护 45%~85% 换窗水位滑块与 >=450k 大窗口自适应提前换窗契约 (Rule 15)；",
+            "5. startRelayDaemon 必须暴露带 x-relay-token 鉴权的 POST /poke-backfill 回环轻推路由并在关闭时调用 server.closeAllConnections?.() 释放 Node 24 HTTP keep-alive 连接池防进程挂起，联动 main.mjs 的 startAutoBackfillDaemon 15s 空闲防抖 + 10min 兜底巡检实现静默后台批量补算 (Rule 17)。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "processSingleJob",
+              "pattern": "ANTIGRAVITY_PROJECT_ID[\\s\\S]+?new-conversation",
+              "description": "守护 Sidecar 透传 ANTIGRAVITY_PROJECT_ID 调用 new-conversation 同工作区无损接力契约 (Rule 12)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "discoverLiveLsEndpoint",
+              "pattern": "isPidAlive\\([\\s\\S]+?tcpProbePort\\(",
+              "description": "守护 discoverLiveLsEndpoint 跳过僵尸死 PID 并经 TCP 探活校验 hub_*.json 实时 LS 端口契约 (Rule 12)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "execAgentApiWithReconnect",
+              "pattern": "SIDECAR_SUPERSEDED[\\s\\S]+?discoverLiveLsEndpoint[\\s\\S]+?setActiveLsOverride",
+              "description": "守护 execAgentApiWithReconnect 遇连接拒绝先验所有权栅栏防僵尸劫持、再自动重探活端并单次重试契约 (Rule 12)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "buildAutoRelayPrompt",
+              "pattern": "neural_wakeup[\\s\\S]+?PROJECT_HANDOVER\\.md[\\s\\S]+?严禁开窗盲目全量通读",
+              "description": "守护 O(1) 海马体按需切片接力引导、禁盲读全本交接书契约 (Rule 15)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/sidecar.json",
+              "pattern": "\"allows_user_interactions\"\\s*:\\s*true",
+              "description": "守护 sidecar.json 声明 allows_user_interactions: true 赋予跨窗派生完整交互权限契约 (Rule 12)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/index.html",
+              "pattern": "const\\s+CONSOLE_TABS\\s*=\\s*\\[[\\s\\S]+?id:\\s*'context'[\\s\\S]+?id:\\s*'federation'[\\s\\S]+?id:\\s*'brains'[\\s\\S]+?id:\\s*'settings'",
+              "description": "守护 index.html CONSOLE_TABS 可插拔四标签总控台注册表契约 (Rule 14)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "pattern": "export\\s+function\\s+applyRelayConfigAction[\\s\\S]+?action\\s*===\\s*'set_max_hops'[\\s\\S]+?Math\\.max\\(1,\\s*Math\\.min\\(100,\\s*rawMax\\)\\)",
+              "description": "守护 relay_engine.mjs max_auto_hops 1~100 跳弹性上限夹逼契约 (Rule 14)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "startRelayDaemon",
+              "pattern": "urlPath\\s*===\\s*'/poke-backfill'[\\s\\S]+?x-relay-token[\\s\\S]+?closeAllConnections",
+              "description": "守护 /poke-backfill 回环鉴权轻推路由与 closeAllConnections Node 24 keep-alive 释放契约 (Rule 17)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "SIDECAR_ZOMBIE_FENCE_AND_WORKSPACE_MODEL_LOCK",
+          "associated_rules": [
+            "Rule 22"
+          ],
+          "invariants": [
+            "1. processSingleJob 必须执行 isCurrentEndpointOwner 僵尸进程栅栏防旧 Sidecar 劫持，经 resolveRelaySpawnModel (pinned > inherit > system) 与 detectConversationModel / sanitizeRelayModelId 解析并清洗目标模型，严禁未经清洗直接拼接 --model 参数，并在提取 newCid 时传入 excludeConversationId 排除源会话/项目 ID 回声；",
+            "2. applyRelayConfigAction (set_model_policy) 与 index.html (#relay-model-form) 必须支持按工作区独立持久化 relay_model_mode / relay_model 至同源 relay_state.json 并经 sanitizeRelayModelId 清洗防 CLI 参数注入；",
+            "3. discoverLiveLsEndpoint 与 execAgentApiWithReconnect 遇断连自动先验所有权栅栏再重探活 LS 端点，新派发成功后按时间戳自动清除过期 last_failed_job。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "processSingleJob",
+              "pattern": "isCurrentEndpointOwner[\\s\\S]+?resolveRelaySpawnModel[\\s\\S]+?excludeConversationId",
+              "forbidden_patterns": [
+                "--model=\\$\\{pendingJob",
+                "--model=\\$\\{preWsEntry",
+                "--model=\\$\\{payload"
+              ],
+              "description": "守护 processSingleJob 强制执行 isCurrentEndpointOwner 僵尸栅栏、resolveRelaySpawnModel 模型解析与 excludeConversationId 回声排除，严禁未经清洗直接拼接 --model 参数防 CLI 注入 (Rule 22)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "applyRelayConfigAction",
+              "pattern": "action\\s*===\\s*'set_model_policy'[\\s\\S]+?sanitizeRelayModelId",
+              "forbidden_pattern": "existing\\.relay_model\\s*=\\s*payload\\.relay_model",
+              "description": "守护 applyRelayConfigAction 的 set_model_policy 经 sanitizeRelayModelId 清洗后持久化且禁止直存原始 payload.relay_model (Rule 22)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/index.html",
+              "pattern": "id=\"relay-model-form\"[\\s\\S]+?action:\\s*'set_model_policy'",
+              "description": "守护 index.html 总控台挂载 #relay-model-form 控制面板并对接 set_model_policy 接口 (Rule 22)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "REPORT_NATIVE_SUBAGENT_AND_ZERO_COUPLING_RELAY_EXTENSIONS",
+          "associated_rules": [
+            "Rule 25"
+          ],
+          "invariants": [
+            "1. context_report.py 的 _read_trajectory_metadata 与 load_trajectory 必须优先解码 .db 原生表 trajectory_metadata_blob，is_subagent_trajectory 优先依据 traj_meta (f5/f8/f17) 判定子代理并在无表/空表旧库时回退 TYPE_USER_INPUT 启发式，同时保留 load() 2-tuple 签名向后兼容；",
+            "2. relay_engine.mjs 的 processSingleJob 与 buildAutoRelayPrompt 必须经 detectRelayStandbyMode 识别 STANDBY_READY 预热换窗，注入严禁重复执行已完成操作的待命引导词；",
+            "3. relay_engine.mjs 的 emitRelaySpawnedExtensions 与 collectRelaySpawnHooks 必须在换窗成功后 Fail-Open 写入标准事件文件 (last_relay_event.json / relay_events.jsonl) 并按序去重非阻塞派发外部回调钩子 (AGY_RELAY_ON_SPAWN_HOOK / on_relay_spawned_hook / hooks/on_relay_spawned.{py,mjs,js})，严禁在通用 relay_engine.mjs 中硬编码 ceo-war-room / war_room 等任何外部业务插件名 (Rule 25)。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "is_subagent_trajectory",
+              "pattern": "if\\s+traj_meta\\s+is\\s+not\\s+None\\s+and\\s+bool\\(traj_meta\\.fields\\):[\\s\\S]+?traj_meta\\.str\\(5\\)[\\s\\S]+?traj_meta\\.bytes\\(8\\)[\\s\\S]+?traj_meta\\.int\\(17\\)[\\s\\S]+?TYPE_USER_INPUT",
+              "description": "守护 is_subagent_trajectory 优先按原生 traj_meta f5/f8/f17 判定子代理并保留 TYPE_USER_INPUT 旧库回退 (Rule 25)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/context_report.py",
+              "scope": "load_trajectory",
+              "pattern": "_read_trajectory_metadata\\(conn\\)",
+              "description": "守护 load_trajectory 经 _read_trajectory_metadata 解码原生 trajectory_metadata_blob 供子代理识别 (Rule 25)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "emitRelaySpawnedExtensions",
+              "pattern": "last_relay_event\\.json[\\s\\S]+?relay_events\\.jsonl[\\s\\S]+?collectRelaySpawnHooks\\(",
+              "forbidden_patterns": [
+                "ceo-war-room",
+                "war_room"
+              ],
+              "description": "守护 emitRelaySpawnedExtensions 原子落盘 last_relay_event.json 与滚动写 relay_events.jsonl、派发外部钩子且严禁硬编码 ceo-war-room/war_room (Rule 25)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "collectRelaySpawnHooks",
+              "pattern": "AGY_RELAY_ON_SPAWN_HOOK[\\s\\S]+?on_relay_spawned\\.py[\\s\\S]+?on_relay_spawned\\.mjs",
+              "forbidden_patterns": [
+                "ceo-war-room",
+                "war_room"
+              ],
+              "description": "守护 collectRelaySpawnHooks 发现 AGY_RELAY_ON_SPAWN_HOOK 与 hooks/on_relay_spawned.{py,mjs,js} 零耦合扩展点且严禁硬编码 ceo-war-room/war_room (Rule 25)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "processSingleJob",
+              "pattern": "detectRelayStandbyMode\\([\\s\\S]+?buildAutoRelayPrompt\\([\\s\\S]+?standbyReady[\\s\\S]+?emitRelaySpawnedExtensions\\([\\s\\S]+?on_relay_spawned_hook",
+              "forbidden_patterns": [
+                "ceo-war-room",
+                "war_room"
+              ],
+              "description": "守护 processSingleJob 经 detectRelayStandbyMode 识别 STANDBY_READY 预热模式并调用 emitRelaySpawnedExtensions 透传 on_relay_spawned_hook，严禁硬编码外部业务插件名 (Rule 25)"
+            }
+          ]
+        }
+      ]
+    },
+    "NEURON_BIONIC_RIGHT_BRAIN": {
+      "name": "仿生右脑双皮层联想网络、星型单向汇报跨部门联邦与四合一可视化治理总控台引擎",
+      "description": "掌管业务文稿章节树皮层与对话情景微卡片皮层双轨入库、50x 批量云端向量补算与每批即时落盘 (embed_texts_batch / backfill_embeddings)、3 跳跨窗接力检查点滚动治理、SQLite float32 零依赖余弦向量 + 全库 IDF 高频词抑制检索、superseded_by 新决策废案压制演化链、同项目跨部门星型单向汇报联邦 (spoke|hub|mesh) SQL 物理硬墙与异项目物理分库隔离 (right_brain.py)、双端同源四标签可视化治理后端、跨联邦/单机 DB 去重全局补算 (embed_backfill_all / _count_pending_embeddings_in_db / auto_backfill)、联邦角色卡片、弹性水位滑块持久化与 status --ping 验活 (memory_dashboard.py)、SessionStart 北极星+未封版 Git 安全带+在途致敏突触+角色隔离对话余温三明治简报 (context_guard_hook.py) 及 DeepSeek 6 工具适配 (deepseek_harness_adapter.py)。",
+      "source_files": [
+        "tools/right_brain.py",
+        "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+        "tools/memory_dashboard.py",
+        "installer/payload/skills/three-tier-memory/scripts/memory_dashboard.py",
+        "tools/context_guard_hook.py",
+        "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+        "installer/payload/deepseek/deepseek_harness_adapter.py"
+      ],
+      "anchor_symbols": [
+        "_normalize_federation_role",
+        "resolve_right_brain_scope",
+        "EmbeddingAdapter",
+        "embed_texts_batch",
+        "backfill_embeddings",
+        "_is_excluded_doc_path",
+        "index_documents",
+        "ingest_transcript_incremental",
+        "memorize_node",
+        "record_relay_checkpoint",
+        "_collapse_dept_relays_in_conn",
+        "expand_offline_synonyms",
+        "list_active_hub_broadcasts",
+        "compact_episodic_nodes",
+        "_compact_episodic_in_conn",
+        "_dot_blob_with_query",
+        "_batch_dot_blobs_with_query",
+        "_is_loopback_http_url",
+        "_probe_local_tcp_reachable",
+        "_strip_url_query",
+        "_is_ollama_default_base_url",
+        "_is_known_foreign_cloud_url",
+        "_is_foreign_model_for_provider",
+        "_sanitize_error_text",
+        "ping",
+        "_fast_json_list",
+        "recall_right_brain",
+        "wakeup_right_brain",
+        "_count_pending_embeddings_in_db",
+        "_describe_workspace_entry",
+        "dispatch_hub_action",
+        "_sanitize_relay_model_id",
+        "apply_standalone_relay_config",
+        "discover_managed_workspaces",
+        "_build_north_star_and_warmth_brief",
+        "_extract_unsealed_git_delta_layer"
+      ],
+      "keywords": [
+        "右脑",
+        "right_brain",
+        "memory_dashboard",
+        "总控台",
+        "胼胝体",
+        "双皮层",
+        "章节树",
+        "情景记忆",
+        "relay_checkpoint",
+        "compact_episodic_nodes",
+        "episodic_archived",
+        "idx_memory_nodes_meta_cover",
+        "idx_doc_sections_meta_cover",
+        "VECTOR_PREFILTER_THRESHOLD",
+        "VECTOR_RERANK_TOP_K",
+        "VECTOR_RERANK_LEX_SLOTS",
+        "VECTOR_RERANK_ANCHOR_SLOTS",
+        "HTTP_EMBED_TIMEOUT_SEC",
+        "DEFAULT_OLLAMA_KEEP_ALIVE",
+        "OLLAMA_EMBED_TIMEOUT_SEC",
+        "OLLAMA_EMBED_BATCH_TIMEOUT_SEC",
+        "OLLAMA_CONNECT_PROBE_TIMEOUT_SEC",
+        "keep_alive",
+        "_LOOPBACK_NO_PROXY_OPENER",
+        "ProxyHandler",
+        "_is_loopback_http_url",
+        "_probe_local_tcp_reachable",
+        "_batch_dot_blobs_with_query",
+        "_is_ollama_default_base_url",
+        "_is_known_foreign_cloud_url",
+        "_is_foreign_model_for_provider",
+        "_sanitize_error_text",
+        "embed_ping",
+        "sanitizeEmbeddingFormForProvider",
+        "buildHubCliRequest",
+        "实时表单验活",
+        "Ollama 2560d",
+        "set_watermark",
+        "set_model_policy",
+        "chat_archive",
+        "EXCLUDED_DIR_NAMES",
+        "EXCLUDED_REL_PREFIXES",
+        "embedding",
+        "embed_texts_batch",
+        "backfill_embeddings",
+        "embed_backfill_all",
+        "auto_backfill",
+        "gemini-embedding-001",
+        "memory_federation",
+        "星型联邦",
+        "spoke",
+        "hub",
+        "mesh",
+        "filter_dept",
+        "superseded_by",
+        "last_byte_offset",
+        "跨部门联邦",
+        "北极星简报"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "右脑双皮层增量摄取、50x 批量云端向量补算、跨窗接力检查点 3 跳滚动治理、superseded_by 废案压制与星型单向汇报联邦 SQL 物理硬墙契约",
+          "associated_rules": [
+            "Rule 13",
+            "Rule 15",
+            "Rule 16",
+            "Rule 17"
+          ],
+          "invariants": [
+            "1. resolve_right_brain_scope 默认单仓落盘 .memory_cache/right_brain.db 物理隔离，仅在显式配置 .agents/memory_federation.json 时按 federation_project_id 共享同项目跨部门联邦库（本部门 ×1.20 亲和加权）并物理隔离不同大项目；",
+            "2. index_documents 识别代码围栏切分业务 .md/.txt 精确章节区间且排除左脑记忆主档，ingest_transcript_incremental 于 Stop 钩子按 last_byte_offset 增量提取完整情景微卡片；",
+            "3. memorize_node 通过 superseded_by 压制历史旧废案并记录 supersedes 演化边，EmbeddingAdapter 严格限制同模型同维度余弦检索防跨源向量串扰；",
+            "4. record_relay_checkpoint 必须对跨窗 SESSION_RELAY.md 交接切片执行 SHA1 指纹幂等去重，以 weight=0.90 串联前序接力节点，并仅保留最近 3 跳活跃检查点（旧跳自动打标 relay_archived 降权归档）防止长程多跳唤醒膨胀 (Rule 15)；",
+            "5. 星型单向汇报联邦角色由 _normalize_federation_role 严格归一化为 spoke|hub|mesh；recall_right_brain 对 spoke 强制施加 WHERE dept_id = ? SQL 物理硬墙永久锁死本部门并忽略外部 dept_id/filter_dept 越权，非 spoke (hub/mesh) 支持 filter_dept 精确筛查 (Rule 16)；",
+            "6. EmbeddingAdapter.embed_texts_batch 与 backfill_embeddings 必须支持 Gemini batchEmbedContents 与 OpenAI-compatible 批量请求（单批最多 50 条，失败自动二分退避并降级单条）、每批即时 conn.commit() 落盘及精准返回 remaining_pending 统计 (Rule 17)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "resolve_right_brain_scope",
+              "pattern": "federation_project_id[\\s\\S]*LOCAL_DB_REL_PATH",
+              "description": "守护默认本地 .memory_cache 隔离与 memory_federation 跨部门同项目联邦分库隔离契约 (Rule 13)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "pattern": "def\\s+ingest_transcript_incremental\\([\\s\\S]+?SELECT\\s+last_byte_offset[\\s\\S]+?\\.seek\\(last_offset\\)",
+              "description": "守护对话转录按 last_byte_offset 增量游标防重摄取契约 (Rule 13)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "pattern": "def\\s+memorize_node\\([\\s\\S]+?UPDATE\\s+memory_nodes\\s+SET\\s+superseded_by",
+              "description": "守护 semantic 长期语义结晶节点通过 superseded_by 新决策压制旧废案演化链契约 (Rule 13)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "record_relay_checkpoint",
+              "pattern": "hashlib\\.sha1\\([\\s\\S]+?prior_relays\\[2:\\][\\s\\S]+?\"relay_archived\"",
+              "description": "守护跨窗接力检查点 SHA1 幂等去重与 3 跳活跃滚动治理契约 (Rule 15)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "is_spoke\\s*=\\s*bool\\(scope\\[\"federated\"\\]\\s+and\\s+scope_role\\s*==\\s*\"spoke\"\\)[\\s\\S]+?if\\s+is_spoke:[\\s\\S]+?sql_dept_filter\\s*=\\s*scope\\[\"dept_id\"\\][\\s\\S]+?sql_dept_filter\\s*=\\s*norm_filter_dept",
+              "description": "守护星型联邦 spoke 角色 SQL 物理硬墙永久锁死本部门与非 spoke 场景 filter_dept 精确筛查契约 (Rule 16)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "backfill_embeddings",
+              "pattern": "embed_texts_batch\\([\\s\\S]+?conn\\.commit\\(\\)[\\s\\S]+?\"remaining_pending\":\\s*remaining_pending",
+              "description": "守护批量云端向量补算 embed_texts_batch、每批即时提交与 remaining_pending 统计契约 (Rule 17)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "四合一治理总控台密钥脱敏保活、全局去重向量补算开关、双端同源弹性水位滑块与模型策略持久化、联邦角色可视化与 SessionStart 三明治简报防串味契约",
+          "associated_rules": [
+            "Rule 14",
+            "Rule 15",
+            "Rule 16",
+            "Rule 17",
+            "Rule 22"
+          ],
+          "invariants": [
+            "1. memory_dashboard.py 在 dispatch_hub_action (embed_save) 中必须在空密码输入时自动保留已存原密钥（仅 clear_key 显式清空），且全程通过 _build_embedding_overview / _mask_secret 脱敏回显；",
+            "2. context_guard_hook.py 在 _build_north_star_and_warmth_brief 中必须按序组装 _extract_north_star_layer 北极星全貌、_extract_unsealed_git_delta_layer 未封版 Git 实时改动安全带（含在途致敏突触预警，干净态静默）与 _extract_dialogue_warmth_layer 最新 3 条对话余温且总长硬锁 <= 1,500 字；",
+            "3. memory_dashboard.py 在 apply_standalone_relay_config (set_watermark / set_model_policy) 中必须经 _normalize_warn_ratio 与 _sanitize_relay_model_id 校验清洗并经 _atomic_write_json 原子持久化至同源 relay_state.json，严禁直调 open() 旁路原子落盘 (Rule 15, Rule 22)；",
+            "4. _extract_dialogue_warmth_layer 仅在 role == \"mesh\" 时允许跨部门兜底补齐，严格禁止 spoke/hub 开窗余温跨部门串味；_describe_workspace_entry 向总控台联邦面板透传部门与 spoke|hub|mesh 角色配置 (Rule 16)；",
+            "5. memory_dashboard.py 在 dispatch_hub_action (embed_backfill_all) 中必须按 _norm_db_dedup_key 对跨联邦共享库与单机工作区 DB 物理路径去重巡检，结合 _count_pending_embeddings_in_db 汇总全局 remaining_pending，并遵循 auto_backfill 开关与 respect_toggle 守护后台自动睡眠补算 (Rule 17)。"
+          ],
+          "code_guards": [
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/memory_dashboard.py",
+              "scope": "dispatch_hub_action",
+              "pattern": "key_to_save\\s*=\\s*None\\s+if\\s+existing_key\\s+else\\s*\"\"[\\s\\S]+?_build_embedding_overview\\(\\)",
+              "description": "守护 memory_dashboard.py 空密码自动保留原密钥与 _build_embedding_overview 脱敏返回契约 (Rule 14)"
+            },
+            {
+              "file": "tools/memory_dashboard.py",
+              "scope": "dispatch_hub_action",
+              "pattern": "if\\s+act\\s*==\\s*\"embed_backfill_all\":[\\s\\S]+?raw_cfg\\.get\\(\"auto_backfill\"[\\s\\S]+?_norm_db_dedup_key\\(",
+              "description": "守护 embed_backfill_all 跨联邦/单机 DB 去重巡检与 auto_backfill 开关契约 (Rule 17)"
+            },
+            {
+              "file": "tools/memory_dashboard.py",
+              "scope": "apply_standalone_relay_config",
+              "pattern": "action\\s*==\\s*\"set_watermark\"[\\s\\S]+?_normalize_warn_ratio\\([\\s\\S]+?_atomic_write_json\\(state_file",
+              "description": "守护双端同源 set_watermark 弹性水位滑块持久化契约 (Rule 15)"
+            },
+            {
+              "file": "tools/memory_dashboard.py",
+              "scope": "apply_standalone_relay_config",
+              "pattern": "action\\s*==\\s*\"set_model_policy\"[\\s\\S]+?_sanitize_relay_model_id\\([\\s\\S]+?_atomic_write_json\\(state_file",
+              "forbidden_pattern": "\\bopen\\s*\\(",
+              "description": "守护 memory_dashboard.py apply_standalone_relay_config 同源支持 set_model_policy 与 _sanitize_relay_model_id 清洗，且严禁直调 open() 旁路 _atomic_write_json 原子落盘 (Rule 22)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/context_guard_hook.py",
+              "scope": "_build_north_star_and_warmth_brief",
+              "pattern": "_extract_north_star_layer\\(ws_root\\)[\\s\\S]+?_extract_unsealed_git_delta_layer\\(ws_root\\)[\\s\\S]+?_extract_dialogue_warmth_layer\\(ws_root\\)",
+              "description": "守护 SessionStart 北极星全貌 + 未封版 Git 安全带 + 对话余温三明治简报契约 (Rule 14)"
+            },
+            {
+              "file": "tools/context_guard_hook.py",
+              "scope": "_extract_dialogue_warmth_layer",
+              "pattern": "if\\s+federated:[\\s\\S]+?WHERE\\s+superseded_by\\s+IS\\s+NULL\\s+AND\\s+\\(workspace_key\\s*=\\s*\\?\\s+OR\\s+dept_id\\s*=\\s*\\?\\)[\\s\\S]+?if\\s+role\\s*==\\s*\"mesh\"\\s+and\\s+len\\(rows\\)\\s*<\\s*3:",
+              "description": "守护 SessionStart 对话余温层仅在 mesh 角色跨部门兜底补齐、严格禁止 spoke/hub 串味契约 (Rule 16)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "FOUR_TIER_ORCHESTRATION_AND_CHAT_ARCHIVE_EXCLUSION",
+          "associated_rules": [
+            "Rule 23"
+          ],
+          "invariants": [
+            "1. right_brain.py（及 payload 镜像）必须在 EXCLUDED_DIR_NAMES 永久包含 \"chat_archive\" 且在 EXCLUDED_REL_PREFIXES 永久包含 \"docs/chat_archive/\"，严防原始聊天流水账污染业务文稿索引、引爆跨稿突触并耗尽云端向量配额；",
+            "2. _is_excluded_doc_path 必须依次校验 EXCLUDED_LEFT_BRAIN_FILENAMES、EXCLUDED_REL_PREFIXES 与 EXCLUDED_DIR_NAMES，在到达 EXCLUDED_DIR_NAMES 目录排除防线前严禁出现任何 return False 前置短路绕过。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "pattern": "EXCLUDED_DIR_NAMES[\\s\\S]+?\"chat_archive\"[\\s\\S]+?EXCLUDED_REL_PREFIXES[\\s\\S]+?\"docs/chat_archive/\"",
+              "description": "守护 right_brain.py 在 EXCLUDED_DIR_NAMES 与 EXCLUDED_REL_PREFIXES 中永久排除 chat_archive 原始聊天流水账 (Rule 23)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_is_excluded_doc_path",
+              "pattern": "EXCLUDED_REL_PREFIXES[\\s\\S]+?EXCLUDED_DIR_NAMES",
+              "anti_short_circuit": {
+                "anchor_pattern": "EXCLUDED_DIR_NAMES",
+                "jump_pattern": "\\breturn\\s+False\\b",
+                "max_jumps_before": 0
+              },
+              "description": "守护 _is_excluded_doc_path 依次执行 EXCLUDED_REL_PREFIXES 与 EXCLUDED_DIR_NAMES 过滤，并通过 anti_short_circuit 物理封死在到达目录排除防线前的 return False 提前短路绕过 (Rule 23)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "_is_excluded_doc_path",
+              "pattern": "EXCLUDED_REL_PREFIXES[\\s\\S]+?EXCLUDED_DIR_NAMES",
+              "anti_short_circuit": {
+                "anchor_pattern": "EXCLUDED_DIR_NAMES",
+                "jump_pattern": "\\breturn\\s+False\\b",
+                "max_jumps_before": 0
+              },
+              "description": "守护 payload 侧 right_brain.py _is_excluded_doc_path 同步通过 anti_short_circuit 物理封死目录排除防线前的 return False 提前短路绕过 (Rule 23)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "EPISODIC_COMPACTION_AND_COVERING_INDEX_TOPK_RERANK",
+          "associated_rules": [
+            "Rule 24"
+          ],
+          "invariants": [
+            "1. compact_episodic_nodes / _compact_episodic_in_conn 必须以零 Schema 迁移方式将超龄或超容 (max_active) 情景卡标记为 node_kind = 'episodic_archived' 并清空 embed_vec BLOB，永久保护 semantic、最近 keep_recent 条、pinned/protected/relay_checkpoint (_PROTECTED_EPISODIC_TAGS) 及 memory_edges(weight >= 0.85) 强边，严禁物理 DELETE FROM memory_nodes 破坏审计无损留痕；",
+            "2. _ensure_schema 必须幂等创建双覆盖索引 idx_doc_sections_meta_cover 与 idx_memory_nodes_meta_cover；recall_right_brain 拆分为前置列元查询 + 覆盖索引元查询 + 延迟分批回查 embed_vec BLOB 彻底规避 SQLite 12KB overflow 链，经 _fast_json_list 短路空数组并永久排除 episodic_archived；",
+            "3. recall_right_brain 遵循小库 (<= VECTOR_PREFILTER_THRESHOLD) 全量直通、大库按词法/耦合池 ∪ 语义/近期保底池 (VECTOR_RERANK_TOP_K) 延迟回查 BLOB 经 _dot_blob_with_query 精排，全程恪守 Rule 16 spoke SQL 硬墙。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_ensure_schema",
+              "pattern": "CREATE\\s+INDEX\\s+IF\\s+NOT\\s+EXISTS\\s+idx_doc_sections_meta_cover[\\s\\S]+?CREATE\\s+INDEX\\s+IF\\s+NOT\\s+EXISTS\\s+idx_memory_nodes_meta_cover",
+              "description": "守护 _ensure_schema 幂等创建双覆盖索引 idx_doc_sections_meta_cover 与 idx_memory_nodes_meta_cover 支撑零 overflow 拆查询 (Rule 24)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "_ensure_schema",
+              "pattern": "CREATE\\s+INDEX\\s+IF\\s+NOT\\s+EXISTS\\s+idx_doc_sections_meta_cover[\\s\\S]+?CREATE\\s+INDEX\\s+IF\\s+NOT\\s+EXISTS\\s+idx_memory_nodes_meta_cover",
+              "description": "守护 payload 镜像 right_brain.py 的 _ensure_schema 同步创建双覆盖索引 (Rule 24)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "pattern": "_PROTECTED_EPISODIC_TAGS[\\s\\S]+?\"pinned\"[\\s\\S]+?\"protected\"[\\s\\S]+?\"relay_checkpoint\"",
+              "description": "守护 _PROTECTED_EPISODIC_TAGS 永久包含 pinned/protected/relay_checkpoint 防止冷归档误折关键节点 (Rule 24)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_compact_episodic_in_conn",
+              "pattern": "max_active[\\s\\S]+?weight\\s*>=\\s*0\\.85[\\s\\S]+?_PROTECTED_EPISODIC_TAGS[\\s\\S]+?node_kind\\s*=\\s*'episodic_archived'",
+              "forbidden_pattern": "DELETE\\s+FROM\\s+memory_nodes",
+              "description": "守护 _compact_episodic_in_conn 保留 max_active 容量封顶、0.85 强边与保护标签校验及 episodic_archived 零迁移归档，严禁物理 DELETE FROM memory_nodes (Rule 24)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "node_kind\\s*!=\\s*'episodic_archived'[\\s\\S]+?_fast_json_list[\\s\\S]+?VECTOR_PREFILTER_THRESHOLD[\\s\\S]+?VECTOR_RERANK_TOP_K",
+              "forbidden_patterns": [
+                "SELECT\\s+(?:(?!\\bFROM\\b)[\\s\\S])*?\\b(?:summary|tokens_json|embed_model)\\b(?:(?!\\bFROM\\b)[\\s\\S])*?\\bembed_vec\\b",
+                "SELECT\\s+(?:(?!\\bFROM\\b)[\\s\\S])*?\\bembed_vec\\b(?:(?!\\bFROM\\b)[\\s\\S])*?\\b(?:summary|tokens_json|embed_model)\\b",
+                "SELECT\\s+\\*\\s+FROM\\s+(?:memory_nodes|doc_sections)\\b"
+              ],
+              "description": "守护 recall_right_brain 排除 episodic_archived、保留 _fast_json_list 短路与 VECTOR_PREFILTER_THRESHOLD / VECTOR_RERANK_TOP_K 延迟精排，严禁在主表元查询或覆盖索引查询中拉回 embed_vec 触发 overflow 链 (Rule 24)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "node_kind\\s*!=\\s*'episodic_archived'[\\s\\S]+?_fast_json_list[\\s\\S]+?VECTOR_PREFILTER_THRESHOLD[\\s\\S]+?VECTOR_RERANK_TOP_K",
+              "forbidden_patterns": [
+                "SELECT\\s+(?:(?!\\bFROM\\b)[\\s\\S])*?\\b(?:summary|tokens_json|embed_model)\\b(?:(?!\\bFROM\\b)[\\s\\S])*?\\bembed_vec\\b",
+                "SELECT\\s+(?:(?!\\bFROM\\b)[\\s\\S])*?\\bembed_vec\\b(?:(?!\\bFROM\\b)[\\s\\S])*?\\b(?:summary|tokens_json|embed_model)\\b",
+                "SELECT\\s+\\*\\s+FROM\\s+(?:memory_nodes|doc_sections)\\b"
+              ],
+              "description": "守护 payload 镜像 right_brain.py 的 recall_right_brain 同步排除 episodic_archived、保留 Top-K 延迟精排并严禁元查询拉回 embed_vec (Rule 24)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "RELAY_COLLAPSE_OFFLINE_SYNONYMS_AND_HUB_BROADCAST",
+          "associated_rules": [
+            "Rule 26"
+          ],
+          "test_archetype": "v310_universal_five_pillars",
+          "invariants": [
+            "1. 支柱二：record_relay_checkpoint 滑出 3 跳及 _collapse_dept_relays_in_conn 结单折叠必须以 superseded_by + embed_pending = 0 无损收敛，严禁物理 DELETE；expand_offline_synonyms 必须基于 OFFLINE_SYNONYM_DAMPING 与 PROJECT_NEURONS.json / MEMORY_SYNONYMS.json 零网络自适应桥接；",
+            "2. 支柱五：memorize_node 必须对 spoke 越权发 hub_broadcast 抛出 PermissionError 物理硬拒并按槽位以 superseded_by 幂等覆盖旧广播；recall_right_brain 在维持 spoke 私有记忆硬墙下经 _list_active_hub_broadcasts_in_conn 精准放行 hub_broadcast。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "scope": "record_relay_checkpoint",
+              "pattern": "superseded_by\\s*=\\s*\\?,\\s*embed_pending\\s*=\\s*0",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱二：守护 record_relay_checkpoint 滑出 3 跳时置 superseded_by 与 embed_pending = 0 无损折叠且禁物理 DELETE (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "record_relay_checkpoint",
+              "pattern": "superseded_by\\s*=\\s*\\?,\\s*embed_pending\\s*=\\s*0",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱二：守护 payload 镜像 right_brain.py record_relay_checkpoint 同步保持滑出折叠与禁物理 DELETE (Rule 26)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_collapse_dept_relays_in_conn",
+              "pattern": "superseded_by\\s*=\\s*\\?,\\s*embed_pending\\s*=\\s*0",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱二：守护 _collapse_dept_relays_in_conn 结单自动折叠在途检查点并清零 embed_pending 且禁物理 DELETE (Rule 26)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "expand_offline_synonyms",
+              "pattern": "OFFLINE_SYNONYM_DAMPING[\\s\\S]+?_load_project_neuron_synonym_clusters[\\s\\S]+?_load_custom_synonym_clusters",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "https?://",
+                "http\\.client",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱二：守护 expand_offline_synonyms 保留阻尼系数与 PROJECT_NEURONS.json/MEMORY_SYNONYMS.json 零依赖自适应桥接，严禁外部 HTTP 或子进程 (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "expand_offline_synonyms",
+              "pattern": "OFFLINE_SYNONYM_DAMPING[\\s\\S]+?_load_project_neuron_synonym_clusters[\\s\\S]+?_load_custom_synonym_clusters",
+              "forbidden_patterns": [
+                "urllib\\.request",
+                "https?://",
+                "http\\.client",
+                "subprocess\\.(?:run|Popen|call)\\s*\\("
+              ],
+              "description": "支柱二：守护 payload 镜像 right_brain.py expand_offline_synonyms 同步保持零外部 HTTP 与自适应词典桥接 (Rule 26)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "memorize_node",
+              "pattern": "hub_broadcast[\\s\\S]+?PermissionError[\\s\\S]+?superseded_broadcasts[\\s\\S]+?superseded_by",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱五：守护 memorize_node 对 spoke 越权发 hub_broadcast 物理抛 PermissionError 硬拒并按槽位以 superseded_by 覆写旧广播且禁物理 DELETE (Rule 26)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "memorize_node",
+              "pattern": "hub_broadcast[\\s\\S]+?PermissionError[\\s\\S]+?superseded_broadcasts[\\s\\S]+?superseded_by",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱五：守护 payload 镜像 right_brain.py memorize_node 同步保持 spoke 广播硬拒与同槽覆写契约 (Rule 26)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "_list_active_hub_broadcasts_in_conn[\\s\\S]+?hub_broadcasts",
+              "forbidden_patterns": [
+                "DELETE\\s+FROM\\s+memory_nodes"
+              ],
+              "description": "支柱五：守护 recall_right_brain 经 _list_active_hub_broadcasts_in_conn 精准放行联邦 hub_broadcast 且禁物理 DELETE (Rule 26)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "FULL_VECTOR_DIRECT_SCAN_AND_NUMPY_BATCH",
+          "associated_rules": [
+            "Rule 27"
+          ],
+          "invariants": [
+            "1. right_brain.py（母仓与 payload 镜像双端）必须将万级全库向量直扫基线与跨洋冷握手超时锁定为 VECTOR_PREFILTER_THRESHOLD = 20000、VECTOR_RERANK_TOP_K = 20000、VECTOR_RERANK_LEX_SLOTS = 12000、VECTOR_RERANK_ANCHOR_SLOTS = 8000 与 HTTP_EMBED_TIMEOUT_SEC = 4.5，严禁退回旧小阈值 (300/200) 或旧超时 (2.5)；",
+            "2. _batch_dot_blobs_with_query 必须优先通过 NumPy 连续缓冲区 frombuffer(..., dtype=\"<f4\").reshape + mat @ q_arr 批量矩阵点积加速，并在无 NumPy 或异常长度 BLOB 下无缝回退 _dot_blob_with_query 且严禁硬依赖 import numpy 或向外抛出未捕获异常；",
+            "3. recall_right_brain 在文稿与情景双批次精排必须统一接入 _batch_dot_blobs_with_query（严禁退回逐行 _dot_blob_with_query 循环），且超 20,000 兜底保底槽排序必须优先保障 is_semantic 语义结晶 ((x[6], x[5], x[7]))。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "pattern": "HTTP_EMBED_TIMEOUT_SEC\\s*=\\s*4\\.5[\\s\\S]+?VECTOR_PREFILTER_THRESHOLD\\s*=\\s*20000[\\s\\S]+?VECTOR_RERANK_TOP_K\\s*=\\s*20000[\\s\\S]+?VECTOR_RERANK_LEX_SLOTS\\s*=\\s*12000[\\s\\S]+?VECTOR_RERANK_ANCHOR_SLOTS\\s*=\\s*8000",
+              "forbidden_patterns": [
+                "VECTOR_PREFILTER_THRESHOLD\\s*=\\s*300\\b",
+                "VECTOR_RERANK_TOP_K\\s*=\\s*200\\b",
+                "HTTP_EMBED_TIMEOUT_SEC\\s*=\\s*2\\.5\\b"
+              ],
+              "description": "双向防退化守卫：锁死母仓 right_brain.py 万级全库直扫常量 (20000/20000/12000/8000) 与 HTTP_EMBED_TIMEOUT_SEC = 4.5，严禁退回 300/200/2.5 (Rule 27)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "pattern": "HTTP_EMBED_TIMEOUT_SEC\\s*=\\s*4\\.5[\\s\\S]+?VECTOR_PREFILTER_THRESHOLD\\s*=\\s*20000[\\s\\S]+?VECTOR_RERANK_TOP_K\\s*=\\s*20000[\\s\\S]+?VECTOR_RERANK_LEX_SLOTS\\s*=\\s*12000[\\s\\S]+?VECTOR_RERANK_ANCHOR_SLOTS\\s*=\\s*8000",
+              "forbidden_patterns": [
+                "VECTOR_PREFILTER_THRESHOLD\\s*=\\s*300\\b",
+                "VECTOR_RERANK_TOP_K\\s*=\\s*200\\b",
+                "HTTP_EMBED_TIMEOUT_SEC\\s*=\\s*2\\.5\\b"
+              ],
+              "description": "双向防退化守卫：锁死 payload 镜像 right_brain.py 万级全库直扫常量 (20000/20000/12000/8000) 与 HTTP_EMBED_TIMEOUT_SEC = 4.5，严禁退回 300/200/2.5 (Rule 27)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_batch_dot_blobs_with_query",
+              "pattern": "frombuffer\\(buf,\\s*dtype=\"<f4\"\\)\\.reshape[\\s\\S]+?mat\\s*@\\s*q_arr[\\s\\S]+?_dot_blob_with_query",
+              "forbidden_patterns": [
+                "\\braise\\b",
+                "^\\s*import\\s+numpy\\b"
+              ],
+              "description": "双向守卫：守护母仓 _batch_dot_blobs_with_query 走 NumPy 连续缓冲区矩阵点积并无缝回退 _dot_blob_with_query，严禁硬导入 numpy 或直接 raise 中断检索 (Rule 27)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "_batch_dot_blobs_with_query",
+              "pattern": "frombuffer\\(buf,\\s*dtype=\"<f4\"\\)\\.reshape[\\s\\S]+?mat\\s*@\\s*q_arr[\\s\\S]+?_dot_blob_with_query",
+              "forbidden_patterns": [
+                "\\braise\\b",
+                "^\\s*import\\s+numpy\\b"
+              ],
+              "description": "双向守卫：守护 payload 镜像 _batch_dot_blobs_with_query 同步保持 NumPy 连续缓冲区矩阵点积与无缝回退契约，严禁硬导入 numpy 或直接 raise (Rule 27)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "key\\s*=\\s*lambda\\s+x\\s*:\\s*\\(\\s*x\\[6\\]\\s*,\\s*x\\[5\\]\\s*,\\s*x\\[7\\]\\s*\\)[\\s\\S]+?_batch_dot_blobs_with_query[\\s\\S]+?_batch_dot_blobs_with_query",
+              "forbidden_patterns": [
+                "key\\s*=\\s*lambda\\s+x\\s*:\\s*\\(\\s*x\\[5\\]\\s*,\\s*x\\[6\\]\\s*,\\s*x\\[7\\]\\s*\\)",
+                "for\\s+br\\s+in\\s+blob_rows\\s*:[\\s\\S]{0,160}_dot_blob_with_query\\("
+              ],
+              "description": "双向守卫：守护母仓 recall_right_brain 超 20k 兜底优先保障 is_semantic ((x[6], x[5], x[7])) 且文稿/情景双批次接入 _batch_dot_blobs_with_query，严禁退回 (x[5], x[6], x[7]) 或逐行 _dot_blob_with_query 循环 (Rule 27)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "recall_right_brain",
+              "pattern": "key\\s*=\\s*lambda\\s+x\\s*:\\s*\\(\\s*x\\[6\\]\\s*,\\s*x\\[5\\]\\s*,\\s*x\\[7\\]\\s*\\)[\\s\\S]+?_batch_dot_blobs_with_query[\\s\\S]+?_batch_dot_blobs_with_query",
+              "forbidden_patterns": [
+                "key\\s*=\\s*lambda\\s+x\\s*:\\s*\\(\\s*x\\[5\\]\\s*,\\s*x\\[6\\]\\s*,\\s*x\\[7\\]\\s*\\)",
+                "for\\s+br\\s+in\\s+blob_rows\\s*:[\\s\\S]{0,160}_dot_blob_with_query\\("
+              ],
+              "description": "双向守卫：守护 payload 镜像 recall_right_brain 同步优先保障 is_semantic 且双批次接入 _batch_dot_blobs_with_query，严禁退回旧排序键或逐行点积循环 (Rule 27)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "OLLAMA_KEEP_ALIVE_COLDLOAD_AND_LOCAL_PROBE",
+          "associated_rules": [
+            "Rule 28"
+          ],
+          "invariants": [
+            "1. right_brain.py（母仓与 payload 镜像双端）必须锁死本地 GPU 向量底座 Ollama 常量：DEFAULT_OLLAMA_KEEP_ALIVE = \"3m\"、OLLAMA_EMBED_TIMEOUT_SEC = 15.0、OLLAMA_EMBED_BATCH_TIMEOUT_SEC = 120.0 与 OLLAMA_CONNECT_PROBE_TIMEOUT_SEC = 0.35，严禁退化为短超时或默认永驻显存 (-1/forever)；",
+            "2. _probe_local_tcp_reachable 必须通过 urllib.parse.urlparse 判定回环主机 (127.0.0.1/localhost/::1) 并调用 socket.create_connection 在受控预算内预探针（非回环直通 True，localhost 优先 IPv4 后在剩余预算内回退 IPv6），且严禁向外抛出未捕获 raise；",
+            "3. EmbeddingAdapter.embed_text 与 EmbeddingAdapter.embed_texts_batch 在 Ollama 分支发起网络请求前必须先经 _probe_local_tcp_reachable 极速短路降级，请求体必须透传 \"keep_alive\" 并分别采用 OLLAMA_EMBED_TIMEOUT_SEC (15.0s) 与 OLLAMA_EMBED_BATCH_TIMEOUT_SEC (120.0s) 分层超时，严禁回退使用云端 HTTP_EMBED_TIMEOUT_SEC / HTTP_EMBED_BATCH_TIMEOUT_SEC。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "pattern": "DEFAULT_OLLAMA_KEEP_ALIVE\\s*=\\s*\"3m\"[\\s\\S]+?OLLAMA_EMBED_TIMEOUT_SEC\\s*=\\s*15\\.0[\\s\\S]+?OLLAMA_EMBED_BATCH_TIMEOUT_SEC\\s*=\\s*120\\.0[\\s\\S]+?OLLAMA_CONNECT_PROBE_TIMEOUT_SEC\\s*=\\s*0\\.35",
+              "forbidden_patterns": [
+                "DEFAULT_OLLAMA_KEEP_ALIVE\\s*=\\s*[\"'](?:-1|forever)[\"']",
+                "OLLAMA_EMBED_TIMEOUT_SEC\\s*=\\s*(?:[1-4](?:\\.\\d+)?|5(?:\\.0+)?)\\b",
+                "OLLAMA_EMBED_BATCH_TIMEOUT_SEC\\s*=\\s*(?:[1-2]?\\d(?:\\.\\d+)?|30(?:\\.0+)?)\\b"
+              ],
+              "description": "双向防退化守卫：锁死母仓 right_brain.py Ollama 显存释放 DEFAULT_OLLAMA_KEEP_ALIVE=\"3m\"、冷加载超时 (15.0/120.0) 与预探针超时 (0.35)，严禁退化短超时或默认永驻 (-1/forever) (Rule 28)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "pattern": "DEFAULT_OLLAMA_KEEP_ALIVE\\s*=\\s*\"3m\"[\\s\\S]+?OLLAMA_EMBED_TIMEOUT_SEC\\s*=\\s*15\\.0[\\s\\S]+?OLLAMA_EMBED_BATCH_TIMEOUT_SEC\\s*=\\s*120\\.0[\\s\\S]+?OLLAMA_CONNECT_PROBE_TIMEOUT_SEC\\s*=\\s*0\\.35",
+              "forbidden_patterns": [
+                "DEFAULT_OLLAMA_KEEP_ALIVE\\s*=\\s*[\"'](?:-1|forever)[\"']",
+                "OLLAMA_EMBED_TIMEOUT_SEC\\s*=\\s*(?:[1-4](?:\\.\\d+)?|5(?:\\.0+)?)\\b",
+                "OLLAMA_EMBED_BATCH_TIMEOUT_SEC\\s*=\\s*(?:[1-2]?\\d(?:\\.\\d+)?|30(?:\\.0+)?)\\b"
+              ],
+              "description": "双向防退化守卫：锁死 payload 镜像 right_brain.py Ollama 显存释放 DEFAULT_OLLAMA_KEEP_ALIVE=\"3m\"、冷加载超时 (15.0/120.0) 与预探针超时 (0.35)，严禁退化短超时或默认永驻 (-1/forever) (Rule 28)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_probe_local_tcp_reachable",
+              "pattern": "urlparse\\([\\s\\S]+?host\\s+not\\s+in\\s+_LOOPBACK_HOSTS[\\s\\S]+?socket\\.create_connection",
+              "forbidden_patterns": [
+                "\\braise\\b"
+              ],
+              "description": "双向守卫：守护母仓 _probe_local_tcp_reachable 经 urlparse + _LOOPBACK_HOSTS 识别本机回环并调用 socket.create_connection 轻量预探针，严禁向外 raise 破坏 Fail-Open (Rule 28)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "_probe_local_tcp_reachable",
+              "pattern": "urlparse\\([\\s\\S]+?host\\s+not\\s+in\\s+_LOOPBACK_HOSTS[\\s\\S]+?socket\\.create_connection",
+              "forbidden_patterns": [
+                "\\braise\\b"
+              ],
+              "description": "双向守卫：守护 payload 镜像 _probe_local_tcp_reachable 经 urlparse + _LOOPBACK_HOSTS 识别本机回环并调用 socket.create_connection 轻量预探针，严禁向外 raise 破坏 Fail-Open (Rule 28)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "EmbeddingAdapter.embed_text",
+              "pattern": "self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]+?_probe_local_tcp_reachable\\([\\s\\S]+?payload\\[\"keep_alive\"\\][\\s\\S]+?timeout\\s*=\\s*OLLAMA_EMBED_TIMEOUT_SEC",
+              "forbidden_patterns": [
+                "elif\\s+self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]{0,600}timeout\\s*=\\s*HTTP_EMBED_TIMEOUT_SEC"
+              ],
+              "description": "双向守卫：守护母仓 EmbeddingAdapter.embed_text Ollama 分支先调 _probe_local_tcp_reachable 短路、透传 keep_alive 并使用 OLLAMA_EMBED_TIMEOUT_SEC，严禁回退 HTTP_EMBED_TIMEOUT_SEC (Rule 28)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "EmbeddingAdapter.embed_text",
+              "pattern": "self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]+?_probe_local_tcp_reachable\\([\\s\\S]+?payload\\[\"keep_alive\"\\][\\s\\S]+?timeout\\s*=\\s*OLLAMA_EMBED_TIMEOUT_SEC",
+              "forbidden_patterns": [
+                "elif\\s+self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]{0,600}timeout\\s*=\\s*HTTP_EMBED_TIMEOUT_SEC"
+              ],
+              "description": "双向守卫：守护 payload 镜像 EmbeddingAdapter.embed_text Ollama 分支先调 _probe_local_tcp_reachable 短路、透传 keep_alive 并使用 OLLAMA_EMBED_TIMEOUT_SEC，严禁回退 HTTP_EMBED_TIMEOUT_SEC (Rule 28)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "EmbeddingAdapter.embed_texts_batch",
+              "pattern": "_probe_local_tcp_reachable\\([\\s\\S]+?self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]+?payload\\[\"keep_alive\"\\][\\s\\S]+?timeout\\s*=\\s*OLLAMA_EMBED_BATCH_TIMEOUT_SEC",
+              "forbidden_patterns": [
+                "elif\\s+self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]{0,600}timeout\\s*=\\s*HTTP_EMBED_BATCH_TIMEOUT_SEC"
+              ],
+              "description": "双向守卫：守护母仓 EmbeddingAdapter.embed_texts_batch Ollama 分支先调 _probe_local_tcp_reachable 短路、透传 keep_alive 并使用 OLLAMA_EMBED_BATCH_TIMEOUT_SEC，严禁回退 HTTP_EMBED_BATCH_TIMEOUT_SEC (Rule 28)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "EmbeddingAdapter.embed_texts_batch",
+              "pattern": "_probe_local_tcp_reachable\\([\\s\\S]+?self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]+?payload\\[\"keep_alive\"\\][\\s\\S]+?timeout\\s*=\\s*OLLAMA_EMBED_BATCH_TIMEOUT_SEC",
+              "forbidden_patterns": [
+                "elif\\s+self\\.provider\\s*==\\s*\"ollama\"[\\s\\S]{0,600}timeout\\s*=\\s*HTTP_EMBED_BATCH_TIMEOUT_SEC"
+              ],
+              "description": "双向守卫：守护 payload 镜像 EmbeddingAdapter.embed_texts_batch Ollama 分支先调 _probe_local_tcp_reachable 短路、透传 keep_alive 并使用 OLLAMA_EMBED_BATCH_TIMEOUT_SEC，严禁回退 HTTP_EMBED_BATCH_TIMEOUT_SEC (Rule 28)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "LOOPBACK_NO_PROXY_BYPASS_AND_BUNDLE_DOC_SSOT",
+          "associated_rules": [
+            "Rule 29"
+          ],
+          "invariants": [
+            "1. right_brain.py（母仓与 payload 镜像双端）必须固定模块级回环集合 _LOOPBACK_HOSTS = frozenset({\"127.0.0.1\", \"localhost\", \"::1\"}) 与零代理直连器 _LOOPBACK_NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))，严禁移除 ProxyHandler({}) 或改用全局 install_opener；",
+            "2. _is_loopback_http_url 必须经 urllib.parse.urlparse 校验 http/https 协议与 _LOOPBACK_HOSTS 集合，异常一律 Fail-Open 返回 False 且严禁向外 raise；",
+            "3. EmbeddingAdapter._http_post_json 必须按 _is_loopback_http_url(url) 双路分流：本机回环端点走 _LOOPBACK_NO_PROXY_OPENER.open(req, timeout=timeout) 免疫系统/环境变量代理劫持，非回环远端端点保留 urllib.request.urlopen(req, timeout=timeout) 正常代理透传；",
+            "4. tools/sync_and_pack.py 的 pack_universal_bundle 必须调用 _sync_dist_readme 以纯 LF 同步镜像 installer/README.md -> dist/README.md，verify_universal_bundle 必须调用 _verify_dist_readme_mirror 强校验双端纯 LF 与字节级一致，同时 PROJECT_NEURONS.json 的 ssot_version_files 全量纳入 6 项单源版本文件杜绝手册与安装器版本漂移。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "pattern": "_LOOPBACK_HOSTS\\s*=\\s*frozenset\\(\\{[^\\n]*127\\.0\\.0\\.1[^\\n]*localhost[^\\n]*::1[^\\n]*\\}\\)[\\s\\S]+?_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*urllib\\.request\\.build_opener\\(\\s*urllib\\.request\\.ProxyHandler\\(\\{\\}\\)\\s*\\)",
+              "forbidden_patterns": [
+                "_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*(?:None|urllib\\.request\\.build_opener\\(\\s*\\))",
+                "_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*urllib\\.request\\.build_opener\\(\\s*urllib\\.request\\.ProxyHandler\\(\\s*(?:\\)|\\{\\s*[^}\\s])"
+              ],
+              "description": "双向防退化守卫：锁死母仓 right_brain.py 的 _LOOPBACK_HOSTS 与 _LOOPBACK_NO_PROXY_OPENER = build_opener(ProxyHandler({}))，严禁移除空代理映射 (Rule 29)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "pattern": "_LOOPBACK_HOSTS\\s*=\\s*frozenset\\(\\{[^\\n]*127\\.0\\.0\\.1[^\\n]*localhost[^\\n]*::1[^\\n]*\\}\\)[\\s\\S]+?_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*urllib\\.request\\.build_opener\\(\\s*urllib\\.request\\.ProxyHandler\\(\\{\\}\\)\\s*\\)",
+              "forbidden_patterns": [
+                "_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*(?:None|urllib\\.request\\.build_opener\\(\\s*\\))",
+                "_LOOPBACK_NO_PROXY_OPENER\\s*=\\s*urllib\\.request\\.build_opener\\(\\s*urllib\\.request\\.ProxyHandler\\(\\s*(?:\\)|\\{\\s*[^}\\s])"
+              ],
+              "description": "双向防退化守卫：锁死 payload 镜像 right_brain.py 的 _LOOPBACK_HOSTS 与 _LOOPBACK_NO_PROXY_OPENER = build_opener(ProxyHandler({}))，严禁移除空代理映射 (Rule 29)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "_is_loopback_http_url",
+              "pattern": "urllib\\.parse\\.urlparse\\([\\s\\S]+?\"http\"[\\s\\S]+?\"https\"[\\s\\S]+?host\\s+in\\s+_LOOPBACK_HOSTS",
+              "forbidden_patterns": [
+                "\\braise\\b"
+              ],
+              "description": "双向守卫：守护母仓 _is_loopback_http_url 经 urlparse + _LOOPBACK_HOSTS 判定回环 HTTP(S) URL，严禁向外 raise 破坏 Fail-Open (Rule 29)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "_is_loopback_http_url",
+              "pattern": "urllib\\.parse\\.urlparse\\([\\s\\S]+?\"http\"[\\s\\S]+?\"https\"[\\s\\S]+?host\\s+in\\s+_LOOPBACK_HOSTS",
+              "forbidden_patterns": [
+                "\\braise\\b"
+              ],
+              "description": "双向守卫：守护 payload 镜像 _is_loopback_http_url 经 urlparse + _LOOPBACK_HOSTS 判定回环 HTTP(S) URL，严禁向外 raise 破坏 Fail-Open (Rule 29)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "EmbeddingAdapter._http_post_json",
+              "pattern": "if\\s+_is_loopback_http_url\\(url\\):[\\s\\S]+?_LOOPBACK_NO_PROXY_OPENER\\.open\\(req,\\s*timeout=timeout\\)[\\s\\S]+?else:[\\s\\S]+?urllib\\.request\\.urlopen\\(req,\\s*timeout=timeout\\)",
+              "forbidden_patterns": [
+                "with\\s+urllib\\.request\\.urlopen\\(",
+                "urllib\\.request\\.install_opener\\("
+              ],
+              "description": "双向守卫：守护母仓 EmbeddingAdapter._http_post_json 按 _is_loopback_http_url 双路分流（回环走 _LOOPBACK_NO_PROXY_OPENER，远端保留 urlopen），严禁退化直调 urlopen 或全局 install_opener (Rule 29)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "EmbeddingAdapter._http_post_json",
+              "pattern": "if\\s+_is_loopback_http_url\\(url\\):[\\s\\S]+?_LOOPBACK_NO_PROXY_OPENER\\.open\\(req,\\s*timeout=timeout\\)[\\s\\S]+?else:[\\s\\S]+?urllib\\.request\\.urlopen\\(req,\\s*timeout=timeout\\)",
+              "forbidden_patterns": [
+                "with\\s+urllib\\.request\\.urlopen\\(",
+                "urllib\\.request\\.install_opener\\("
+              ],
+              "description": "双向守卫：守护 payload 镜像 EmbeddingAdapter._http_post_json 按 _is_loopback_http_url 双路分流（回环走 _LOOPBACK_NO_PROXY_OPENER，远端保留 urlopen），严禁退化直调 urlopen 或全局 install_opener (Rule 29)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "_sync_dist_readme",
+              "pattern": "\"installer\",\\s*\"README\\.md\"[\\s\\S]+?os\\.path\\.join\\(dist_dir,\\s*\"README\\.md\"\\)[\\s\\S]+?replace\\(b\"\\\\r\\\\n\",\\s*b\"\\\\n\"\\)",
+              "forbidden_patterns": [
+                "shutil\\.copy(?:2|file)?\\("
+              ],
+              "description": "双向守卫：守护 _sync_dist_readme 以纯 LF 镜像 installer/README.md -> dist/README.md，严禁原始字节拷贝带入 CRLF (Rule 29)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "pack_universal_bundle",
+              "pattern": "_sync_dist_readme\\(project_root\\)",
+              "forbidden_patterns": [
+                "shutil\\.copy(?:2|file)?\\([^\\n]*README\\.md"
+              ],
+              "description": "双向守卫：守护 pack_universal_bundle 打包时自动调用 _sync_dist_readme 同步 dist/README.md，防止发行手册与安装器手册脱节 (Rule 29)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "_verify_dist_readme_mirror",
+              "pattern": "\"installer\",\\s*\"README\\.md\"[\\s\\S]+?\"dist\",\\s*\"README\\.md\"[\\s\\S]+?b\"\\\\r\\\\n\"\\s+in\\s+src_bytes[\\s\\S]+?b\"\\\\r\\\\n\"\\s+in\\s+dist_bytes[\\s\\S]+?if\\s+dist_bytes\\s*!=\\s*src_bytes:",
+              "forbidden_patterns": [
+                "if\\s+not\\s+os\\.path\\.isfile\\(dist_readme\\)\\s*:\\s*return",
+                "dist_bytes\\.replace\\(b\"\\\\r\\\\n\""
+              ],
+              "description": "双向守卫：守护 _verify_dist_readme_mirror 强校验 installer/README.md 与 dist/README.md 纯 LF 及字节级一致，严禁静默放行缺失或漂移 (Rule 29)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "verify_universal_bundle",
+              "pattern": "_verify_dist_readme_mirror\\(project_root\\)",
+              "forbidden_patterns": [
+                "except\\s+Exception\\s*:\\s*pass"
+              ],
+              "description": "双向守卫：守护 verify_universal_bundle 必调 _verify_dist_readme_mirror 拦截发行手册漂移，严禁静默吞异常跳过 (Rule 29)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "PANEL_LIVE_PING_AND_PROVIDER_SANITIZATION",
+          "associated_rules": [
+            "Rule 30"
+          ],
+          "invariants": [
+            "1. right_brain.py（母仓与 payload 镜像双端）EmbeddingAdapter._resolve_active_backend 必须经 _is_known_foreign_cloud_url / _is_foreign_model_for_provider / _is_ollama_default_base_url 清洗跨驱动源残留模型与接口地址，且 auto 模式以 not key.startswith(\"sk-\") 判别 Google 官方密钥（全面兼容 AQ.* 与 AIza*，严禁硬编码 AIza 前缀）；",
+            "2. right_brain.py（双端）EmbeddingAdapter.ping 必须经 _probe_local_tcp_reachable 预探针与 _sanitize_error_text 脱敏，精确分类返回 service_unreachable / auth_error / timeout / http_error / model_not_found / rate_limited 与 http_status/dim/latency_ms，严禁向外 raise 或退回静默 embed_text；",
+            "3. memory_dashboard.py（双端）dispatch_hub_action 的 embed_ping 分支必须基于内存临时副本 temp_cfg = dict(existing) 合并表单覆盖（留空 api_key 自动复用磁盘密钥）构造 EmbeddingAdapter(config=temp_cfg, config_path=cfg_path) 并调用 adapter.ping() 实现免保存实时验活与全量密钥脱敏，严禁落盘修改配置文件；",
+            "4. plugins/desktop-context/sidecars/context/index.html 必须提供 data-emb-preset=\"ollama\"（🚀 本地显卡 Ollama 2560d）一键预设、#emb-provider 下拉切换联动 sanitizeEmbeddingFormForProvider 防串味清洗及 doHub('embed_ping', { provider, model, base_url, api_key, keep_alive }) 实时表单透传，严禁退回空载荷 doHub('embed_ping', {})；",
+            "5. plugins/desktop-context/sidecars/context/main.mjs 必须经 buildHubCliRequest 侦测 api_key 敏感字段并强制 useRequestFile 走 mode: 0o600 临时文件 --request-file 安全转发至 memory_dashboard.py（finally 销毁），严禁以明文命令行参数或宽松权限落盘暴露密钥。"
+          ],
+          "code_guards": [
+            {
+              "file": "tools/right_brain.py",
+              "scope": "EmbeddingAdapter._resolve_active_backend",
+              "pattern": "_is_known_foreign_cloud_url\\([\\s\\S]+?_is_foreign_model_for_provider\\([\\s\\S]+?_is_ollama_default_base_url\\(cfg_base\\)[\\s\\S]+?if\\s+not\\s+cfg_key\\.startswith\\(\"sk-\"\\):[\\s\\S]+?if\\s+env_gemini_key\\s+and\\s+not\\s+env_gemini_key\\.startswith\\(\"sk-\"\\):",
+              "forbidden_patterns": [
+                "cfg_key\\.startswith\\(\"AIza\"\\)",
+                "env_gemini_key\\.startswith\\(\"AIza\"\\)"
+              ],
+              "description": "双向防退化守卫：锁死母仓 EmbeddingAdapter._resolve_active_backend 跨驱动源残留清洗（_is_known_foreign_cloud_url/_is_foreign_model_for_provider/_is_ollama_default_base_url）及 auto 模式 sk- 判别兼容 AQ.*，严禁硬编码 AIza 前缀 (Rule 30)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "EmbeddingAdapter._resolve_active_backend",
+              "pattern": "_is_known_foreign_cloud_url\\([\\s\\S]+?_is_foreign_model_for_provider\\([\\s\\S]+?_is_ollama_default_base_url\\(cfg_base\\)[\\s\\S]+?if\\s+not\\s+cfg_key\\.startswith\\(\"sk-\"\\):[\\s\\S]+?if\\s+env_gemini_key\\s+and\\s+not\\s+env_gemini_key\\.startswith\\(\"sk-\"\\):",
+              "forbidden_patterns": [
+                "cfg_key\\.startswith\\(\"AIza\"\\)",
+                "env_gemini_key\\.startswith\\(\"AIza\"\\)"
+              ],
+              "description": "双向防退化守卫：锁死 payload 镜像 EmbeddingAdapter._resolve_active_backend 跨驱动源残留清洗与 auto 模式 sk- 判别兼容 AQ.*，严禁硬编码 AIza 前缀 (Rule 30)"
+            },
+            {
+              "file": "tools/right_brain.py",
+              "scope": "EmbeddingAdapter.ping",
+              "pattern": "_sanitize_error_text\\([\\s\\S]+?_probe_local_tcp_reachable\\(self\\.base_url,\\s*OLLAMA_CONNECT_PROBE_TIMEOUT_SEC\\)[\\s\\S]+?error_kind=\"service_unreachable\"[\\s\\S]+?error_kind=\"auth_error\"[\\s\\S]+?error_kind=\"timeout\"",
+              "forbidden_patterns": [
+                "\\braise\\b",
+                "embed_text\\("
+              ],
+              "description": "双向守卫：守护母仓 EmbeddingAdapter.ping 具备 _probe_local_tcp_reachable 预探针、_sanitize_error_text 脱敏与 service_unreachable/auth_error/timeout 精准诊断，严禁向外 raise 或退回静默 embed_text (Rule 30)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/right_brain.py",
+              "scope": "EmbeddingAdapter.ping",
+              "pattern": "_sanitize_error_text\\([\\s\\S]+?_probe_local_tcp_reachable\\(self\\.base_url,\\s*OLLAMA_CONNECT_PROBE_TIMEOUT_SEC\\)[\\s\\S]+?error_kind=\"service_unreachable\"[\\s\\S]+?error_kind=\"auth_error\"[\\s\\S]+?error_kind=\"timeout\"",
+              "forbidden_patterns": [
+                "\\braise\\b",
+                "embed_text\\("
+              ],
+              "description": "双向守卫：守护 payload 镜像 EmbeddingAdapter.ping 具备 _probe_local_tcp_reachable 预探针、_sanitize_error_text 脱敏与 service_unreachable/auth_error/timeout 精准诊断，严禁向外 raise 或退回静默 embed_text (Rule 30)"
+            },
+            {
+              "file": "tools/memory_dashboard.py",
+              "scope": "dispatch_hub_action",
+              "pattern": "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]+?temp_cfg\\s*=\\s*dict\\(existing\\)[\\s\\S]+?adapter\\s*=\\s*right_brain\\.EmbeddingAdapter\\(config=temp_cfg,\\s*config_path=cfg_path\\)[\\s\\S]+?ping_res\\s*=\\s*adapter\\.ping\\([\\s\\S]+?right_brain\\._sanitize_error_text\\(",
+              "forbidden_patterns": [
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?save_right_brain_config\\(",
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?EmbeddingAdapter\\(\\s*\\)",
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?adapter\\.embed_text\\("
+              ],
+              "description": "双向守卫：守护母仓 dispatch_hub_action embed_ping 基于内存 temp_cfg 构造 EmbeddingAdapter(config=temp_cfg) 调用 adapter.ping() 免保存实时验活并脱敏，严禁落盘改写配置或退回静默 embed_text (Rule 30)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/memory_dashboard.py",
+              "scope": "dispatch_hub_action",
+              "pattern": "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]+?temp_cfg\\s*=\\s*dict\\(existing\\)[\\s\\S]+?adapter\\s*=\\s*right_brain\\.EmbeddingAdapter\\(config=temp_cfg,\\s*config_path=cfg_path\\)[\\s\\S]+?ping_res\\s*=\\s*adapter\\.ping\\([\\s\\S]+?right_brain\\._sanitize_error_text\\(",
+              "forbidden_patterns": [
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?save_right_brain_config\\(",
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?EmbeddingAdapter\\(\\s*\\)",
+                "if\\s+act\\s*==\\s*\"embed_ping\":[\\s\\S]{0,1200}?adapter\\.embed_text\\("
+              ],
+              "description": "双向守卫：守护 payload 镜像 dispatch_hub_action embed_ping 基于内存 temp_cfg 构造 EmbeddingAdapter(config=temp_cfg) 调用 adapter.ping() 免保存实时验活并脱敏，严禁落盘改写配置或退回静默 embed_text (Rule 30)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/index.html",
+              "pattern": "function\\s+sanitizeEmbeddingFormForProvider\\([\\s\\S]+?data-emb-preset=\"ollama\"[\\s\\S]+?e\\.target\\.id\\s*===\\s*'emb-provider'[\\s\\S]+?sanitizeEmbeddingFormForProvider\\([\\s\\S]+?preset\\s*===\\s*'ollama'[\\s\\S]+?doHub\\('embed_ping',\\s*\\{\\s*provider,\\s*model,\\s*base_url,\\s*api_key,\\s*keep_alive",
+              "forbidden_patterns": [
+                "doHub\\('embed_ping',\\s*\\{\\s*\\}\\)",
+                "doHub\\('embed_ping'\\s*\\)"
+              ],
+              "description": "双向守卫：锁死 index.html Tab 4 的 data-emb-preset=\"ollama\" 一键预设、#emb-provider 联动 sanitizeEmbeddingFormForProvider 防串味及 doHub('embed_ping', {...}) 实时表单透传，严禁退回空载荷 doHub('embed_ping', {}) (Rule 30)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/main.mjs",
+              "scope": "buildHubCliRequest",
+              "pattern": "const\\s+hasSecretField\\s*=\\s*typeof\\s+mergedPayload\\.api_key\\s*===\\s*'string'\\s*&&\\s*mergedPayload\\.api_key\\.length\\s*>\\s*0[\\s\\S]+?useRequestFile:\\s*reqJson\\.length\\s*>\\s*8000\\s*\\|\\|\\s*hasSecretField",
+              "forbidden_patterns": [
+                "useRequestFile:\\s*false",
+                "useRequestFile:\\s*reqJson\\.length\\s*>\\s*8000\\s*[,}]"
+              ],
+              "description": "双向守卫：锁死 main.mjs buildHubCliRequest 侦测非空 api_key 强制触发 useRequestFile，严禁取消密钥敏感字段分流 (Rule 30)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/main.mjs",
+              "pattern": "buildHubCliRequest\\(data\\)[\\s\\S]+?if\\s*\\(useRequestFile\\)\\s*\\{[\\s\\S]+?writeFileSync\\(reqFile,\\s*reqJson,\\s*\\{\\s*encoding:\\s*'utf8',\\s*mode:\\s*0o600\\s*\\}\\)[\\s\\S]+?'--request-file',\\s*reqFile",
+              "forbidden_patterns": [
+                "writeFileSync\\(reqFile,\\s*reqJson,\\s*'utf8'\\)",
+                "mode:\\s*0o(?:644|666|755|777)"
+              ],
+              "description": "双向守卫：锁死 main.mjs /api/hub 含密钥请求以 mode: 0o600 落盘临时文件并经 --request-file 安全转发，严禁明文命令行参数或宽松权限暴露密钥 (Rule 30)"
+            }
+          ]
+        },
+        {
+          "domain_archetype": "LIVE_UPGRADE_CACHE_BUST_AND_SIDECAR_HOT_RELOAD",
+          "associated_rules": [
+            "Rule 31"
+          ],
+          "invariants": [
+            "1. plugins/desktop-context/sidecars/context/main.mjs 的 app.page('/') 与双端 memory_dashboard.py 的 _send_html 必须统一输出四项零缓存与版本追踪响应头（Cache-Control: no-store, no-cache, must-revalidate, max-age=0、Pragma: no-cache、Expires: 0、X-TTM-UI-Version），严禁裸返回无 headers 的 text/html 响应或输出可缓存头；",
+            "2. plugins/desktop-context/sidecars/context/relay_engine.mjs 的 startRelayDaemon 必须提供 POST /shutdown-for-upgrade 端点，严格校验 x-relay-token（不匹配返回 403 invalid_token）并在响应结束后触发 handleSuperseded('installer_upgrade_restart') 优雅退场，严禁 GET 触发、无鉴权停机或粗暴 process.exit；",
+            "3. installer/install.py 的 restart_resident_desktop_context_sidecar 必须限定当前 home_dir 优先走回环无代理 POST /shutdown-for-upgrade 优雅退场，并对 sidecar_endpoint.json 与 sidecar.log 双源候选 PID 强制执行 _get_process_cmdline 含 main.mjs 指纹核验后单 PID 精准终止（taskkill /PID <pid> /F 或 SIGTERM），严禁 /T 进程树连坐、/IM 按镜像名盲杀或 pkill/killall 全局清理；",
+            "4. installer/install.py 的 install_context_monitor_plugin 必须对缺失 payload 执行 Fail-Closed 阻断，逐文件经 _atomic_copy_file_with_verify 原子写后 SHA-256 校验，经 _verify_dashboard_html_markers 断言 value=\"ollama\" 与 data-emb-preset=\"ollama\" 后调用 restart_resident_desktop_context_sidecar；",
+            "5. tools/sync_and_pack.py 必须通过 _sync_payload_desktop_context 维护 installer/payload/plugins/desktop-context/ 纯 LF 物理镜像、通过 _verify_desktop_context_three_source_sync 强制校核母仓/镜像/ZIP 三源 SHA-256 全等与无重名条目，并在 push_hub_to_live 中联动触发 restart_resident_desktop_context_sidecar。"
+          ],
+          "code_guards": [
+            {
+              "file": "plugins/desktop-context/sidecars/context/main.mjs",
+              "pattern": "app\\.page\\('/',\\s*\\(\\)\\s*=>\\s*new\\s+Response\\(readFileSync\\(join\\(HERE,\\s*'index\\.html'\\),\\s*'utf8'\\),[\\s\\S]+?'Cache-Control':\\s*'no-store,\\s*no-cache,\\s*must-revalidate,\\s*max-age=0'[\\s\\S]+?'Pragma':\\s*'no-cache'[\\s\\S]+?'Expires':\\s*'0'[\\s\\S]+?'X-TTM-UI-Version':\\s*'[0-9.]+'",
+              "forbidden_patterns": [
+                "app\\.page\\('/',\\s*\\(\\)\\s*=>\\s*new\\s+Response\\([^\\n]+,\\s*\\{\\s*contentType:\\s*'text/html[^']*'\\s*,?\\s*\\}\\s*\\)\\)",
+                "'Cache-Control':\\s*'(?:public|private|max-age=[1-9])"
+              ],
+              "description": "双向守卫：锁死 main.mjs app.page('/') 输出零缓存四响应头（Cache-Control no-store / Pragma / Expires / X-TTM-UI-Version），严禁无 headers 裸返回 text/html 或可缓存响应头 (Rule 31)"
+            },
+            {
+              "file": "plugins/desktop-context/sidecars/context/relay_engine.mjs",
+              "scope": "startRelayDaemon",
+              "pattern": "req\\.method\\s*===\\s*'POST'\\s*&&\\s*urlPath\\s*===\\s*'/shutdown-for-upgrade'[\\s\\S]+?req\\.headers\\['x-relay-token'\\][\\s\\S]+?if\\s*\\(hdrToken\\s*!==\\s*token\\)[\\s\\S]+?res\\.writeHead\\(403[\\s\\S]+?handleSuperseded\\('installer_upgrade_restart'\\)",
+              "forbidden_patterns": [
+                "req\\.method\\s*===\\s*'GET'\\s*&&\\s*urlPath\\s*===\\s*'/shutdown-for-upgrade'",
+                "urlPath\\s*===\\s*'/shutdown-for-upgrade'[\\s\\S]{0,180}?handleSuperseded\\(",
+                "urlPath\\s*===\\s*'/shutdown-for-upgrade'[\\s\\S]{0,600}?process\\.exit\\("
+              ],
+              "description": "双向守卫：锁死 relay_engine.mjs startRelayDaemon 提供 POST /shutdown-for-upgrade + x-relay-token 严格 403 鉴权 + handleSuperseded('installer_upgrade_restart') 优雅退场，严禁 GET 触发、跳过鉴权或粗暴 process.exit (Rule 31)"
+            },
+            {
+              "file": "tools/memory_dashboard.py",
+              "scope": "_send_html",
+              "pattern": "send_header\\(\"Cache-Control\",\\s*\"no-store,\\s*no-cache,\\s*must-revalidate,\\s*max-age=0\"\\)[\\s\\S]+?send_header\\(\"Pragma\",\\s*\"no-cache\"\\)[\\s\\S]+?send_header\\(\"Expires\",\\s*\"0\"\\)[\\s\\S]+?send_header\\(\"X-TTM-UI-Version\",\\s*\"[0-9.]+\"\\)",
+              "forbidden_patterns": [
+                "send_header\\(\"Cache-Control\",\\s*\"(?:public|private|max-age=[1-9])",
+                "send_header\\(\"Content-Length\",\\s*str\\(len\\(raw\\)\\)\\)\\s*\\n\\s*self\\.end_headers\\(\\)"
+              ],
+              "description": "双向守卫：锁死母仓 memory_dashboard.py _send_html 输出完整零缓存四响应头与 X-TTM-UI-Version，严禁省略响应头或启用浏览器缓存 (Rule 31)"
+            },
+            {
+              "file": "installer/payload/skills/three-tier-memory/scripts/memory_dashboard.py",
+              "scope": "_send_html",
+              "pattern": "send_header\\(\"Cache-Control\",\\s*\"no-store,\\s*no-cache,\\s*must-revalidate,\\s*max-age=0\"\\)[\\s\\S]+?send_header\\(\"Pragma\",\\s*\"no-cache\"\\)[\\s\\S]+?send_header\\(\"Expires\",\\s*\"0\"\\)[\\s\\S]+?send_header\\(\"X-TTM-UI-Version\",\\s*\"[0-9.]+\"\\)",
+              "forbidden_patterns": [
+                "send_header\\(\"Cache-Control\",\\s*\"(?:public|private|max-age=[1-9])",
+                "send_header\\(\"Content-Length\",\\s*str\\(len\\(raw\\)\\)\\)\\s*\\n\\s*self\\.end_headers\\(\\)"
+              ],
+              "description": "双向守卫：锁死 payload 镜像 memory_dashboard.py _send_html 输出完整零缓存四响应头与 X-TTM-UI-Version，严禁省略响应头或启用浏览器缓存 (Rule 31)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "restart_resident_desktop_context_sidecar",
+              "pattern": "sidecar_endpoint\\.json[\\s\\S]+?ProxyHandler\\(\\{\\}\\)[\\s\\S]+?/shutdown-for-upgrade[\\s\\S]+?X-Relay-Token[\\s\\S]+?sidecar\\.log[\\s\\S]+?_find_listening_pid_on_loopback_port\\([\\s\\S]+?_get_process_cmdline\\(cand_pid\\)[\\s\\S]+?\"main\\.mjs\"\\s+not\\s+in\\s+cmdline\\.lower\\(\\)[\\s\\S]+?\\[\"taskkill\",\\s*\"/PID\",\\s*str\\(cand_pid\\),\\s*\"/F\"\\]",
+              "forbidden_patterns": [
+                "[\"']/T[\"']",
+                "[\"']/IM[\"']",
+                "\\b(?:pkill|killall|Stop-Process)\\b"
+              ],
+              "description": "双向守卫：锁死 install.py restart_resident_desktop_context_sidecar 的双源 PID 作用域反查、/shutdown-for-upgrade 回环直连与 main.mjs 单进程指纹校验，严禁 taskkill /T 进程树连坐、/IM 镜像盲杀或全局 pkill/killall/Stop-Process (Rule 31)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "_verify_dashboard_html_markers",
+              "pattern": "value=\"ollama\"[\\s\\S]+?data-emb-preset=\"ollama\"[\\s\\S]+?raise\\s+RuntimeError\\(",
+              "forbidden_patterns": [
+                "\\breturn\\s+False\\b",
+                "print\\([^)]*missing"
+              ],
+              "description": "双向守卫：锁死 install.py _verify_dashboard_html_markers 回读断言 value=\"ollama\" 与 data-emb-preset=\"ollama\" 缺失即 Fail-Closed 抛出 RuntimeError，严禁降级为静默警告 (Rule 31)"
+            },
+            {
+              "file": "installer/install.py",
+              "scope": "install_context_monitor_plugin",
+              "pattern": "if\\s+not\\s+src_dir:[\\s\\S]+?raise\\s+RuntimeError\\([\\s\\S]+?_atomic_copy_file_with_verify\\(src_file,\\s*dst_file\\)[\\s\\S]+?_verify_dashboard_html_markers\\(dst_index_html\\)[\\s\\S]+?restart_resident_desktop_context_sidecar\\(home_dir\\)",
+              "forbidden_patterns": [
+                "shutil\\.copy2\\(src_file,\\s*dst_file\\)",
+                "if\\s+not\\s+src_dir:\\s*\\n\\s*return\\b"
+              ],
+              "description": "双向守卫：锁死 install.py install_context_monitor_plugin 缺载荷 Fail-Closed、_atomic_copy_file_with_verify 原子写校验、UI 锚点回读断言与覆盖升级热重启联动，严禁退回裸 copy2 或缺源静默放行 (Rule 31)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "_sync_payload_desktop_context",
+              "pattern": "\"installer\",\\s*\"payload\",\\s*\"plugins\",\\s*\"desktop-context\"[\\s\\S]+?for\\s+rel_posix\\s+in\\s+DESKTOP_CONTEXT_RUNTIME_FILES:[\\s\\S]+?raw_bytes\\.replace\\(b\"\\\\r\\\\n\",\\s*b\"\\\\n\"\\)",
+              "forbidden_patterns": [
+                "shutil\\.copytree\\(",
+                "return\\s+0\\b"
+              ],
+              "description": "双向守卫：锁死 sync_and_pack.py _sync_payload_desktop_context 按精确白名单纯 LF 镜像 10 个 desktop-context 运行文件至 installer/payload/plugins/desktop-context/，严禁整目录 copytree 混入杂项文件 (Rule 31)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "_verify_desktop_context_three_source_sync",
+              "pattern": "actual_payload_files\\s*!=\\s*expected_set[\\s\\S]+?len\\(all_names\\)\\s*!=\\s*len\\(set\\(all_names\\)\\)[\\s\\S]+?hub_sha\\s*==\\s*payload_sha\\s*==\\s*zip_sha",
+              "forbidden_patterns": [
+                "if\\s+not\\s+os\\.path\\.isdir\\(payload_plugin\\):\\s*\\n\\s*return\\b",
+                "hub_sha\\s*==\\s*zip_sha\\s*:"
+              ],
+              "description": "双向守卫：锁死 sync_and_pack.py _verify_desktop_context_three_source_sync 强制验证母仓/物理镜像/ZIP 三源 SHA-256 全等与 ZIP 零重名条目，严禁缺镜像静默跳过或绕过镜像校验 (Rule 31)"
+            },
+            {
+              "file": "tools/sync_and_pack.py",
+              "scope": "push_hub_to_live",
+              "pattern": "_load_installer_module\\(project_root\\)[\\s\\S]+?restart_resident_desktop_context_sidecar\\(home_dir\\)",
+              "forbidden_patterns": [
+                "[\"']/IM[\"']",
+                "\\b(?:pkill|killall|Stop-Process)\\b"
+              ],
+              "description": "双向守卫：锁死 sync_and_pack.py push_hub_to_live 推送完成后复用 install.py 的 restart_resident_desktop_context_sidecar 精准热重启旧 Sidecar，严禁内联粗暴全局查杀 (Rule 31)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "synaptic_edges": [
+    {
+      "from": "NEURON_CORE_MEMORY_ENGINE",
+      "to": "NEURON_HIPPOCAMPUS_THALAMUS_ROUTER",
+      "weight": 0.92,
+      "shared_contract": "当三级记忆文档标题锚点、45KB 冷分卷格式、PROJECT_NEURONS.json 图谱结构（含 anti_short_circuit 防短路守卫与 check_unsynced_memory_drift 漂移门禁）或 detect_unsealed_sensitized_neurons / find_sensitized_incoming_synaptic_edges 在途致敏突触接口变更时，必须同步校准 neural_indexer.py 解析逻辑与 neural_router.py 切片、_evaluate_syn_target_match 定点全量展开及双向共振协议，并执行 --force 全量重建海马体索引",
+      "trigger_symbols": [
+        "verify_health",
+        "check_unsynced_memory_drift",
+        "validate_graph",
+        "_mask_string_literals_preserve_lines",
+        "detect_unsealed_sensitized_neurons",
+        "find_sensitized_incoming_synaptic_edges",
+        "scaffold"
+      ],
+      "associated_rules": [
+        "Rule 1",
+        "Rule 2",
+        "Rule 3",
+        "Rule 15",
+        "Rule 21",
+        "Rule 26"
+      ]
+    },
+    {
+      "from": "NEURON_CORE_MEMORY_ENGINE",
+      "to": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "weight": 0.9,
+      "shared_contract": "当 payload/skills/three-tier-memory 核心脚本（含 FileAnalysisCache 共享缓存与两阶段 O(1) 锚点检索、anti_short_circuit 守卫与 --strict-drift 漂移门禁）、在途致敏检测接口或 L0 256k 防压缩规则更新时，必须同步校准 installer/install.py 的 7 端规则构建器、tools/sync_and_pack.py（含 IGNORE_DIR_NAMES 排除 chat_archive）与 context_guard_hook.py（含 PreToolUse[run_command] 防挂死守卫）并运行 tools/sync_and_pack.py --pack --verify 重新构建通用发行包",
+      "trigger_symbols": [
+        "FileAnalysisCache",
+        "write_antigravity_l0_rule",
+        "check_unsynced_memory_drift",
+        "detect_unsealed_sensitized_neurons",
+        "GRANULARITY_LINE",
+        "SYNC_SOP_LINE",
+        "handle_run_command_pre_tool_use"
+      ],
+      "associated_rules": [
+        "Rule 4",
+        "Rule 6",
+        "Rule 7",
+        "Rule 9",
+        "Rule 15",
+        "Rule 18",
+        "Rule 21",
+        "Rule 24",
+        "Rule 26"
+      ]
+    },
+    {
+      "from": "NEURON_HIPPOCAMPUS_THALAMUS_ROUTER",
+      "to": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "weight": 0.86,
+      "shared_contract": "当 neural_mcp_server.py 启动参数、六大左右脑路由工具 Schema 或 neural_router.py 定点 target_matched 全量展开协议变更时，必须同步更新 installer/install.py 的 MCP 注册逻辑 (bind_mcp_for_agents)、payload 镜像与 DeepSeek 函数工具声明 JSON",
+      "trigger_symbols": [
+        "handle_request",
+        "neural_wakeup",
+        "_evaluate_syn_target_match"
+      ],
+      "associated_rules": [
+        "Rule 3",
+        "Rule 4",
+        "Rule 5",
+        "Rule 13",
+        "Rule 21",
+        "Rule 26"
+      ]
+    },
+    {
+      "from": "NEURON_BIONIC_RIGHT_BRAIN",
+      "to": "NEURON_HIPPOCAMPUS_THALAMUS_ROUTER",
+      "weight": 0.91,
+      "shared_contract": "当 right_brain.py 的 wakeup_right_brain (coupled_neurons 耦合透传)、compact_episodic_nodes (episodic_archived 零迁移冷归档)、双覆盖索引与万级全库向量直扫基线 (VECTOR_PREFILTER_THRESHOLD=20000 / VECTOR_RERANK_TOP_K=20000 / _batch_dot_blobs_with_query NumPy 批量矩阵点积 / HTTP_EMBED_TIMEOUT_SEC=4.5)、本地 Ollama 显存释放、冷加载预探针与回环零代理直连 (DEFAULT_OLLAMA_KEEP_ALIVE=\"3m\" / OLLAMA_EMBED_TIMEOUT_SEC=15.0 / OLLAMA_EMBED_BATCH_TIMEOUT_SEC=120.0 / _probe_local_tcp_reachable 0.35s 回环短路 / _is_loopback_http_url + _LOOPBACK_NO_PROXY_OPENER 绕过系统代理)、embed_texts_batch / backfill_embeddings 批量向量补算状态、_is_excluded_doc_path (chat_archive 原始流水账永久屏蔽)、record_relay_checkpoint 3 跳接力检查点、星型单向汇报联邦角色 (_normalize_federation_role / spoke SQL 硬墙 / filter_dept)、recall_right_brain / memorize_node 接口签名或 resolve_right_brain_scope 寻址结构变更时，必须同步校准 neural_router.py (_wakeup_right_brain_fusion) 与 neural_mcp_server.py 的 7 工具转发协议",
+      "trigger_symbols": [
+        "_normalize_federation_role",
+        "_is_excluded_doc_path",
+        "compact_episodic_nodes",
+        "_batch_dot_blobs_with_query",
+        "_is_loopback_http_url",
+        "_probe_local_tcp_reachable",
+        "embed_texts_batch",
+        "backfill_embeddings",
+        "wakeup_right_brain",
+        "record_relay_checkpoint",
+        "recall_right_brain",
+        "memorize_node",
+        "resolve_right_brain_scope"
+      ],
+      "associated_rules": [
+        "Rule 3",
+        "Rule 13",
+        "Rule 15",
+        "Rule 16",
+        "Rule 17",
+        "Rule 23",
+        "Rule 24",
+        "Rule 26",
+        "Rule 27",
+        "Rule 28",
+        "Rule 29"
+      ]
+    },
+    {
+      "from": "NEURON_BIONIC_RIGHT_BRAIN",
+      "to": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "weight": 0.89,
+      "shared_contract": "当母仓 tools/right_brain.py 变更本地 GPU 向量底座 Ollama 显存释放 (DEFAULT_OLLAMA_KEEP_ALIVE=\"3m\")、冷加载分层超时 (OLLAMA_EMBED_TIMEOUT_SEC=15.0 / OLLAMA_EMBED_BATCH_TIMEOUT_SEC=120.0)、本机回环预探针与零代理直连 (_probe_local_tcp_reachable 0.35s 短路 / _is_loopback_http_url + _LOOPBACK_NO_PROXY_OPENER)、万级全库向量直扫 (_batch_dot_blobs_with_query) 或联邦/回填核心接口时，必须同步保持 installer/payload/skills/three-tier-memory/scripts/right_brain.py 字节级同源，并运行 tools/sync_and_pack.py --pack --verify --push-live（含 _sync_dist_readme / _verify_dist_readme_mirror 校验）确保 7 端发行包、手册镜像与本机全局生效环境一致",
+      "trigger_symbols": [
+        "_is_loopback_http_url",
+        "_probe_local_tcp_reachable",
+        "_batch_dot_blobs_with_query",
+        "embed_texts_batch",
+        "backfill_embeddings",
+        "recall_right_brain"
+      ],
+      "associated_rules": [
+        "Rule 4",
+        "Rule 13",
+        "Rule 16",
+        "Rule 17",
+        "Rule 24",
+        "Rule 26",
+        "Rule 27",
+        "Rule 28",
+        "Rule 29"
+      ]
+    },
+    {
+      "from": "NEURON_HIPPOCAMPUS_THALAMUS_ROUTER",
+      "to": "NEURON_BIONIC_RIGHT_BRAIN",
+      "weight": 0.9,
+      "shared_contract": "当 neural_router.py 调整 < 6 KB 联合微胶囊配额算法、target_matched 定点全展开 (_evaluate_syn_target_match)、coupled_neurons 耦合神经元透传 (_wakeup_right_brain_fusion / _load_right_brain_safe)、neural_mcp_server.py 的 filter_dept 透传或 locate_symbols 文稿章节兜底格式时，必须联动核验 right_brain.py 的星型联邦硬墙与章节/情景/接力检查点渲染预算不溢出",
+      "trigger_symbols": [
+        "neural_wakeup",
+        "_evaluate_syn_target_match",
+        "_load_right_brain_safe",
+        "_wakeup_right_brain_fusion",
+        "handle_request"
+      ],
+      "associated_rules": [
+        "Rule 3",
+        "Rule 13",
+        "Rule 15",
+        "Rule 16",
+        "Rule 21",
+        "Rule 26"
+      ]
+    },
+    {
+      "from": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "to": "NEURON_BIONIC_RIGHT_BRAIN",
+      "weight": 0.88,
+      "shared_contract": "当 context_guard_hook.py (handle_stop / _synthesize_fallback_relay_file / handle_run_command_pre_tool_use / _extract_dialogue_warmth_layer / _poke_sidecar_backfill) 对话转录增量摄取、7 重门禁自动兜底薄交接单检查点沉淀、PreToolUse(run_command) 防挂死看门狗、非阻塞睡眠补算轻推、spoke/hub 余温防串味、_capture_relay_checkpoint_safe 接力检查点沉淀、resolve_effective_thresholds 弹性与大窗联动水位解算、install.py 联邦角色绑定参数或 sync_and_pack.py 打包同步清单（含 IGNORE_DIR_NAMES 排除 chat_archive、_sync_dist_readme / _verify_dist_readme_mirror 纯 LF 手册镜像校验）变更时，必须同步核验 tools/right_brain.py (compact_episodic_nodes / embed_texts_batch / backfill_embeddings / _is_loopback_http_url / _probe_local_tcp_reachable / _is_excluded_doc_path chat_archive 隔离)、memory_dashboard.py (_count_pending_embeddings_in_db / dispatch_hub_action / _describe_workspace_entry / apply_standalone_relay_config set_model_policy / _sanitize_relay_model_id)、payload 脚本与冒烟用例一致",
+      "trigger_symbols": [
+        "handle_stop",
+        "_synthesize_fallback_relay_file",
+        "inspect_run_command_for_hang_risk",
+        "handle_run_command_pre_tool_use",
+        "_poke_sidecar_backfill",
+        "compact_episodic_nodes",
+        "_batch_dot_blobs_with_query",
+        "_is_loopback_http_url",
+        "_probe_local_tcp_reachable",
+        "embed_texts_batch",
+        "_is_excluded_doc_path",
+        "_count_pending_embeddings_in_db",
+        "_normalize_federation_role",
+        "_describe_workspace_entry",
+        "_capture_relay_checkpoint_safe",
+        "_refresh_hippocampus_incremental_safe",
+        "resolve_effective_thresholds",
+        "_sanitize_relay_model_id",
+        "apply_standalone_relay_config",
+        "_sync_dist_readme",
+        "_verify_dist_readme_mirror",
+        "pack_universal_bundle",
+        "push_hub_to_live",
+        "run_init_project"
+      ],
+      "associated_rules": [
+        "Rule 4",
+        "Rule 12",
+        "Rule 13",
+        "Rule 15",
+        "Rule 16",
+        "Rule 17",
+        "Rule 18",
+        "Rule 22",
+        "Rule 23",
+        "Rule 24",
+        "Rule 25",
+        "Rule 26",
+        "Rule 27",
+        "Rule 28",
+        "Rule 29"
+      ]
+    },
+    {
+      "from": "NEURON_DESKTOP_CONTEXT_SIDECAR",
+      "to": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "weight": 0.85,
+      "shared_contract": "当 Antigravity <cid>.db Protobuf 与原生 trajectory_metadata_blob 字段协议演进、context_report.py (_read_trajectory_metadata / load_trajectory / is_subagent_trajectory / run_workflow & swarm 四级编排遥测)、desktop-context 侧边栏插件目录载荷结构变化，或 relay_engine.mjs / main.mjs / sidecar.json 的 isCurrentEndpointOwner 僵尸栅栏、POST /shutdown-for-upgrade 鉴权热退场 (handleSuperseded('installer_upgrade_restart'))、app.page('/') 零缓存四响应头与 X-TTM-UI-Version / id=\"ttm-ui-version\" 版本对齐、discoverLiveLsEndpoint 断连重探测、resolveRelaySpawnModel 按工作区模型锁定继承 (set_model_policy / model-catalog.json)、detectRelayStandbyMode STANDBY_READY 预热待命与 emitRelaySpawnedExtensions 零耦合换窗扩展点、relay_state.json、/poke-relay、/poke-backfill、startAutoBackfillDaemon 15s 空闲睡眠补算、buildAutoRelayPrompt 薄交接单引导与 normalizeWarnRatio 弹性水位协议变更时，必须同步校准同源的 context_guard_hook.py、install.py (install_context_monitor_plugin / restart_resident_desktop_context_sidecar)，并运行 tools/sync_and_pack.py --pack --verify 与 --push-live",
+      "trigger_symbols": [
+        "collect_stats",
+        "collect_subagent_telemetry",
+        "discover_subagents_from_steps",
+        "_read_trajectory_metadata",
+        "load_trajectory",
+        "request_budget",
+        "checkpoint_summary_tokens",
+        "buildCacheKey",
+        "detectRelayStandbyMode",
+        "buildAutoRelayPrompt",
+        "normalizeWarnRatio",
+        "isCurrentEndpointOwner",
+        "resolveRelaySpawnModel",
+        "detectConversationModel",
+        "sanitizeRelayModelId",
+        "discoverLiveLsEndpoint",
+        "emitRelaySpawnedExtensions",
+        "processRelayQueue",
+        "startRelayDaemon",
+        "handleSuperseded",
+        "startAutoBackfillDaemon",
+        "buildHubCliRequest",
+        "scaleToggle"
+      ],
+      "associated_rules": [
+        "Rule 5",
+        "Rule 8",
+        "Rule 10",
+        "Rule 11",
+        "Rule 12",
+        "Rule 15",
+        "Rule 16",
+        "Rule 17",
+        "Rule 22",
+        "Rule 23",
+        "Rule 25",
+        "Rule 30",
+        "Rule 31"
+      ]
+    },
+    {
+      "from": "NEURON_DESKTOP_CONTEXT_SIDECAR",
+      "to": "NEURON_BIONIC_RIGHT_BRAIN",
+      "weight": 0.87,
+      "shared_contract": "当 Sidecar relay_engine.mjs (applyRelayConfigAction set_model_policy / sanitizeRelayModelId / resolveRelaySpawnModel)、main.mjs (app.page('/') 零缓存四响应头与 X-TTM-UI-Version / buildHubCliRequest / --request-file 0o600 敏感密钥安全转发) 或 index.html (id=\"ttm-ui-version\" / #relay-model-form / CONSOLE_TABS / Tab 4 data-emb-preset=\"ollama\" / sanitizeEmbeddingFormForProvider / doHub('embed_ping', {...}) 实时表单免保存验活) 变更按工作区模型锁定策略、relay_state.json 读写、零缓存响应头或嵌入向量实时验活与跨驱动源防串味协议时，必须同步校准 tools/memory_dashboard.py (_send_html / apply_standalone_relay_config / _sanitize_relay_model_id / dispatch_hub_action embed_ping) 与 tools/right_brain.py (EmbeddingAdapter._resolve_active_backend / EmbeddingAdapter.ping) 确保双端控制面板 100% 同源一致",
+      "trigger_symbols": [
+        "resolveRelaySpawnModel",
+        "sanitizeRelayModelId",
+        "processSingleJob",
+        "relaySection",
+        "buildHubCliRequest",
+        "sanitizeEmbeddingFormForProvider"
+      ],
+      "associated_rules": [
+        "Rule 14",
+        "Rule 15",
+        "Rule 22",
+        "Rule 30",
+        "Rule 31"
+      ]
+    },
+    {
+      "from": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "to": "NEURON_DESKTOP_CONTEXT_SIDECAR",
+      "weight": 0.84,
+      "shared_contract": "当 context_guard_hook.py 调整 <cid>.db 水位与原生 trajectory_metadata_blob 子代理判定逻辑、resolve_effective_thresholds 弹性与大窗联动熔断 (62%→70%→78%)、_clean_ws_path URI 清洗、PreToolUse(run_command) 防挂死与 180s 看门狗或 handle_stop / handle_pre_invocation 的四态同源双脑保鲜、方案 A 7 重门禁兜底薄交接单 (STANDBY_READY / _synthesize_fallback_relay_file)、_poke_sidecar_backfill 睡眠补算轻推及跨窗接力与按工作区模型策略协议，或 install.py (resolve_context_monitor_payload_dir / _atomic_copy_file_with_verify / _verify_dashboard_html_markers / restart_resident_desktop_context_sidecar / install_context_monitor_plugin / build_antigravity_hook_entry / auto-swarm 伴生分发) 与 sync_and_pack.py (_sync_payload_desktop_context / _verify_desktop_context_three_source_sync) 调整 desktop-context 三源镜像、覆盖升级热重启、原子写后自检及四级编排遥测对齐时，必须反向核验 context_report.py、main.mjs、relay_engine.mjs (POST /shutdown-for-upgrade / detectRelayStandbyMode / emitRelaySpawnedExtensions) 与 sidecar 资产 100% 同源对齐",
+      "trigger_symbols": [
+        "resolve_context_monitor_payload_dir",
+        "_atomic_copy_file_with_verify",
+        "_verify_dashboard_html_markers",
+        "restart_resident_desktop_context_sidecar",
+        "install_context_monitor_plugin",
+        "_sync_payload_desktop_context",
+        "_verify_desktop_context_three_source_sync",
+        "install_agent",
+        "build_antigravity_hook_entry",
+        "compute_context_state",
+        "checkpoint_newer_than_generation",
+        "resolve_effective_thresholds",
+        "_clean_ws_path",
+        "_log_hook_error",
+        "_detect_fallback_synth_mode",
+        "_synthesize_fallback_relay_file",
+        "_refresh_hippocampus_incremental_safe",
+        "_capture_relay_checkpoint_safe",
+        "_poke_sidecar_backfill",
+        "handle_pre_tool_use",
+        "inspect_run_command_for_hang_risk",
+        "handle_run_command_pre_tool_use",
+        "handle_stop"
+      ],
+      "associated_rules": [
+        "Rule 8",
+        "Rule 10",
+        "Rule 11",
+        "Rule 12",
+        "Rule 15",
+        "Rule 16",
+        "Rule 17",
+        "Rule 18",
+        "Rule 22",
+        "Rule 23",
+        "Rule 25",
+        "Rule 31"
+      ]
+    },
+    {
+      "from": "NEURON_UNIVERSAL_INSTALLER_SYNC",
+      "to": "NEURON_CORE_MEMORY_ENGINE",
+      "weight": 0.85,
+      "shared_contract": "通过 sync_and_pack.py --pull-live / --push-live / --pack --verify（含 _sync_dist_readme / _verify_dist_readme_mirror 纯 LF 发行手册同步、_sync_payload_desktop_context / _verify_desktop_context_three_source_sync 三源 SHA-256 镜像对齐与 11 项 ssot_version_files 单源版本锚点）双向同步或调整 7 端全局四级编排 (L1~L3-B auto-swarm)、防压缩与 PreToolUse(run_command) 防挂死看门狗规则时，必须联动校验 payload 核心引擎脚本与母仓 tools/ 门禁脚本（含 anti_short_circuit 与 --strict-drift）及 hooks.json 挂载一致性并跑绿双门禁",
+      "trigger_symbols": [
+        "pull_live_to_hub",
+        "push_hub_to_live",
+        "_upsert_live_antigravity_hooks",
+        "build_antigravity_hook_entry",
+        "handle_run_command_pre_tool_use",
+        "_sync_dist_readme",
+        "_verify_dist_readme_mirror",
+        "_sync_payload_desktop_context",
+        "_verify_desktop_context_three_source_sync",
+        "pack_universal_bundle"
+      ],
+      "associated_rules": [
+        "Rule 4",
+        "Rule 6",
+        "Rule 7",
+        "Rule 9",
+        "Rule 15",
+        "Rule 18",
+        "Rule 21",
+        "Rule 23",
+        "Rule 26",
+        "Rule 29",
+        "Rule 31"
+      ]
+    }
+  ]
+}

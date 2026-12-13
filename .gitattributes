@@ -1,0 +1,11 @@
+# Enforce Unix LF on Git hook, shell scripts, docs, and source files across Windows/macOS/Linux
+* text=auto eol=lf
+tools/githooks/* text eol=lf
+*.sh text eol=lf
+**/pre-commit* text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.html text eol=lf
+*.bat text eol=crlf

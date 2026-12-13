@@ -1,0 +1,17 @@
+# Hippocampus SQLite FTS5 compiled memory index
+.memory_cache/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary scratch & build staging (dist/three-tier-memory-v3.0-universal-bundle.zip is intentionally tracked)
+temp_scratch/
+*.tmp
+
+# Local extracted release bundle directories under dist/ (keep tracked zip & README.md)
+dist/*/
+
+# Rescued local Antigravity chat archives (kept locally, not tracked by Git)
+docs/chat_archive/

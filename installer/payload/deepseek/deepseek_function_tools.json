@@ -1,0 +1,205 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "neural_wakeup",
+      "description": "丘脑突触扩散唤醒路由器 (Thalamus Spreading Activation)：分析复杂逻辑或读取/修改 >500 行源码前必须首先调用。输入修改意图 (intent) 与拟触碰的文件:行号/函数名/规则号 (targets)，返回 <6KB 的外科手术记忆微胶囊（含靶标函数 StartLine..EndLine、物理守卫、1跳突触耦合预警与冷库铁律精准切片）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "description": "自然语言或技术修改意图（例：'修复导出管线中的窗口遮挡计算精度'）"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "拟触碰的文件:行号、函数名或规则号列表（例：['src/engine.py:500', 'Rule 1']）"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "返回记忆微胶囊的 Token 预算上限，默认 4500",
+            "default": 4500
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "locate_symbols",
+      "description": "海马体全库源码符号定位器：毫秒级查询任意函数、类、模块或 file:line 在大仓源码中的精确定义行号区间 [StartLine..EndLine] 与所属神经元中枢，供后续按行号切片直读。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "函数名、类名、关键词或 file:line"
+          },
+          "file_filter": {
+            "type": "string",
+            "description": "可选文件名过滤子串（例：'router.py'）"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "最大返回条数，默认 15",
+            "default": 15
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "slice_rules",
+      "description": "海马体冷库铁律字节级直切器：按 .memory_cache/hippocampus.db 记录的精确 byte_offset O(1) 切出任意 Rule N 在冷归档分卷中的完整详案与推导，免翻阅历史归档大文件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "rule_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "要调阅的铁律编号整数列表（例：[1, 2]）"
+          },
+          "max_chars_per_rule": {
+            "type": "integer",
+            "description": "单条规则返回最大字符数（默认 3600，传 0 表示不截断）",
+            "default": 3600
+          }
+        },
+        "required": [
+          "rule_ids"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "right_brain_memorize",
+      "description": "右脑长期语义结晶写入器：将经过确认的业务决策、定价变更、运营定论或关键架构共识提炼为高纯度语义记忆节点写入项目右脑，支持通过 supersedes_ids 标记被新决策推翻替代的旧方案 ID（旧方案自动降权为历史演进底座）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "语义结晶标题（简明概括核心决策、定价或业务定论）"
+          },
+          "summary": {
+            "type": "string",
+            "description": "高纯度长期语义结论正文（严禁粘贴工具原始日志）"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "可选业务标签数组（例：['定价', '双十一']）"
+          },
+          "dept_id": {
+            "type": "string",
+            "description": "可选部门标识（例：'marketing', 'SEO_GEO'）"
+          },
+          "supersedes_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "被本次新决策推翻替代的旧记忆节点整数 ID 数组"
+          },
+          "related_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "关联记忆节点整数 ID 数组"
+          }
+        },
+        "required": [
+          "title",
+          "summary"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "right_brain_recall",
+      "description": "右脑语义联想与业务情景唤醒器：直接检索正式业务 .md/.txt 精确章节 [LStart..LEnd]（含跨文稿 1 跳锚点耦合预警）以及跨会话日常聊天情景与长期语义演进记忆。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "description": "要唤醒的业务意图、策划主题或历史决策问题"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "可选目标文稿路径或锚点提示列表"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "返回内容的 Token 预算上限，默认 1500",
+            "default": 1500
+          },
+          "dept_id": {
+            "type": "string",
+            "description": "可选当前部门 ID（同项目跨部门联邦共享时赋予本部门 ×1.20 亲和加权）"
+          }
+        },
+        "required": [
+          "intent"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "right_brain_federation",
+      "description": "右脑状态与同项目跨部门联邦共享管理器：查看右脑存储统计与向量后端状态（status），或将当前工作区绑定到指定共享项目标识实现跨部门记忆互通（bind，异构项目严格物理分库隔离），或解绑回退至本仓独立私有库（unbind）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "status",
+              "bind",
+              "unbind"
+            ],
+            "description": "操作类型：'status' | 'bind' | 'unbind'",
+            "default": "status"
+          },
+          "federation_project_id": {
+            "type": "string",
+            "description": "当 action='bind' 时必填的共享项目标识（如 'sucad-pro'）"
+          },
+          "dept_id": {
+            "type": "string",
+            "description": "可选当前工作区所属部门标识（如 'marketing', 'SEO_GEO'）"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    }
+  }
+]

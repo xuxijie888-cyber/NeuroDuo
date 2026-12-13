@@ -1,0 +1,46 @@
+#!/bin/sh
+# ==============================================================================
+# Version-Controlled Git Pre-Commit Dual Gate v3.0 (tools/githooks/pre-commit)
+# 绑定指令: git config core.hooksPath tools/githooks
+# 1. 神经元拓扑 v3.0 Schema、全域真实作用域守卫与有向突触暂存区预检 (tools/neuron_audit.py)
+# 2. 三级记忆 v3.0 滑动窗口、活跃冷主档 45KB 字节硬门禁与单源/悬空规则对账 (tools/memory_audit.py)
+# ==============================================================================
+
+# 自动探测跨平台可用 Python 3 解释器 (兼容 macOS/Linux python3 与 Windows python，规避 Store 空壳别名)
+if command -v python3 >/dev/null 2>&1 && python3 -c "import sys" >/dev/null 2>&1; then
+    PY_BIN="python3"
+elif command -v python >/dev/null 2>&1 && python -c "import sys" >/dev/null 2>&1; then
+    PY_BIN="python"
+else
+    echo "❌ [Git Hook Error] 未找到可用的 Python 3 解释器 (python3 / python)！"
+    exit 1
+fi
+
+if [ -f "tools/neuron_audit.py" ] && [ -f "docs/PROJECT_NEURONS.json" ]; then
+    if [ "${MEMORY_SKIP_PRECOMMIT_TESTS:-0}" = "1" ]; then
+        echo "⚠️  [WARNING] MEMORY_SKIP_PRECOMMIT_TESTS=1 已启用：本次提交跳过神经元自动关联测试（仅执行静态守卫预检）！"
+        "$PY_BIN" tools/neuron_audit.py --preflight --staged
+    else
+        "$PY_BIN" tools/neuron_audit.py --preflight --staged --auto-tests
+    fi
+    if [ $? -ne 0 ]; then
+        echo ""
+        echo "❌ [Git Hook 物理拦截] 神经元拓扑 v3.0 预检或关联测试未通过，提交已自动中止！"
+        echo "💡 请根据上方报错修复被破坏的物理代码守卫、Schema 字段或回归测试后再提交。"
+        echo ""
+        exit 1
+    fi
+fi
+
+if [ -f "tools/memory_audit.py" ]; then
+    "$PY_BIN" tools/memory_audit.py --staged
+    if [ $? -ne 0 ]; then
+        echo ""
+        echo "❌ [Git Hook 记忆门禁拦截] 三级记忆 v3.0 健康或跨文档单源对账未通过，提交已中止！"
+        echo "💡 请检查 PROJECT_HANDOVER.md 滑动窗口、冷归档 45KB 字节红线或单源锚点同步状态。"
+        echo ""
+        exit 1
+    fi
+fi
+
+exit 0

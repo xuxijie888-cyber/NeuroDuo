@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "[项目名称] Neuron Topology & Directed Synaptic Graph",
+  "version": "3.0.0",
+  "description": "项目核心神经元脉络与有向突触不变量图谱 v3.0（全域真实作用域解析、状态机注释剥离守卫、跨中枢 synaptic_edges 电位扩散）。",
+  "updated_at": "2026-11-01",
+  "neurons": {
+    "NEURON_CORE_ARCHITECTURE": {
+      "name": "核心业务中枢与主干流水线",
+      "description": "掌管项目主入口、核心状态流转与跨模块公共契约不变量。",
+      "source_files": [
+        "PROJECT_HANDOVER.md"
+      ],
+      "anchor_symbols": [
+        "PROJECT_HANDOVER"
+      ],
+      "keywords": [
+        "架构",
+        "流水线",
+        "入口"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "基础架构红线与新会话唤醒闭环守护",
+          "associated_rules": [
+            "Rule 1"
+          ],
+          "invariants": [
+            "1. 热记忆 PROJECT_HANDOVER.md 必须维持五大核心章节与新会话唤醒词闭环；",
+            "2. 新增核心业务源码后，将其挂载至对应神经元 source_files / anchor_symbols 并补充可执行 code_guards。"
+          ],
+          "code_guards": [
+            {
+              "file": "PROJECT_HANDOVER.md",
+              "pattern": "请读取 PROJECT_HANDOVER\\.md 恢复工程上下文",
+              "description": "守护新会话满血恢复唤醒指令不丢失 (Rule 1)"
+            }
+          ]
+        }
+      ]
+    },
+    "NEURON_MEMORY_SUBSTRATE": {
+      "name": "全量雷达索引与冷归档单源底盘",
+      "description": "掌管 Tier-1.5 全量铁律单行雷达索引、活跃冷主档 44KB 字节水位与海马体切片闭环。",
+      "source_files": [
+        "docs/RULES_RADAR_INDEX.md",
+        "docs/CRITICAL_RULES_ARCHIVE.md"
+      ],
+      "anchor_symbols": [
+        "Rule 1"
+      ],
+      "keywords": [
+        "雷达",
+        "归档",
+        "铁律"
+      ],
+      "synaptic_links": [
+        {
+          "domain_archetype": "全量单行雷达表与活跃冷主档单源同步守护",
+          "associated_rules": [
+            "Rule 1"
+          ],
+          "invariants": [
+            "1. 新增任何 Rule N 时，必须同步登记至 docs/RULES_RADAR_INDEX.md 与 docs/CRITICAL_RULES_ARCHIVE.md；",
+            "2. 活跃冷主档体积严禁超过 45.0 KB (46,080 Bytes)，超限前执行半纪元分卷。"
+          ],
+          "code_guards": [
+            {
+              "file": "docs/RULES_RADAR_INDEX.md",
+              "pattern": "\\|\\s*\\*\\*Rule 1\\*\\*",
+              "description": "守护 Tier-1.5 雷达总表首条基准铁律索引不丢失 (Rule 1)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "synaptic_edges": [
+    {
+      "from": "NEURON_CORE_ARCHITECTURE",
+      "to": "NEURON_MEMORY_SUBSTRATE",
+      "weight": 0.85,
+      "shared_contract": "核心架构演进或新增底层工程铁律时，必须同步更新全量雷达索引表与冷归档详案并刷新海马体索引，保持单源事实 100% 闭合",
+      "trigger_symbols": [
+        "PROJECT_HANDOVER"
+      ],
+      "associated_rules": [
+        "Rule 1"
+      ]
+    }
+  ]
+}
